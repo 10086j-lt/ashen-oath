@@ -1,4 +1,7 @@
 import { chromium } from "playwright-core";
+import { mkdirSync } from "node:fs";
+
+mkdirSync("artifacts/screenshots", { recursive: true });
 
 const args = process.argv.slice(2);
 const dailyMode = args.includes("--daily");
@@ -242,7 +245,7 @@ async function chooseMapNode() {
 async function snap(name) {
   if (screenshots.has(name)) return;
   screenshots.add(name);
-  await page.screenshot({ path: `artifacts/maprun-${name}.png` });
+await page.screenshot({ path: `artifacts/screenshots/maprun-${name}.png` });
 }
 
 outer: for (let loop = 0; loop < 2500; loop++) {
@@ -250,7 +253,7 @@ outer: for (let loop = 0; loop < 2500; loop++) {
   if (await page.locator('[data-testid="unlock-toast"]').count()) {
     const noticeText = (await page.locator('[data-testid="unlock-toast"]').textContent())?.replace(/\s+/g, " ").trim();
     if (noticeText) unlockNotices.push(noticeText);
-    if (unlockNotices.length === 1) await page.screenshot({ path: "artifacts/maprun-unlock-toast.png" });
+if (unlockNotices.length === 1) await page.screenshot({ path: "artifacts/screenshots/maprun-unlock-toast.png" });
     if (await page.locator('[data-testid="unlock-dismiss"]').count()) {
       await page.click('[data-testid="unlock-dismiss"]');
       await page.waitForTimeout(80);
@@ -482,7 +485,7 @@ const result = await page.evaluate(() => ({
     .slice(0, 30),
   bodyText: document.body.innerText.replace(/\s+/g, " ").slice(0, 500),
 }));
-await page.screenshot({ path: "artifacts/maprun-result.png" });
+await page.screenshot({ path: "artifacts/screenshots/maprun-result.png" });
 const dailyState = dailyMode
   ? await page.evaluate(() => {
       const meta = JSON.parse(window.localStorage.getItem("ashen-oath-meta-v1") ?? "null");

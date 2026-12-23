@@ -2,12 +2,13 @@
 
 > **当前版本：S28（0.1.0）** · PWA SW `v26` · 单元测试 25 文件 / 240 测试
 > S28 主题是**地图“全图总览”只读缩放**（查看完整 15×7 路线，不改规则、数值、地图生成与存档 v11）；S27 战斗特效档位、S26 遭遇情报/Boss 奖励进度条/统计网格、S25 工程整理继续有效。
-> 交付物实际 SHA-256 与体积以 [README 顶部](../README.md) 与 [第三十二开发块](开发进度-第三十二开发块.md) 为准（两者在同一轮发布中更新）。
+> 交付物实际 SHA-256 与体积以 [README 顶部](../README.md) 与 [第三十二开发块](progress/开发进度-第三十二开发块.md) 为准（两者在同一轮发布中更新）。
 
 ## 从这里开始
 
 | 你现在想做什么 | 先读这个 |
 |---|---|
+| **先花一分钟看目录 / 找文件夹** | [START_HERE.md](../START_HERE.md)（顶层目录地图、看什么点哪里、更新落位规则） |
 | 第一次接手、想改卡牌/敌人/事件/文案/UI | [开发指南](开发指南.md)（含 7 个照做配方与排查表） |
 | 升版本、发新 S 包、跑发布门禁 | [维护与发布](维护与发布.md) |
 | 找文件、搞清哪些能删/能生成/不能手改 | [项目结构](项目结构.md) |
@@ -15,7 +16,7 @@
 | **规划未来 / 排优先级 / 定 1.0 门禁** | [项目未来规划](项目未来规划.md)（S28 基线、P0–P3 路线、未来 3 块工作包、6 个待拍板决策） |
 | 打 Electron / Android / iOS 原生包 | [平台打包说明](平台打包说明.md) |
 | 查设计规则（v1.0 定稿，暂停变更；只读） | [设计文档](#设计与设定只读-v10-定稿) |
-| 看最近几轮做了什么 | [第三十二开发块](开发进度-第三十二开发块.md) · [第三十一开发块](开发进度-第三十一开发块.md) · [第三十开发块](开发进度-第三十开发块.md) |
+| 看最近几轮做了什么 | [第三十二开发块](progress/开发进度-第三十二开发块.md) · [第三十一开发块](progress/开发进度-第三十一开发块.md) · [第三十开发块](progress/开发进度-第三十开发块.md) |
 | 找试玩包 / 原生包 / 截图 / 平衡数据 | [artifacts/README](../artifacts/README.md) · [release/README](../release/README.md) |
 
 ## 工程指南
@@ -37,38 +38,38 @@
 
 | 开发块 | 版本 | 主题 |
 |---|---|---|
-| [第三十二开发块](开发进度-第三十二开发块.md)（当前） | S28 | 地图全图总览（只读缩放、返回路线、19 项 UI 回归） |
-| [第三十一开发块](开发进度-第三十一开发块.md) | S27 | 战斗特效完整/精简档位（设置持久化、粒子/震动降级）+ A19/A20 48 种子复核 |
-| [第三十开发块](开发进度-第三十开发块.md) | S26 | 地图遭遇情报、Boss 奖励进度提示、统计网格铺满、Android 真机部分验证 |
-| [第二十九开发块](开发进度-第二十九开发块.md) | S25 | 工程整理与开发体验：文档导航、doctor/verify、产物清理 |
-| [第二十八开发块](开发进度-第二十八开发块.md) | S24 | 全界面 UI / UX 优化（`theme-polish.css`、17 项 UI 回归） |
-| [第二十七开发块](开发进度-第二十七开发块.md) | S23 | 地图方向键导航、Boss 战 1280×800 首屏适配 |
-| [第二十六开发块](开发进度-第二十六开发块.md) | S22 | 《邪恶铭刻》向“烛屋墨牌”主题（`theme-inscryption.css`） |
-| [第二十五开发块](开发进度-第二十五开发块.md) | S21 | 7 列分支地图关卡合理化 + 《杀戮尖塔》向墨线/羊皮纸主题（`theme-sts.css`） |
-| [第二十四开发块](开发进度-第二十四开发块.md) | S20 | 地图体验重做、Android debug APK、女巫/游侠整回合规划代理与自检脚本 |
+| [第三十二开发块](progress/开发进度-第三十二开发块.md)（当前） | S28 | 地图全图总览（只读缩放、返回路线、19 项 UI 回归） |
+| [第三十一开发块](progress/开发进度-第三十一开发块.md) | S27 | 战斗特效完整/精简档位（设置持久化、粒子/震动降级）+ A19/A20 48 种子复核 |
+| [第三十开发块](progress/开发进度-第三十开发块.md) | S26 | 地图遭遇情报、Boss 奖励进度提示、统计网格铺满、Android 真机部分验证 |
+| [第二十九开发块](progress/开发进度-第二十九开发块.md) | S25 | 工程整理与开发体验：文档导航、doctor/verify、产物清理 |
+| [第二十八开发块](progress/开发进度-第二十八开发块.md) | S24 | 全界面 UI / UX 优化（`theme-polish.css`、17 项 UI 回归） |
+| [第二十七开发块](progress/开发进度-第二十七开发块.md) | S23 | 地图方向键导航、Boss 战 1280×800 首屏适配 |
+| [第二十六开发块](progress/开发进度-第二十六开发块.md) | S22 | 《邪恶铭刻》向“烛屋墨牌”主题（`theme-inscryption.css`） |
+| [第二十五开发块](progress/开发进度-第二十五开发块.md) | S21 | 7 列分支地图关卡合理化 + 《杀戮尖塔》向墨线/羊皮纸主题（`theme-sts.css`） |
+| [第二十四开发块](progress/开发进度-第二十四开发块.md) | S20 | 地图体验重做、Android debug APK、女巫/游侠整回合规划代理与自检脚本 |
 
 ### 全部历史进度（第一至第二十九开发块）
 
 **第一批 · 可玩原型到三幕主线（S1–S8）**
 
-- [第一开发块](开发进度-第一开发块.md)（S1 可玩原型） · [第二开发块](开发进度-第二开发块.md)（S2 第一幕地图原型） · [第三开发块](开发进度-第三开发块.md)（三职业 + 第一幕完整原型） · [第四开发块](开发进度-第四开发块.md)（第一幕完整原型 + PWA/音频）
-- [第五开发块](开发进度-第五开发块.md)（双幕完整原型） · [第六开发块](开发进度-第六开发块.md)（三幕主线 + 三结局/隐藏终局） · [第七开发块](开发进度-第七开发块.md)（S7 三幕主线 + 部分元进度） · [第八开发块](开发进度-第八开发块.md)（S8 元进度 + 进阶 1–20）
+- [第一开发块](progress/开发进度-第一开发块.md)（S1 可玩原型） · [第二开发块](progress/开发进度-第二开发块.md)（S2 第一幕地图原型） · [第三开发块](progress/开发进度-第三开发块.md)（三职业 + 第一幕完整原型） · [第四开发块](progress/开发进度-第四开发块.md)（第一幕完整原型 + PWA/音频）
+- [第五开发块](progress/开发进度-第五开发块.md)（双幕完整原型） · [第六开发块](progress/开发进度-第六开发块.md)（三幕主线 + 三结局/隐藏终局） · [第七开发块](progress/开发进度-第七开发块.md)（S7 三幕主线 + 部分元进度） · [第八开发块](progress/开发进度-第八开发块.md)（S8 元进度 + 进阶 1–20）
 
 **第二批 · 元进度、设置、每日、反馈与快捷键（S9–S18）**
 
-- [第九开发块](开发进度-第九开发块.md)（图鉴/统计/解锁提示） · [第十开发块](开发进度-第十开发块.md)（设置） · [第十一开发块](开发进度-第十一开发块.md)（每日种子） · [第十二开发块](开发进度-第十二开发块.md)（快捷键 / 真实拖拽 / 解锁提示 E2E）
-- [第十三开发块](开发进度-第十三开发块.md)（伤害/回复飘字） · [第十四开发块](开发进度-第十四开发块.md)（飘字独立 E2E） · [第十五开发块](开发进度-第十五开发块.md)（进阶验证） · [第十六开发块](开发进度-第十六开发块.md)（每日完整局与最佳成绩 E2E）
-- [第十七开发块](开发进度-第十七开发块.md)（长按查看卡片 + 快捷键分支） · [第十八开发块](开发进度-第十八开发块.md)（全新档案可通关新手种子） · [第十九开发块](开发进度-第十九开发块.md)（PWA 更新提示） · [第二十开发块](开发进度-第二十开发块.md)（快捷键 0/9 与输入框聚焦 E2E）
+- [第九开发块](progress/开发进度-第九开发块.md)（图鉴/统计/解锁提示） · [第十开发块](progress/开发进度-第十开发块.md)（设置） · [第十一开发块](progress/开发进度-第十一开发块.md)（每日种子） · [第十二开发块](progress/开发进度-第十二开发块.md)（快捷键 / 真实拖拽 / 解锁提示 E2E）
+- [第十三开发块](progress/开发进度-第十三开发块.md)（伤害/回复飘字） · [第十四开发块](progress/开发进度-第十四开发块.md)（飘字独立 E2E） · [第十五开发块](progress/开发进度-第十五开发块.md)（进阶验证） · [第十六开发块](progress/开发进度-第十六开发块.md)（每日完整局与最佳成绩 E2E）
+- [第十七开发块](progress/开发进度-第十七开发块.md)（长按查看卡片 + 快捷键分支） · [第十八开发块](progress/开发进度-第十八开发块.md)（全新档案可通关新手种子） · [第十九开发块](progress/开发进度-第十九开发块.md)（PWA 更新提示） · [第二十开发块](progress/开发进度-第二十开发块.md)（快捷键 0/9 与输入框聚焦 E2E）
 
 **第三批 · 中立牌、表现层、多端与主题（S17–S24）**
 
-- [第二十一开发块](开发进度-第二十一开发块.md)（S17 4 张中立牌） · [第二十二开发块](开发进度-第二十二开发块.md)（S18 普通宝箱夹层来源 + S18 试玩包）
-- [第二十三开发块](开发进度-第二十三开发块.md)（S19 高阶平衡 + BGM/特效/立绘 + 中英双语 + Electron/Capacitor） · [第二十四开发块](开发进度-第二十四开发块.md)（S20 地图体验重做 + Android APK + 强代理复核）
-- [第二十五开发块](开发进度-第二十五开发块.md)（S21 7 列分支地图 + StS-inspired 主题） · [第二十六开发块](开发进度-第二十六开发块.md)（S22 烛屋墨牌主题） · [第二十七开发块](开发进度-第二十七开发块.md)（S23 方向键 + Boss 首屏） · [第二十八开发块](开发进度-第二十八开发块.md)（S24 全界面 UI 优化）
+- [第二十一开发块](progress/开发进度-第二十一开发块.md)（S17 4 张中立牌） · [第二十二开发块](progress/开发进度-第二十二开发块.md)（S18 普通宝箱夹层来源 + S18 试玩包）
+- [第二十三开发块](progress/开发进度-第二十三开发块.md)（S19 高阶平衡 + BGM/特效/立绘 + 中英双语 + Electron/Capacitor） · [第二十四开发块](progress/开发进度-第二十四开发块.md)（S20 地图体验重做 + Android APK + 强代理复核）
+- [第二十五开发块](progress/开发进度-第二十五开发块.md)（S21 7 列分支地图 + StS-inspired 主题） · [第二十六开发块](progress/开发进度-第二十六开发块.md)（S22 烛屋墨牌主题） · [第二十七开发块](progress/开发进度-第二十七开发块.md)（S23 方向键 + Boss 首屏） · [第二十八开发块](progress/开发进度-第二十八开发块.md)（S24 全界面 UI 优化）
 
 **第四批 · 工程整理与新体验（S25–S27）**
 
-- [第二十九开发块](开发进度-第二十九开发块.md)（S25 工程整理 + 文档/doctor/verify + git 基线） · [第三十开发块](开发进度-第三十开发块.md)（S26 遭遇情报 + Boss 奖励进度 + 统计网格 + 真机部分验证） · [第三十一开发块](开发进度-第三十一开发块.md)（S27 战斗特效档位 + A19/A20 48 种子复核）；S28 当前进度见 [第三十二开发块](开发进度-第三十二开发块.md)（不在历史列表内）
+- [第二十九开发块](progress/开发进度-第二十九开发块.md)（S25 工程整理 + 文档/doctor/verify + git 基线） · [第三十开发块](progress/开发进度-第三十开发块.md)（S26 遭遇情报 + Boss 奖励进度 + 统计网格 + 真机部分验证） · [第三十一开发块](progress/开发进度-第三十一开发块.md)（S27 战斗特效档位 + A19/A20 48 种子复核）；S28 当前进度见 [第三十二开发块](progress/开发进度-第三十二开发块.md)（不在历史列表内）
 
 > 进度文档是**历史记录**：其中的版本号、截图名、SW 版本、hash 都是当时值，不要按旧文档改当前配置；当前值以 [维护与发布 · 版本号地图](维护与发布.md#版本号地图) 与 `npm run doctor` 为准。
 
@@ -89,11 +90,11 @@
 
 | 报告 / 数据 | 位置 | 说明 |
 |---|---|---|
-| S23 只读 UI 审计（S24 输入） | [artifacts/ui-audit-s24.md](../artifacts/ui-audit-s24.md) | 54 个测量场景、61 张对照截图；截图在 `artifacts/audit-s24/` |
-| S24 UI 回归结果 | [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/ui-polish-check.log](../artifacts/ui-polish-check.log) | 现 **19/19** 通过（含 S27 `settingsFxQuality`、S28 `mapOverviewToggle`）；脚本 `scripts/ui-polish-check.mjs` |
-| S24 优化后截图（27 张） | [artifacts/ui-polish/](../artifacts/ui-polish/) | 如 [title-mobile-zh.png](../artifacts/ui-polish/title-mobile-zh.png)、[boss-mobile-zh.png](../artifacts/ui-polish/boss-mobile-zh.png) |
-| S24 收尾自检日志 | [artifacts/self-check-s24.log](../artifacts/self-check-s24.log) | `selfCheckOk: true`，25 文件 / 240 测试 |
-| S28 收尾自检 / UI 回归日志 | [artifacts/self-check-s28.log](../artifacts/self-check-s28.log) · [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/verify-s28.log](../artifacts/verify-s28.log) | `selfCheckOk: true`（25 文件 / 240 测试）；UI **19/19**（含 `mapOverviewToggle`）；`verify:full` exit 0 |
+| S23 只读 UI 审计（S24 输入） | [artifacts/ui-audit-s24.md](../artifacts/ui-audit-s24.md) | 54 个测量场景、61 张对照截图；截图在 `artifacts/screenshots/audit-s24/` |
+| S24 UI 回归结果 | [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/logs/ui-polish-check.log](../artifacts/logs/ui-polish-check.log) | 现 **19/19** 通过（含 S27 `settingsFxQuality`、S28 `mapOverviewToggle`）；脚本 `scripts/ui-polish-check.mjs` |
+| S24 优化后截图（27 张） | [artifacts/screenshots/ui-polish/](../artifacts/screenshots/ui-polish/) | 如 [title-mobile-zh.png](../artifacts/screenshots/ui-polish/title-mobile-zh.png)、[boss-mobile-zh.png](../artifacts/screenshots/ui-polish/boss-mobile-zh.png) |
+| S24 收尾自检日志 | [artifacts/logs/self-check-s24.log](../artifacts/logs/self-check-s24.log) | `selfCheckOk: true`，25 文件 / 240 测试 |
+| S28 收尾自检 / UI 回归日志 | [artifacts/logs/self-check-s28.log](../artifacts/logs/self-check-s28.log) · [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/logs/verify-s28.log](../artifacts/logs/verify-s28.log) | `selfCheckOk: true`（25 文件 / 240 测试）；UI **19/19**（含 `mapOverviewToggle`）；`verify:full` exit 0 |
 | Electron 冒烟报告 | `artifacts/electron-s28/smoke-unpacked.json`、`smoke-portable.json` | 目录版 30/30、便携版 5/5（S27 为 `electron-s27/`） |
 | Android 构建/签名/包信息；真机记录 | `artifacts/android-s28/`；[artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md) | `build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`；S25 真机安装+冷启动成功、S26 第二台真机被系统 USB 安装限制挡住（见记录）；S27/S28 未新增真机 |
 | 平衡抽样数据 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) · [平衡复核：A19/A20 48 种子](平衡复核-A19-A20-48种子.md) · [artifacts/balance-s20.json](../artifacts/balance-s20.json) · [artifacts/balance-s19.json](../artifacts/balance-s19.json) · [artifacts/balance-s18.json](../artifacts/balance-s18.json) | 规则基线仍为 S21（S22–S27 未改规则）；S27 追加 A19/A20 48 种子复核：两档各 22/144=15.3%，K1/96、W11/96、R32/96（详见复核文档）；没有 `balance-s24.json` |
@@ -106,14 +107,14 @@
 |---|---|---|
 | 产物目录说明 | [artifacts/README.md](../artifacts/README.md) | fixtures、历史 ZIP、解压 scratch、审计/截图/日志、清理命令 |
 | 原生包说明 | [release/README.md](../release/README.md) | S28 exe/APK、历史 S18–S27、`win-unpacked/`、签名声明 |
-| 当前试玩包（Windows 便携 ZIP） | [ashen-oath-s28-playtest-windows-portable.zip](../artifacts/ashen-oath-s28-playtest-windows-portable.zip) | 解压后双击 `start-windows.bat`，内置 Node 运行时；hash 见 [README 顶部](../README.md) / [第三十二开发块](开发进度-第三十二开发块.md) |
+| 当前试玩包（Windows 便携 ZIP） | [ashen-oath-s28-playtest-windows-portable.zip](../artifacts/ashen-oath-s28-playtest-windows-portable.zip) | 解压后双击 `start-windows.bat`，内置 Node 运行时；hash 见 [README 顶部](../README.md) / [第三十二开发块](progress/开发进度-第三十二开发块.md) |
 | 当前 Electron 便携版 | [Ashen-Oath-S28-0.1.0-win-x64-portable.exe](../release/Ashen-Oath-S28-0.1.0-win-x64-portable.exe) | 未签名单文件便携版，可直接运行 |
 | 当前 Android 调试包 | [Ashen-Oath-S28-android-debug.apk](../release/Ashen-Oath-S28-android-debug.apk) | debug 签名，不是商店发布包；S25 有真机安装+冷启动证据，S26 真机被系统限制，完整走查未完成 |
-| 历史试玩包 | `artifacts/ashen-oath-s5…s27-playtest-windows-portable.zip` | 保留作历史对照，不代表当前版本 |
+| 历史试玩包 | `artifacts/archive/releases/ashen-oath-s5…s27-playtest-windows-portable.zip` | 24 个历史 ZIP 保留作对照，不代表当前版本 |
 | 测试夹具（E2E 契约） | [artifacts/fixtures/](../artifacts/fixtures/) | `boss-save.json`、`floater-save.json`、`keyboard-save.json`、`shop-save.json`、`treasure-save.json` 等 9 个；**不可删** |
 | 平衡抽样 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) 等 | 由 `node scripts/balance-sample.mjs` 生成；S21 全量约 12 分钟；S27 追加 A19/A20×48 种子约 138s，见 [复核文档](平衡复核-A19-A20-48种子.md) |
-| S24 审计与 UI 回归 | [artifacts/ui-audit-s24.md](../artifacts/ui-audit-s24.md) · [artifacts/ui-polish/](../artifacts/ui-polish/) | 审计原图 `artifacts/audit-s24/`；优化后/新增截图（含 `map-overview-desktop.png`、`map-overview-mobile.png`）`artifacts/ui-polish/` |
-| 平台构建报告 | `artifacts/electron-s28/`、`artifacts/android-s28/`（历史 `-s18`…`-s27`） | 每次构建/冒烟写入对应版本目录 |
+| S24 审计与 UI 回归 | [artifacts/ui-audit-s24.md](../artifacts/ui-audit-s24.md) · [artifacts/screenshots/ui-polish/](../artifacts/screenshots/ui-polish/) | 审计原图 `artifacts/screenshots/audit-s24/`；优化后/新增截图（含 `map-overview-desktop.png`、`map-overview-mobile.png`）`artifacts/screenshots/ui-polish/` |
+| 平台构建报告 | 当前 `artifacts/electron-s28/`、`artifacts/android-s28/`；历史 `artifacts/archive/reports/electron-s18…s27/`、`android-s19…s27/` | 当前版本写对应目录；旧报告归入 `archive/reports/` |
 
 ## 如何找到某个内容（快速对照）
 

@@ -100,8 +100,8 @@ async function browserSmoke() {
       return { scene: el?.getAttribute("data-music-scene") ?? null, state: el?.getAttribute("data-music-state") ?? null };
     });
     await page.waitForTimeout(500);
-    await mkdir(path.join(root, "artifacts"), { recursive: true });
-    await page.screenshot({ path: path.join(root, "artifacts", "self-check-latest.png") });
+    await mkdir(path.join(root, "artifacts", "screenshots"), { recursive: true });
+    await page.screenshot({ path: path.join(root, "artifacts", "screenshots", "self-check-latest.png") });
     const ok =
       (title.includes("灰烬誓约") || title === "Ashen Oath") &&
       map.selectable > 0 &&

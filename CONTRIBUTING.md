@@ -33,5 +33,5 @@ npm run dev         # http://127.0.0.1:5173
 ## 文档与记录
 
 - 改功能/流程/命令/版本号时**同轮更新文档**：受影响的手册（开发指南/维护与发布/项目结构/平台说明）、`docs/README.md` 索引、`artifacts/README.md` / `release/README.md`（产物变化时）。
-- 每轮 S 发布新增 `docs/开发进度-第X开发块.md`，并在 `README.md` 与 `docs/README.md` 补链接与当前状态。
+- 每轮 S 发布新增 `docs/progress/开发进度-第X开发块.md`，并在 `README.md` 与 `docs/README.md` 补链接与当前状态。
 - 新增/移动 Markdown 文件后跑 `npm run doctor`，确认本地相对链接全部有效。

@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import { mkdirSync, readFileSync } from "node:fs";
 
 const url = process.argv[2] ?? "http://127.0.0.1:4173/?seed=424242";
-mkdirSync("artifacts", { recursive: true });
+mkdirSync("artifacts/screenshots", { recursive: true });
 
 // 主流程用例使用“已解锁全部职业与第三组牌”的元进度；另用全新上下文验证初始锁定状态。
 const E2E_META = {
@@ -133,7 +133,7 @@ async function runCase(name, viewport, isMobile) {
 
   await page.goto(url, { waitUntil: "networkidle" });
   await page.waitForSelector('[data-testid="title-screen"]');
-  await page.screenshot({ path: `artifacts/${name}-title.png` });
+  await page.screenshot({ path: `artifacts/screenshots/${name}-title.png` });
   if ((await page.locator('[data-testid^="inscription-option-"]').count()) < 3) {
     errors.push("title: starting inscription choices missing");
   }
@@ -150,7 +150,7 @@ async function runCase(name, viewport, isMobile) {
   await page.click('[data-testid="start-run"]');
   await page.waitForSelector('[data-testid="map-screen"]');
   await page.waitForTimeout(200);
-  await page.screenshot({ path: `artifacts/${name}-map.png` });
+  await page.screenshot({ path: `artifacts/screenshots/${name}-map.png` });
   await page.click('[data-testid="map-deck-toggle"]');
   await page.waitForSelector('[data-testid="map-deck-view"]');
   await page.click('[data-testid="map-deck-close"]');
@@ -159,7 +159,7 @@ async function runCase(name, viewport, isMobile) {
   await enterFirstMapNode(page);
   await page.waitForSelector('[data-testid="battle-screen"]');
   await page.waitForTimeout(250);
-  await page.screenshot({ path: `artifacts/${name}-battle-start.png` });
+  await page.screenshot({ path: `artifacts/screenshots/${name}-battle-start.png` });
   await page.click('[data-testid="battle-deck-toggle"]');
   await page.waitForSelector('[data-testid="battle-deck-view"]');
   await page.click('[data-testid="battle-deck-close"]');
@@ -167,7 +167,7 @@ async function runCase(name, viewport, isMobile) {
 
   const battleResult = await autoPlayBattle(page);
   await page.waitForTimeout(250);
-  await page.screenshot({ path: `artifacts/${name}-reward.png` });
+  await page.screenshot({ path: `artifacts/screenshots/${name}-reward.png` });
 
   let backToMap = false;
   let secondEncounter = "";
@@ -178,13 +178,13 @@ async function runCase(name, viewport, isMobile) {
     await page.waitForSelector('[data-testid="map-screen"]');
     backToMap = true;
     await page.waitForTimeout(200);
-    await page.screenshot({ path: `artifacts/${name}-map-after-battle.png` });
+    await page.screenshot({ path: `artifacts/screenshots/${name}-map-after-battle.png` });
 
     await enterFirstMapNode(page);
     await page.waitForSelector('[data-testid="battle-screen"]');
     await page.waitForTimeout(200);
     secondEncounter = await page.locator(".encounter-info h1").textContent();
-    await page.screenshot({ path: `artifacts/${name}-battle2-start.png` });
+    await page.screenshot({ path: `artifacts/screenshots/${name}-battle2-start.png` });
   }
 
   const state = await page.evaluate(() => ({
@@ -219,7 +219,7 @@ async function runCase(name, viewport, isMobile) {
       }
     }
     defeatOk = Boolean(await defeatPage.locator('[data-testid="result-screen"]').count());
-    await defeatPage.screenshot({ path: "artifacts/desktop-defeat.png" });
+    await defeatPage.screenshot({ path: "artifacts/screenshots/desktop-defeat.png" });
     await defeatPage.close();
 
     // 存档 / 继续游戏 + 女巫职业选择
@@ -241,7 +241,7 @@ async function runCase(name, viewport, isMobile) {
       stats: Array.from(document.querySelectorAll(".player-summary .stat-label")).map((el) => el.textContent?.trim()),
       hp: document.querySelector(".hp-line .stat-value")?.textContent ?? "",
     }));
-    await savePage.screenshot({ path: "artifacts/desktop-witch-battle.png" });
+    await savePage.screenshot({ path: "artifacts/screenshots/desktop-witch-battle.png" });
     await savePage.reload({ waitUntil: "networkidle" });
     await savePage.waitForSelector('[data-testid="title-screen"]');
     const hasContinue = await savePage.locator('[data-testid="continue-run"]').count();
@@ -251,7 +251,7 @@ async function runCase(name, viewport, isMobile) {
       stats: Array.from(document.querySelectorAll(".player-summary .stat-label")).map((el) => el.textContent?.trim()),
       hp: document.querySelector(".hp-line .stat-value")?.textContent ?? "",
     }));
-    await savePage.screenshot({ path: "artifacts/desktop-continue-witch.png" });
+    await savePage.screenshot({ path: "artifacts/screenshots/desktop-continue-witch.png" });
     await savePage.close();
     if (!hasContinue || witchAfter.hp !== witchBefore.hp || !witchAfter.stats.some((s) => s?.includes("奥能"))) {
       errors.push(`[save] continue mismatch: ${JSON.stringify({ hasContinue, witchBefore, witchAfter })}`);
@@ -316,7 +316,7 @@ let freshMetaLockOk = false;
     fresh.ascensionOptions.find((option) => option.value === "0")?.disabled === false &&
     fresh.ascensionOptions.find((option) => option.value === "1")?.disabled === true &&
     fresh.ascensionOptions.find((option) => option.value === "20")?.disabled === true;
-  await page.screenshot({ path: "artifacts/desktop-title-fresh-locked.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-title-fresh-locked.png" });
   await context.close();
 }
 
@@ -342,7 +342,7 @@ let ascensionUiOk = false;
   const effectsText = (await page.locator('[data-testid="ascension-effects"]').textContent()) ?? "";
   const selectedValue = await page.locator('[data-testid="ascension-select"]').inputValue();
   await page.locator('[data-testid="ascension-effects"] summary').click();
-  await page.screenshot({ path: "artifacts/desktop-title-ascension.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-title-ascension.png" });
   await page.click('[data-testid="start-run"]');
   await page.waitForSelector('[data-testid="map-screen"]');
   await page.waitForTimeout(100);
@@ -384,7 +384,7 @@ let highAscensionDetails = null;
   await page.waitForSelector('[data-testid="map-screen"]');
   await page.waitForTimeout(100);
   const mapText = (await page.locator('[data-testid="map-screen"]').textContent()) ?? "";
-  await page.screenshot({ path: "artifacts/desktop-ascension-20-map.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-ascension-20-map.png" });
   await enterFirstMapNode(page);
   await page.waitForSelector('[data-testid="battle-screen"]');
   await page.waitForTimeout(100);
@@ -393,7 +393,7 @@ let highAscensionDetails = null;
     text: document.querySelector('[data-testid="battle-screen"]')?.textContent ?? "",
     enemyHp: document.querySelector('[data-testid="enemy-0"] .enemy-meta')?.textContent ?? "",
   }));
-  await page.screenshot({ path: "artifacts/desktop-ascension-20-battle.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-ascension-20-battle.png" });
   highAscensionDetails = {
     effectSummary: mapBefore,
     includesA20: effectsText.includes("伪王·埃德里克生命首次低于 50%"),
@@ -451,12 +451,12 @@ let metaPanelsOk = false;
   await page.click('[data-testid="compendium-tab-endings"]');
   const endingKnown = await page.locator('[data-testid="compendium-ending-rekindle"]').getAttribute("data-known");
   const endingLocked = await page.locator('[data-testid="compendium-ending-new-oath"]').getAttribute("data-known");
-  await page.screenshot({ path: "artifacts/desktop-compendium.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-compendium.png" });
   await page.click('[data-testid="compendium-modal-close"]');
   await page.click('[data-testid="open-stats"]');
   await page.waitForSelector('[data-testid="stats-modal"]');
   const statsText = (await page.locator('[data-testid="stats-modal"]').textContent()) ?? "";
-  await page.screenshot({ path: "artifacts/desktop-stats.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-stats.png" });
   await page.click('[data-testid="stats-modal-close"]');
   metaPanelsOk =
     cardKnown === 1 &&
@@ -498,7 +498,7 @@ let dragPlayOk = false;
     ...document.documentElement.dataset,
     raw: JSON.parse(window.localStorage.getItem("ashen-oath-settings-v1") ?? "null"),
   }));
-  await page.screenshot({ path: "artifacts/desktop-settings.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-settings.png" });
   await page.click('[data-testid="settings-modal-close"]');
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-testid="title-screen"]');
@@ -575,7 +575,7 @@ let dailyOk = false;
   await page.waitForTimeout(100);
   const dailyPill = await page.locator('[data-testid="daily-pill"]').count();
   const dailyPillText = (await page.locator('[data-testid="daily-pill"]').textContent()) ?? "";
-  await page.screenshot({ path: "artifacts/desktop-daily-run.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-daily-run.png" });
   dailyOk =
     disabled === false &&
     summary.includes("每日试炼") &&
@@ -676,7 +676,7 @@ let keyboardChecks = null;
     escapeCancelOk &&
     inputFocusedIgnored &&
     hintVisible;
-  await page.screenshot({ path: "artifacts/desktop-keyboard-shortcuts.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-keyboard-shortcuts.png" });
   await context.close();
 }
 
@@ -757,7 +757,7 @@ let keyboard09Details = null;
     key0OutOfRangeNoop &&
     turnNotChanged &&
     pageErrors.length === 0;
-  await page.screenshot({ path: "artifacts/desktop-keyboard-09.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-keyboard-09.png" });
   await context.close();
 }
 keyboardChecks = { ...keyboardChecks, ...keyboard09Details };
@@ -809,7 +809,7 @@ let floaterDetails = null;
   const redAppearedAt = Date.now();
   const red = await box(page.locator(".enemy-floaters .floater-damage").first());
   const enemyBar = await box(page.locator('[data-testid="enemy-0"] .hp-bar').first());
-  await page.screenshot({ path: "artifacts/floater-enemy.png" });
+  await page.screenshot({ path: "artifacts/screenshots/floater-enemy.png" });
   // 软件渲染下截图本身可能耗时数百毫秒；按“飘字出现后已过多久”补齐等待，
   // 保证约 750ms 的采样仍落在飘字 1000ms 的生命周期内（原先固定等待会被截图耗时吃掉）。
   await page.waitForTimeout(Math.max(0, 750 - (Date.now() - redAppearedAt)));
@@ -824,7 +824,7 @@ let floaterDetails = null;
   await page.waitForSelector(".player-floaters .floater-heal");
   const green = await box(page.locator(".player-floaters .floater-heal").first());
   const playerBar = await box(page.locator(".hp-bar-player").first());
-  await page.screenshot({ path: "artifacts/floater-player.png" });
+  await page.screenshot({ path: "artifacts/screenshots/floater-player.png" });
   await page.waitForTimeout(1200);
   const greenGone = (await page.locator(".player-floaters .floater-heal").count()) === 0;
 
@@ -892,7 +892,7 @@ let inspectDetails = null;
   await page.waitForSelector('[data-testid="card-inspect-modal"]');
   const modalText = (await page.locator('[data-testid="card-inspect-modal"]').textContent()) ?? "";
   const handAfter = await page.locator('[data-testid^="hand-card-"]').count();
-  await page.screenshot({ path: "artifacts/card-inspect-longpress.png" });
+  await page.screenshot({ path: "artifacts/screenshots/card-inspect-longpress.png" });
   await page.click('[data-testid="card-inspect-close"]');
   await page.waitForTimeout(120);
   const modalClosed = (await page.locator('[data-testid="card-inspect-modal"]').count()) === 0;
@@ -1010,7 +1010,7 @@ let shopNeutralDetails = null;
   const uiGoldAfter = parseGold(uiGoldAfterText);
   const uiDeckCountAfter = parseDeckCount(await walletText());
   const uiNeutralSoldTags = await page.locator('[data-testid="shop-neutral-section"] .shop-card-wrap.is-sold .sold-tag').count();
-  await page.screenshot({ path: "artifacts/desktop-shop-neutral.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-shop-neutral.png" });
 
   const enteredShop = (await page.locator('[data-testid="shop-screen"]').count()) === 1;
   const sectionVisible = neutralSectionCount === 1;
@@ -1188,7 +1188,7 @@ let treasureNeutralDetails = null;
   const takeLabelAfter = (await takeButton.innerText()).trim();
   const takeDisabledAfter = await takeButton.isDisabled();
   const continueLabelAfterTake = (await page.locator('[data-testid="treasure-continue"]').innerText()).trim();
-  await page.screenshot({ path: "artifacts/desktop-treasure-neutral.png" });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-treasure-neutral.png" });
 
   await page.click('[data-testid="treasure-continue"]');
   await page.waitForSelector('[data-testid="map-screen"]');
@@ -1313,7 +1313,7 @@ let i18nDetails = null;
   const titleTextBeforeReload = await page.locator('[data-testid="title-screen"]').innerText();
   const titleMusicBeforeReload = await music();
   await page.waitForTimeout(350);
-  await page.screenshot({ path: "artifacts/i18n-e2e-title-en.png" });
+  await page.screenshot({ path: "artifacts/screenshots/i18n-e2e-title-en.png" });
 
   // 字体/语言设置刷新后仍为英文（initScript 只重设 meta，不会清 settings）
   await page.reload({ waitUntil: "networkidle" });
@@ -1337,7 +1337,7 @@ let i18nDetails = null;
   await page.waitForTimeout(650);
   const battleText = await page.locator('[data-testid="battle-screen"]').innerText();
   const battleMusic = await music();
-  await page.screenshot({ path: "artifacts/i18n-e2e-battle-en.png" });
+  await page.screenshot({ path: "artifacts/screenshots/i18n-e2e-battle-en.png" });
 
   const checks = {
     settingsOpened,
@@ -2005,7 +2005,7 @@ let bossViewportDetails = null;
   };
   bossViewportOk = Object.values(checks).every(Boolean);
   bossViewportDetails = { checks, layout, pageErrors };
-  await page.screenshot({ path: "artifacts/insc-boss-1280.png" });
+  await page.screenshot({ path: "artifacts/screenshots/insc-boss-1280.png" });
   await context.close();
 }
 
@@ -2067,7 +2067,7 @@ let mapKeyboardDetails = null;
   await page.keyboard.press("ArrowUp");
   await page.waitForTimeout(500);
   const up = await readMap();
-  await page.screenshot({ path: "artifacts/insc-map-keyboard.png" });
+  await page.screenshot({ path: "artifacts/screenshots/insc-map-keyboard.png" });
   await page.keyboard.press("Enter");
   await page.waitForTimeout(180);
   const pinned = await readMap();

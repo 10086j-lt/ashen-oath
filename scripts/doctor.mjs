@@ -30,6 +30,7 @@ const required = [
   "index.html",
   "vite.config.ts",
   "tsconfig.json",
+  "START_HERE.md",
   "src/main.tsx",
   "src/App.tsx",
   "src/engine/engine.ts",
@@ -47,6 +48,8 @@ const required = [
   "scripts/clean-artifacts.mjs",
   "README.md",
   "docs/README.md",
+  "docs/项目未来规划.md",
+  "docs/平衡复核-A19-A20-48种子.md",
   "docs/开发指南.md",
   "docs/维护与发布.md",
   "docs/项目结构.md",
@@ -147,12 +150,16 @@ for (const rel of ["boss-save.json", "floater-save.json", "keyboard-save.json", 
 }
 
 // 6. 文档本地链接有效性（README、CONTRIBUTING、docs/*.md；跳过 http/#/代码块）
-const markdownFiles = ["README.md", "CONTRIBUTING.md"].filter(exists);
-if (existsSync(path.join(root, "docs"))) {
-  for (const name of readdirSync(path.join(root, "docs"))) {
-    if (name.endsWith(".md")) markdownFiles.push(`docs/${name}`);
+const markdownFiles = ["START_HERE.md", "README.md", "CONTRIBUTING.md", "artifacts/README.md", "release/README.md"].filter(exists);
+/** 递归收集 docs/ 下全部 Markdown（含 docs/progress/ 历史进度）。 */
+function collectDocs(dirRel) {
+  for (const entry of readdirSync(path.join(root, dirRel), { withFileTypes: true })) {
+    const rel = `${dirRel}/${entry.name}`;
+    if (entry.isDirectory()) collectDocs(rel);
+    else if (entry.isFile() && entry.name.endsWith(".md")) markdownFiles.push(rel);
   }
 }
+if (existsSync(path.join(root, "docs"))) collectDocs("docs");
 const broken = [];
 let linkCount = 0;
 for (const file of markdownFiles) {

@@ -1,12 +1,13 @@
 import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 
 const url = process.argv[2] ?? "http://127.0.0.1:5188/preview/";
-const out = process.argv[3] ?? "artifacts/assets-preview.png";
+const out = process.argv[3] ?? "artifacts/screenshots/assets-preview.png";
 const width = Number(process.argv[4] ?? 1280);
 const height = Number(process.argv[5] ?? 900);
 const fullPage = process.argv[6] === "full";
-mkdirSync("artifacts", { recursive: true });
+mkdirSync(dirname(out), { recursive: true });
 
 const browser = await chromium.launch({
   channel: "msedge",
