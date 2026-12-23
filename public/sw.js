@@ -12,7 +12,7 @@
  * 发布新版本时请递增 VERSION（当前策略下即使忘记递增，在线导航也会在后台自动更新外壳）。
  */
 const CACHE_PREFIX = "ashen-oath-";
-const VERSION = "v24";
+const VERSION = "v25";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${VERSION}`;
 const EXPECTED_CACHES = new Set([SHELL_CACHE, RUNTIME_CACHE]);

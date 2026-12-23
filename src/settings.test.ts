@@ -50,6 +50,7 @@ describe("设置", () => {
       sfxVolume: 33.6,
       textSize: "huge",
       reduceMotion: true,
+      fxQuality: "ultra",
       cardControl: "hover",
       haptics: true,
       language: "en",
@@ -60,12 +61,14 @@ describe("设置", () => {
     expect(normalized.textSize).toBe("medium");
     expect(normalized.cardControl).toBe("click");
     expect(normalized.reduceMotion).toBe(true);
+    expect(normalized.fxQuality).toBe("full");
     expect(normalized.haptics).toBe(true);
     expect(normalized.language).toBe("en");
     expect(normalizeSettings({ language: "zh" }).language).toBe("zh");
     expect(normalizeSettings({ language: "fr" }).language).toBe("zh");
     expect(normalizeSettings({ language: null }).language).toBe("zh");
     expect(normalizeSettings(null).language).toBe("zh");
+    expect(normalizeSettings({ fxQuality: "lite" }).fxQuality).toBe("lite");
   });
 
   it("保存设置会写入 localStorage 并应用到根元素；恢复默认同时还原", () => {
@@ -76,12 +79,14 @@ describe("设置", () => {
       musicVolume: 0,
       textSize: "large",
       reduceMotion: true,
+      fxQuality: "lite",
       cardControl: "drag",
       haptics: true,
     });
     expect(saved.masterVolume).toBe(80);
     expect(dataset.textSize).toBe("large");
     expect(dataset.reduceMotion).toBe("true");
+    expect(dataset.fxQuality).toBe("lite");
     expect(dataset.cardControl).toBe("drag");
     const raw = JSON.parse(memory.get(SETTINGS_KEY)!);
     expect(raw.sfxVolume).toBe(55);
@@ -92,6 +97,7 @@ describe("设置", () => {
     expect(reset).toEqual(DEFAULT_SETTINGS);
     expect(dataset.textSize).toBe("medium");
     expect(dataset.reduceMotion).toBe("false");
+    expect(dataset.fxQuality).toBe("full");
     expect(dataset.cardControl).toBe("click");
     expect(JSON.parse(memory.get(SETTINGS_KEY)!).textSize).toBe("medium");
   });

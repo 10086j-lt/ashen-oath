@@ -5990,3 +5990,14 @@ html[data-reduce-motion="true"] .map-node.is-selectable .map-node-medallion {
     font-size: 10.5px;
   }
 }
+
+/* S27：战斗特效“精简”档（只影响表现层）：少粒子、弱闪屏、无受击/阶段震动（JS 侧不 push shakeTargets）。 */
+html[data-fx-quality="lite"] .fx-spark:nth-child(n + 5),
+html[data-fx-quality="lite"] .fx-cast-mote:nth-child(n + 4),
+html[data-fx-quality="lite"] .fx-heal-mote:nth-child(n + 5) {
+  display: none;
+}
+
+html[data-fx-quality="lite"] .fx-flash {
+  opacity: 0.45;
+}

@@ -407,6 +407,18 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
             <b>{settings.reduceMotion ? t("common.on") : t("common.off")}</b>
           </label>
           <p className="settings-hint">{t("settings.reduceMotionHint")}</p>
+          <label className="settings-row">
+            <span>{t("settings.fxQuality")}</span>
+            <select
+              data-testid="settings-fx-quality"
+              value={settings.fxQuality}
+              onChange={(event) => update({ fxQuality: event.target.value as GameSettings["fxQuality"] })}
+            >
+              <option value="full">{t("settings.fxFull")}</option>
+              <option value="lite">{t("settings.fxLite")}</option>
+            </select>
+          </label>
+          <p className="settings-hint">{t("settings.fxQualityHint")}</p>
         </section>
 
         <section className="settings-section">

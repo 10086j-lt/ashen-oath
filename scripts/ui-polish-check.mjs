@@ -256,9 +256,11 @@ for (const [name, viewport] of [["battleLargeDesktop", viewports.desktop], ["bat
       const b = el.getBoundingClientRect();
       return { h: b.height, right: b.right, left: b.left, width: b.width };
     });
+    const fx = document.querySelector('[data-testid="settings-fx-quality"]');
     return {
       modal: mr ? { left: mr.left, right: mr.right, clientW: modal.clientWidth, scrollW: modal.scrollWidth } : null,
       selects,
+      fx: fx ? { value: fx.value, options: [...fx.options].map((option) => option.value) } : null,
       docW: document.documentElement.scrollWidth,
       winW: innerWidth,
     };
@@ -270,7 +272,12 @@ for (const [name, viewport] of [["battleLargeDesktop", viewports.desktop], ["bat
     m.selects.length >= 3 &&
     m.selects.every((s) => s.left >= m.modal.left && s.right <= m.modal.right - 2);
   checks.settingsMobileTouch = m.selects.every((s) => s.h >= 43.5);
-  details.settingsMobile = m;
+  // S27：战斗特效档位默认完整、可切到精简并立即写入根元素 data-fx-quality。
+  await page.selectOption('[data-testid="settings-fx-quality"]', "lite");
+  await page.waitForTimeout(80);
+  const fxAfter = await page.evaluate(() => document.documentElement.dataset.fxQuality);
+  checks.settingsFxQuality = m.fx?.value === "full" && m.fx.options.join(",") === "full,lite" && fxAfter === "lite";
+  details.settingsMobile = { ...m, fxAfter };
   await context.close();
 }
 

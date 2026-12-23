@@ -260,6 +260,8 @@ export function CombatFx({ encounterId, encounterKind, turn, playerHp, playerBlo
     prevRef.current = current;
 
     const reduce = reducedMotion();
+    // 精简档只收表现、不改规则：减少粒子（由根元素 data-fx-quality 的 CSS 处理）并关闭受击/阶段震动。
+    const liteFx = loadSettings().fxQuality === "lite";
 
     // 新遭遇：展示开场横幅（不显示伤害/回合特效）
     if (!previous || previous.encounterId !== encounterId) {
@@ -304,7 +306,7 @@ export function CombatFx({ encounterId, encounterKind, turn, playerHp, playerBlo
       if (enemy.hp < before.hp) {
         if (!firstHitUid) firstHitUid = enemy.uid;
         additions.push({ kind: "burst", x: cx, y: cy, tone: "ember", life: 560, delay: 90 });
-        shakeTargets.push({ index, intensity: 1 });
+        if (!liteFx) shakeTargets.push({ index, intensity: 1 });
       } else if (enemy.hp > before.hp) {
         additions.push({ kind: "heal", x: cx, y: cy, tone: "jade", life: 720, delay: 0 });
       }
@@ -321,7 +323,7 @@ export function CombatFx({ encounterId, encounterKind, turn, playerHp, playerBlo
       }
       if (enemy.phase > before.phase) {
         phaseBanner.name = localizedEnemyName(enemy, language);
-        shakeTargets.push({ index, intensity: 1.7 });
+        if (!liteFx) shakeTargets.push({ index, intensity: 1.7 });
       }
     });
 

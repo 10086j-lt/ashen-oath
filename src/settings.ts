@@ -3,6 +3,8 @@ import { isLanguage, setLanguage, type Language } from "./i18n/language";
 export type { Language } from "./i18n/language";
 export type TextSize = "small" | "medium" | "large";
 export type CardControl = "click" | "drag";
+/** 战斗表现层档位：full 完整粒子/震动；lite 减少粒子并关闭受击震动（不影响规则/数值）。 */
+export type FxQuality = "full" | "lite";
 
 export interface GameSettings {
   version: number;
@@ -13,6 +15,7 @@ export interface GameSettings {
   sfxVolume: number;
   textSize: TextSize;
   reduceMotion: boolean;
+  fxQuality: FxQuality;
   /** 界面与内容语言；默认中文，可选英文 */
   language: Language;
   cardControl: CardControl;
@@ -29,6 +32,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   sfxVolume: 100,
   textSize: "medium",
   reduceMotion: false,
+  fxQuality: "full",
   language: "zh",
   cardControl: "click",
   haptics: false,
@@ -50,6 +54,7 @@ export function normalizeSettings(raw: unknown): GameSettings {
   base.sfxVolume = clampVolume(data.sfxVolume, base.sfxVolume);
   if (data.textSize === "small" || data.textSize === "medium" || data.textSize === "large") base.textSize = data.textSize;
   if (typeof data.reduceMotion === "boolean") base.reduceMotion = data.reduceMotion;
+  if (data.fxQuality === "full" || data.fxQuality === "lite") base.fxQuality = data.fxQuality;
   if (typeof data.haptics === "boolean") base.haptics = data.haptics;
   if (data.cardControl === "click" || data.cardControl === "drag") base.cardControl = data.cardControl;
   base.language = isLanguage(data.language) ? data.language : DEFAULT_SETTINGS.language;
@@ -82,6 +87,7 @@ export function applySettings(settings: GameSettings): void {
   const root = document.documentElement;
   root.dataset.textSize = settings.textSize;
   root.dataset.reduceMotion = settings.reduceMotion ? "true" : "false";
+  root.dataset.fxQuality = settings.fxQuality;
   root.dataset.cardControl = settings.cardControl;
 }
 
