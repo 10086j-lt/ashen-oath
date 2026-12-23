@@ -22,7 +22,7 @@ npm.cmd run preview    # http://127.0.0.1:4173
 
 ## 已实现（截至第三十二开发块）
 
-> **先看工程入口**：[docs/README.md](docs/README.md)（文档总入口）· [docs/开发指南.md](docs/开发指南.md)（接手/扩展/排错）· [docs/维护与发布.md](docs/维护与发布.md)（版本/发布检查单）· [docs/项目结构.md](docs/项目结构.md) · [CONTRIBUTING.md](CONTRIBUTING.md)。日常改动用 `npm run doctor` / `npm run verify` / `npm run verify:full`；发布与产物见 [docs/维护与发布.md](docs/维护与发布.md)。下文保留完整功能与验收长文。
+> **先看工程入口**：[docs/README.md](docs/README.md)（文档总入口）· [docs/项目未来规划.md](docs/项目未来规划.md)（S29+ 路线图/1.0 门禁/待拍板决策）· [docs/开发指南.md](docs/开发指南.md)（接手/扩展/排错）· [docs/维护与发布.md](docs/维护与发布.md)（版本/发布检查单）· [docs/项目结构.md](docs/项目结构.md) · [CONTRIBUTING.md](CONTRIBUTING.md)。日常改动用 `npm run doctor` / `npm run verify` / `npm run verify:full`；发布与产物见 [docs/维护与发布.md](docs/维护与发布.md)。下文保留完整功能与验收长文。
 
 **三职业与 82 张职业牌 + 4 张诅咒**
 - 骑士·塞德里克（75 HP，誓约 3，残破战旗）、女巫·莫伊拉（65 HP，奥能 5/最高 7，裂纹法球）、游侠·罗文（70 HP，连击点 3/最高 5，猎人徽记）。
@@ -261,6 +261,8 @@ docs/（入口 docs/README.md）、artifacts/（说明 artifacts/README.md）、
 17. **S28 地图总览边界**：总览用 CSS `zoom` + 固定宽度只读缩放（桌面 `.map-board zoom:.28; width:2800px` → 784×357；≤1000px 宽 `width:1200px` → 手机约 336×357）；节点 `pointer-events:none` 不可点选，Inspector 的进入按钮仍可用且节点变化会自动退出总览；总览中节点标签约 3px 不可读，定位为看全图形状/进度，精细阅读/选择回正常路线。改 `.map-scroll` 宽度、地图行数、字号或移除 CSS zoom 时需重跑 `mapOverviewToggle` 与视觉；旧 Firefox 的 CSS zoom 表现可能不同（实测目标为 Chromium/WebView/Electron）。详见 [第三十二开发块](docs/开发进度-第三十二开发块.md)。
 
 ## 下一步
+
+> 完整路线图、优先级矩阵、1.0 发布门禁与接下来 S29–S31 的具体工作包见 **[项目未来规划](docs/项目未来规划.md)**。以下为摘要。
 
 1. **后续平衡**：按 [48 种子复核](docs/平衡复核-A19-A20-48种子.md)，A19/A20 点估计约 15.3%（略高于上限），职业分层稳定为 游侠 33.3% / 女巫 11.5% / 骑士 1.0%；优先让骑士也接受受限整回合规划并补充真人样本，再决定是否做骑士职业专属补强（不要只凭 bot 数据调数值）；引入更多真人试玩复核隐藏 Boss/第三枚灰烬。
 2. **原生与桌面发布**：在允许 USB 安装的真机/模拟器上完成 Android debug APK 全流程走查（S25 已取得安装+冷启动证据，S26 被 MIUI 安装限制挡住；需在设备上允许 USB 安装或换设备/模拟器）；在 Android Studio 做 release 签名/AAB。在 macOS 上重建 iOS 工程并出 IPA；Windows 代码签名；可选自动更新与崩溃上报。
