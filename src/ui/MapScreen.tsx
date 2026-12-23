@@ -66,6 +66,7 @@ export function MapScreen() {
   const usePotion = useGame((s) => s.usePotion);
   const abandonRun = useGame((s) => s.abandonRun);
   const [showDeck, setShowDeck] = useState(false);
+  const [overview, setOverview] = useState(false);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLElement | null>(null);
@@ -120,6 +121,7 @@ export function MapScreen() {
   useEffect(() => {
     setPinnedId(null);
     setHoverId(null);
+    setOverview(false);
   }, [run.currentNodeId, run.act]);
 
   // 首帧后再定位一次，防止字体或布局晚到造成偏移。
@@ -258,6 +260,22 @@ export function MapScreen() {
       : current
         ? t("map.recenterCurrent")
         : t("map.recenterStart");
+
+  /** 全图总览：只读缩放，不改变路线/预览状态；退出时回到当前 frontier。 */
+  const toggleOverview = () => {
+    const next = !overview;
+    setOverview(next);
+    window.requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (next) {
+        el.scrollLeft = 0;
+        el.scrollTop = 0;
+      } else {
+        scrollToFrontier(false);
+      }
+    });
+  };
 
   /** 把键盘焦点移到节点，并只滚动地图容器把该节点居中（不滚动整页）。 */
   const focusMapNode = (nodeId: string) => {
@@ -438,7 +456,7 @@ export function MapScreen() {
       </section>
 
       <div className="map-layout">
-        <div className="map-stage">
+        <div className={`map-stage${overview ? " is-overview" : ""}`} data-overview={overview ? "true" : "false"}>
           <div className="map-stage-head">
             <div className="map-legend" aria-label={t("map.legendAria")}>
               {(Object.keys(NODE_TYPE_LABEL_I18N) as NodeType[]).map((type) => (
@@ -463,6 +481,18 @@ export function MapScreen() {
               <Icon name="eye" /> {recenterLabel}
             </button>
           </div>
+
+          <button
+            type="button"
+            className={`map-overview-btn${overview ? " is-active" : ""}`}
+            data-testid="map-overview"
+            aria-pressed={overview}
+            onClick={toggleOverview}
+            aria-label={overview ? t("map.overviewExitAria") : t("map.overviewAria")}
+            title={overview ? t("map.overviewExitAria") : t("map.overviewAria")}
+          >
+            <Icon name="eye" /> {overview ? t("map.overviewExit") : t("map.overview")}
+          </button>
 
           <section
             ref={scrollRef}

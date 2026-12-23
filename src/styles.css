@@ -6001,3 +6001,73 @@ html[data-fx-quality="lite"] .fx-heal-mote:nth-child(n + 5) {
 html[data-fx-quality="lite"] .fx-flash {
   opacity: 0.45;
 }
+
+/* S28：地图全图总览（只读缩放；不改路线/预览/节点数据）。按钮浮在地图右上角，不占标题行高度。 */
+.map-overview-btn {
+  position: absolute;
+  top: 42px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid rgba(232, 198, 119, 0.38);
+  border-radius: 999px;
+  background: rgba(22, 16, 10, 0.88);
+  color: #e8c677;
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.map-overview-btn .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.map-overview-btn:hover,
+.map-overview-btn:focus-visible {
+  border-color: rgba(232, 198, 119, 0.8);
+  background: rgba(44, 32, 18, 0.95);
+}
+
+.map-stage.is-overview .map-overview-btn,
+.map-overview-btn.is-active {
+  border-color: rgba(243, 217, 143, 0.86);
+  background: rgba(74, 54, 24, 0.94);
+  color: #f7e8c6;
+}
+
+.map-stage.is-overview .map-scroll {
+  overflow: hidden;
+  align-items: flex-start;
+  padding: 4px 0;
+}
+
+.map-stage.is-overview .map-board {
+  zoom: 0.28;
+  width: 2800px;
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .map-stage.is-overview .map-board {
+    zoom: 0.28;
+    width: 1200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .map-overview-btn {
+    top: 38px;
+    right: 8px;
+    min-height: 44px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+  }
+}

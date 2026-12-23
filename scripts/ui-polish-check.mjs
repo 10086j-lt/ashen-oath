@@ -240,6 +240,54 @@ for (const [name, viewport] of [["battleLargeDesktop", viewports.desktop], ["bat
     m.intel.enemies.length > 0 &&
     m.intel.bottom <= m.winH;
   details.mapLargeDesktop = m;
+  // S28：全图总览只读缩放适配地图滚动区（大字号桌面下），再次点击回到正常路线视图。
+  await page.click('[data-testid="map-overview"]');
+  await page.waitForTimeout(220);
+  const overview = await page.evaluate(() => {
+    const stage = document.querySelector(".map-stage");
+    const board = document.querySelector(".map-board");
+    const scroll = document.querySelector(".map-scroll");
+    const btn = document.querySelector('[data-testid="map-overview"]');
+    const node = document.querySelector('[data-testid^="map-node-"]');
+    if (!stage || !board || !scroll || !btn || !node) return null;
+    const b = board.getBoundingClientRect();
+    const s = scroll.getBoundingClientRect();
+    return {
+      flag: stage.dataset.overview ?? "",
+      pressed: btn.getAttribute("aria-pressed"),
+      text: btn.textContent?.trim() ?? "",
+      board: { w: Math.round(b.width), h: Math.round(b.height), top: Math.round(b.top), bottom: Math.round(b.bottom) },
+      scroll: { w: Math.round(s.width), h: Math.round(s.height), top: Math.round(s.top), bottom: Math.round(s.bottom) },
+      nodePointerEvents: getComputedStyle(node).pointerEvents,
+      docH: document.documentElement.scrollHeight,
+      docW: document.documentElement.scrollWidth,
+      winH: innerHeight,
+      winW: innerWidth,
+    };
+  });
+  await page.click('[data-testid="map-overview"]');
+  await page.waitForTimeout(220);
+  const overviewOff = await page.evaluate(() => ({
+    flag: document.querySelector(".map-stage")?.dataset.overview ?? "",
+    pressed: document.querySelector('[data-testid="map-overview"]')?.getAttribute("aria-pressed") ?? "",
+    docH: document.documentElement.scrollHeight,
+  }));
+  checks.mapOverviewToggle =
+    overview !== null &&
+    overview.flag === "true" &&
+    overview.pressed === "true" &&
+    overview.text.length > 0 &&
+    overview.board.w <= overview.scroll.w + 1 &&
+    overview.board.h <= overview.scroll.h + 1 &&
+    overview.board.top >= overview.scroll.top - 1 &&
+    overview.board.bottom <= overview.scroll.bottom + 1 &&
+    overview.nodePointerEvents === "none" &&
+    overview.docH <= overview.winH + 1 &&
+    overview.docW <= overview.winW + 1 &&
+    overviewOff.flag === "false" &&
+    overviewOff.pressed === "false" &&
+    overviewOff.docH <= overview.winH + 1;
+  details.mapOverview = { overview, overviewOff };
   await context.close();
 }
 
