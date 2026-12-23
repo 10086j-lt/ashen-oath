@@ -93,7 +93,7 @@
 | S27 收尾自检 / UI 回归日志 | [artifacts/self-check-s27.log](../artifacts/self-check-s27.log) · [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/verify-s27.log](../artifacts/verify-s27.log) | `selfCheckOk: true`（25 文件 / 240 测试）；UI **18/18**（含 `settingsFxQuality`）；`verify:full` exit 0 |
 | Electron 冒烟报告 | `artifacts/electron-s27/smoke-unpacked.json`、`smoke-portable.json` | 目录版 30/30、便携版 5/5（S26 为 `electron-s26/`） |
 | Android 构建/签名/包信息；真机记录 | `artifacts/android-s27/`；[artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md) | `build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`；S25 真机安装+冷启动成功、S26 第二台真机被系统 USB 安装限制挡住（见记录）；S27 未新增真机 |
-| 平衡抽样数据 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s20.json](../artifacts/balance-s20.json) · [artifacts/balance-s19.json](../artifacts/balance-s19.json) · [artifacts/balance-s18.json](../artifacts/balance-s18.json) | 当前规则基线仍是 S21 抽样（S22–S27 未改规则）；没有 `balance-s24.json` |
+| 平衡抽样数据 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) · [平衡复核：A19/A20 48 种子](平衡复核-A19-A20-48种子.md) · [artifacts/balance-s20.json](../artifacts/balance-s20.json) · [artifacts/balance-s19.json](../artifacts/balance-s19.json) · [artifacts/balance-s18.json](../artifacts/balance-s18.json) | 规则基线仍为 S21（S22–S27 未改规则）；S27 追加 A19/A20 48 种子复核：两档各 22/144=15.3%，K1/96、W11/96、R32/96（详见复核文档）；没有 `balance-s24.json` |
 
 > 以上为当前保留的代表性报告；完整清单（含 `*.log`、历史 `map-*`/`sts-*`/`insc-*` 截图）见 [artifacts/README](../artifacts/README.md)。日志与截图可重新生成，不入版本管理。
 
@@ -108,7 +108,7 @@
 | 当前 Android 调试包 | [Ashen-Oath-S27-android-debug.apk](../release/Ashen-Oath-S27-android-debug.apk) | debug 签名，不是商店发布包；S25 有真机安装+冷启动证据，S26 真机被系统限制，完整走查未完成 |
 | 历史试玩包 | `artifacts/ashen-oath-s5…s24-playtest-windows-portable.zip` | 保留作历史对照，不代表当前版本 |
 | 测试夹具（E2E 契约） | [artifacts/fixtures/](../artifacts/fixtures/) | `boss-save.json`、`floater-save.json`、`keyboard-save.json`、`shop-save.json`、`treasure-save.json` 等 9 个；**不可删** |
-| 平衡抽样 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) 等 | 由 `node scripts/balance-sample.mjs` 生成，完整约 9–12 分钟 |
+| 平衡抽样 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) 等 | 由 `node scripts/balance-sample.mjs` 生成；S21 全量约 12 分钟；S27 追加 A19/A20×48 种子约 138s，见 [复核文档](平衡复核-A19-A20-48种子.md) |
 | S24 审计与 UI 回归 | [artifacts/ui-audit-s24.md](../artifacts/ui-audit-s24.md) · [artifacts/ui-polish/](../artifacts/ui-polish/) | 审计原图 `artifacts/audit-s24/`；优化后截图 `artifacts/ui-polish/` |
 | 平台构建报告 | `artifacts/electron-s27/`、`artifacts/android-s27/`（历史 `-s18`…`-s26`） | 每次构建/冒烟写入对应版本目录 |
 
