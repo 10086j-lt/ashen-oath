@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+  <title>女巫 · 莫伊拉 — 拾起余烬的奥术师</title>
+  <defs>
+    <linearGradient id="wi-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0c18"/>
+      <stop offset=".5" stop-color="#140d1e"/>
+      <stop offset="1" stop-color="#050408"/>
+    </linearGradient>
+    <radialGradient id="wi-moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e6fff6" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#7fc3b1" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2a5c63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wi-robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2360"/>
+      <stop offset=".45" stop-color="#2a1338"/>
+      <stop offset="1" stop-color="#0a0610"/>
+    </linearGradient>
+    <linearGradient id="wi-hat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b2a63"/>
+      <stop offset=".5" stop-color="#241234"/>
+      <stop offset="1" stop-color="#0c0714"/>
+    </linearGradient>
+    <linearGradient id="wi-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe9dc"/>
+      <stop offset=".55" stop-color="#a79db8"/>
+      <stop offset="1" stop-color="#5b4c6c"/>
+    </linearGradient>
+    <radialGradient id="wi-skin" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#f1e6d8"/>
+      <stop offset=".6" stop-color="#c9b6ab"/>
+      <stop offset="1" stop-color="#6d5a63"/>
+    </radialGradient>
+    <linearGradient id="wi-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4a8"/>
+      <stop offset=".45" stop-color="#c8a24a"/>
+      <stop offset="1" stop-color="#6a4a1c"/>
+    </linearGradient>
+    <radialGradient id="wi-orb" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff7dc"/>
+      <stop offset=".3" stop-color="#ffc46a"/>
+      <stop offset=".62" stop-color="#b254a0"/>
+      <stop offset="1" stop-color="#3a1c63" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wi-lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0c4"/>
+      <stop offset=".4" stop-color="#ffb04c"/>
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wi-vig" cx=".5" cy=".44" r=".78">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".82"/>
+    </radialGradient>
+    <filter id="wi-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="wi-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="23" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.6  0 0 0 0 0.55  0 0 0 0 0.7  0 0 0 0.3 0"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="480" fill="url(#wi-bg)"/>
+  <!-- 月与星 -->
+  <circle cx="118" cy="112" r="152" fill="url(#wi-moon)" opacity=".8"/>
+  <circle cx="118" cy="112" r="62" fill="#0f1722" opacity=".55"/>
+  <circle cx="118" cy="112" r="62" fill="none" stroke="#a8e3d2" stroke-width="2" opacity=".7"/>
+  <path d="M74 94 A48 48 0 0 1 158 86" fill="none" stroke="#e6fff6" stroke-width="3" opacity=".45"/>
+  <g fill="#d7f3ea" opacity=".65">
+    <circle cx="44" cy="70" r="1.2"/><circle cx="250" cy="54" r="1.4"/><circle cx="300" cy="96" r="1"/>
+    <circle cx="288" cy="36" r="1.1"/><circle cx="206" cy="32" r="1"/><circle cx="64" cy="34" r="1"/>
+  </g>
+
+  <!-- 枯树剪影 -->
+  <g fill="none" stroke="#070a10" stroke-linecap="round">
+    <path d="M0 480 L0 400 C20 392 30 370 28 340 M28 372 C44 356 52 340 54 322 M20 388 C8 372 6 356 8 342" stroke-width="9"/>
+    <path d="M360 480 L360 388 C338 380 330 356 332 330 M332 360 C316 346 308 330 306 314 M344 380 C354 364 356 346 354 334" stroke-width="8"/>
+    <path d="M58 336 L52 316 M306 318 L312 300 M6 344 L2 326 M354 332 L358 316" stroke-width="3"/>
+  </g>
+
+  <!-- 法杖 -->
+  <path d="M292 480 C296 410 298 350 296 292 C294 252 300 224 312 206 C322 192 336 192 340 204 C343 214 334 222 326 214" fill="none" stroke="#2a1b14" stroke-width="8" stroke-linecap="round"/>
+  <path d="M298 480 C302 412 303 352 301 294" fill="none" stroke="#7d5a38" stroke-width="2" opacity=".55"/>
+  <path d="M312 208 C304 196 292 192 282 196 M322 196 C328 184 338 178 348 178" fill="none" stroke="#2a1b14" stroke-width="4" stroke-linecap="round"/>
+  <!-- 杖头挂灯 -->
+  <path d="M336 202 C344 218 344 232 336 244" fill="none" stroke="#c8a24a" stroke-width="1.6"/>
+  <circle cx="336" cy="256" r="30" fill="url(#wi-lamp)" opacity=".85"/>
+  <path d="M327 246 L345 246 L349 264 L340 276 L331 264 Z" fill="#1a1014" stroke="#c8a24a" stroke-width="1.6"/>
+  <path d="M331 250 L341 250 L343 262 L336 270 L329 262 Z" fill="#ffc66d" filter="url(#wi-glow)" opacity=".95"/>
+  <path d="M336 242 L336 246 M327 246 L324 240 M345 246 L348 240" stroke="#c8a24a" stroke-width="1.6"/>
+
+  <!-- 长袍 -->
+  <path d="M108 480 C112 428 130 384 154 350 L150 300 L214 300 L210 344 C232 380 252 430 258 480 Z" fill="url(#wi-robe)"/>
+  <path d="M150 300 C140 340 132 400 128 480 M210 300 C224 344 236 402 240 480" fill="none" stroke="#6a3c85" stroke-width="2" opacity=".45"/>
+  <path d="M180 340 L180 480" stroke="#0a0610" stroke-width="3" opacity=".5"/>
+  <!-- 高领 -->
+  <path d="M150 306 C126 288 118 262 122 238 C140 256 152 272 164 286 Z" fill="#241234"/>
+  <path d="M210 306 C234 288 242 262 238 238 C220 256 208 272 196 286 Z" fill="#1c0e2a"/>
+  <path d="M122 238 C132 256 144 270 158 282 M238 238 C228 256 216 270 202 282" fill="none" stroke="url(#wi-gold)" stroke-width="1.6" opacity=".65"/>
+  <!-- 腰带与挂饰 -->
+  <path d="M154 366 Q180 378 208 364 L212 380 Q180 396 150 380 Z" fill="#1a0f24" stroke="url(#wi-gold)" stroke-width="2"/>
+  <path d="M180 384 L180 402 L174 414 L180 426 L186 414 L180 402 Z" fill="#7fc3b1" opacity=".85" filter="url(#wi-glow)"/>
+  <circle cx="180" cy="372" r="6" fill="url(#wi-gold)"/>
+  <circle cx="180" cy="372" r="2.4" fill="#8f3cff"/>
+
+  <!-- 右臂持杖 -->
+  <path d="M214 330 C240 332 270 342 288 366 C298 380 298 396 290 402 C276 398 258 380 228 360 Z" fill="url(#wi-robe)"/>
+  <path d="M266 346 C278 354 288 366 292 380" fill="none" stroke="#6a3c85" stroke-width="2" opacity=".5"/>
+  <!-- 左手与法球 -->
+  <path d="M152 336 C136 348 116 354 102 346 C92 338 96 326 106 322 C122 314 140 318 154 324 Z" fill="url(#wi-robe)"/>
+  <path d="M104 344 C96 332 96 318 102 306 C106 298 114 300 114 310 L120 312 C126 300 134 300 134 310 C134 322 128 336 120 344 Z" fill="url(#wi-skin)"/>
+  <path d="M106 322 C108 312 110 306 114 304 M118 318 C120 308 124 302 128 302 M126 322 C128 314 130 310 132 306" fill="none" stroke="#7d6570" stroke-width="1.2" opacity=".7"/>
+  <!-- 法球 -->
+  <circle cx="116" cy="292" r="46" fill="url(#wi-orb)" opacity=".9"/>
+  <circle cx="116" cy="292" r="14" fill="#fff3d4" filter="url(#wi-glow)"/>
+  <g fill="none" stroke="#ffd58f" stroke-width="1.6" opacity=".85">
+    <ellipse cx="116" cy="292" rx="27" ry="10" transform="rotate(-28 116 292)"/>
+    <ellipse cx="116" cy="292" rx="27" ry="10" transform="rotate(36 116 292)"/>
+    <circle cx="116" cy="292" r="22" stroke-dasharray="3 7" opacity=".7"/>
+  </g>
+  <g fill="#ffe9bd">
+    <circle cx="88" cy="276" r="1.8"/><circle cx="140" cy="270" r="1.5"/><circle cx="128" cy="318" r="1.4"/>
+    <circle cx="96" cy="304" r="1.2"/><circle cx="152" cy="298" r="1.2"/>
+  </g>
+
+  <!-- 头发（后层） -->
+  <path d="M146 258 C130 284 126 330 132 372 C142 348 146 320 152 300 Z" fill="url(#wi-hair)" opacity=".9"/>
+  <path d="M218 258 C236 284 238 332 230 376 C222 348 216 320 210 300 Z" fill="url(#wi-hair)" opacity=".9"/>
+
+  <!-- 面部 -->
+  <path d="M162 286 L158 318 Q180 330 202 318 L198 286 Z" fill="#9c8790"/>
+  <ellipse cx="180" cy="272" rx="26" ry="33" fill="url(#wi-skin)"/>
+  <path d="M154 270 C154 246 166 236 180 236 C194 236 206 246 206 270 C200 256 192 250 180 250 C168 250 160 256 154 270 Z" fill="#2b1a33" opacity=".85"/>
+  <!-- 眼睛 -->
+  <g filter="url(#wi-glow)">
+    <path d="M164 272 Q170 266 177 272 Q170 277 164 272 Z" fill="#a9f2df"/>
+    <path d="M184 272 Q190 266 197 272 Q190 277 184 272 Z" fill="#a9f2df"/>
+  </g>
+  <path d="M163 271 Q170 265 178 271 M183 271 Q190 265 198 271" fill="none" stroke="#3a2a44" stroke-width="1.6"/>
+  <path d="M180 276 L178 288 L183 289" fill="none" stroke="#8a6f7c" stroke-width="1.3"/>
+  <path d="M172 299 Q180 295 188 299 Q180 304 172 299 Z" fill="#6c2b3e"/>
+  <path d="M172 299 Q180 296 188 299" fill="none" stroke="#3b1a26" stroke-width="1"/>
+  <!-- 额间余烬印记 -->
+  <path d="M180 251 L184 260 L180 267 L176 260 Z" fill="#ffd58f" filter="url(#wi-glow)"/>
+  <!-- 发丝（前层） -->
+  <path d="M152 252 C148 282 150 318 158 344 C164 318 164 288 168 264 Z" fill="url(#wi-hair)"/>
+  <path d="M208 252 C214 284 210 320 202 350 C196 320 196 288 192 264 Z" fill="url(#wi-hair)"/>
+  <path d="M160 244 C168 236 192 236 200 244" fill="none" stroke="#efe9dc" stroke-width="2" opacity=".55"/>
+
+  <!-- 尖帽 -->
+  <path d="M108 240 C118 218 152 208 180 206 C212 208 254 218 272 240 C252 254 216 260 180 258 C146 260 122 252 108 240 Z" fill="url(#wi-hat)"/>
+  <path d="M154 212 C158 166 172 112 204 68 C216 52 234 44 248 52 C232 58 222 72 216 90 C200 130 202 168 214 208 C198 216 170 216 154 212 Z" fill="url(#wi-hat)"/>
+  <path d="M156 208 C162 164 176 116 202 78" fill="none" stroke="#8b63a8" stroke-width="2" opacity=".55"/>
+  <path d="M214 206 C202 164 202 128 218 90" fill="none" stroke="#0a0610" stroke-width="3" opacity=".55"/>
+  <!-- 帽带与扣 -->
+  <path d="M154 196 C172 206 198 206 216 196 L217 210 C198 218 172 218 152 210 Z" fill="url(#wi-gold)"/>
+  <rect x="172" y="196" width="17" height="18" rx="2" fill="#1a1014" stroke="url(#wi-gold)" stroke-width="2.4"/>
+  <path d="M180.5 200 L184 206 L180.5 212 L177 206 Z" fill="#ffc66d"/>
+  <!-- 帽檐装饰 -->
+  <path d="M112 240 C128 222 154 212 180 208" fill="none" stroke="#c8a24a" stroke-width="1.4" opacity=".55"/>
+  <path d="M236 64 C244 60 250 52 250 44 C242 50 236 56 232 64 Z" fill="#8b63a8" opacity=".8"/>
+
+  <!-- 飘散余烬 -->
+  <g filter="url(#wi-glow)">
+    <circle cx="64" cy="230" r="2.6" fill="#ffb35c"/>
+    <circle cx="310" cy="160" r="2" fill="#ffb35c"/>
+    <circle cx="264" cy="320" r="2.2" fill="#7fc3b1"/>
+    <circle cx="46" cy="330" r="2" fill="#7fc3b1"/>
+  </g>
+  <g fill="#ffd58f" opacity=".75">
+    <circle cx="80" cy="190" r="1.2"/><circle cx="322" cy="290" r="1.2"/><circle cx="52" cy="286" r="1"/>
+  </g>
+
+  <rect width="360" height="480" fill="url(#wi-vig)"/>
+  <rect width="360" height="480" filter="url(#wi-grain)" opacity=".28" style="mix-blend-mode:overlay"/>
+</svg>

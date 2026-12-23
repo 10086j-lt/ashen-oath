@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="68" viewBox="0 0 64 68" fill="none">
+  <!-- Ashen Oath · original blood-wax blob for card cost / seals (self-authored, 2026) -->
+  <defs>
+    <radialGradient id="waxg" cx=".36" cy=".28" r=".78">
+      <stop offset="0" stop-color="#cf4d3d"/>
+      <stop offset=".36" stop-color="#9c241b"/>
+      <stop offset=".74" stop-color="#66120f"/>
+      <stop offset="1" stop-color="#390807"/>
+    </radialGradient>
+  </defs>
+  <!-- drip blob outline -->
+  <path d="M32 3 C 44 3 55 12 57 25 C 59 34 53 40 53 46 C 53 52 60 54 58 60 C 56 65 49 64 48 58 C 47 52 41 50 37 52 C 34 54 33 61 30 64 C 25 68 19 64 21 58 C 23 52 10 46 7 34 C 4 21 17 4 32 3 Z" fill="url(#waxg)" stroke="#120606" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- raised rim highlight -->
+  <path d="M17 23 C 20 14 28 9 37 8.6" stroke="#ffb9a2" stroke-opacity=".38" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M11 31 C 10 37 12 41 16 44" stroke="#2a0605" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- pocked wax -->
+  <circle cx="45" cy="22" r="1.4" fill="#2a0605" opacity=".55"/>
+  <circle cx="39" cy="33" r="1" fill="#2a0605" opacity=".5"/>
+  <circle cx="23" cy="38" r="1.2" fill="#ffb9a2" opacity=".22"/>
+  <circle cx="33" cy="57" r="1" fill="#2a0605" opacity=".5"/>
+</svg>

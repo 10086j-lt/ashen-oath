@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>灰烬誓约 · 资源预览</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>" />
+<link rel="stylesheet" href="../assets/fonts/noto-serif-sc/index.css" />
+<link rel="stylesheet" href="../assets/fonts/zcool-xiaowei/400.css" />
+<link rel="stylesheet" href="../assets/fonts/cinzel/400.css" />
+<style>
+  :root {
+    --parchment: #1c1510;
+    --paper: #2a2118;
+    --gold: #c8a24a;
+    --gold-bright: #e8c677;
+    --bone: #e9dcc0;
+    --blood: #8b1e1e;
+    --ink: #0e0b08;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(200,162,74,.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(139,30,30,.18), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px),
+      #120e0a;
+    color: var(--bone);
+    font-family: 'Noto Serif SC Variable', 'Songti SC', serif;
+    min-height: 100vh;
+    padding: 36px clamp(18px, 4vw, 56px) 48px;
+  }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid rgba(200,162,74,.35); padding-bottom: 18px; margin-bottom: 28px; }
+  .hero h1 { font-family: 'ZCOOL XiaoWei', serif; font-weight: 400; font-size: clamp(34px, 5vw, 56px); margin: 0; letter-spacing: .08em; color: var(--gold-bright); text-shadow: 0 2px 0 #000, 0 0 24px rgba(200,162,74,.25); }
+  .hero .latin { font-family: 'Cinzel', serif; letter-spacing: .38em; color: #9c8a63; font-size: 14px; margin-top: 8px; }
+  .hero .ver { font-size: 13px; color: #8b7c5f; text-align: right; line-height: 1.8; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+  .col-5 { grid-column: span 5; } .col-4 { grid-column: span 4; } .col-3 { grid-column: span 3; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; } .col-12 { grid-column: span 12; }
+  @media (max-width: 900px) { .col-5,.col-4,.col-3,.col-7,.col-8 { grid-column: span 12; } }
+
+  .panel {
+    border: 24px solid transparent;
+    border-image: url('../assets/kenney/ui/UI Adventure Pack/panel_brown.png') 24 fill / 24px stretch;
+    border-radius: 0;
+    padding: 14px 16px;
+    filter: drop-shadow(0 14px 24px rgba(0,0,0,.45));
+  }
+  .panel h2 { font-family: 'ZCOOL XiaoWei', serif; font-weight: 400; font-size: 22px; color: var(--gold-bright); margin: 0 0 10px; letter-spacing: .06em; }
+  .panel p, .panel li { font-size: 14px; line-height: 1.85; color: #efe3cb; margin: 4px 0; }
+  .panel ul { margin: 0; padding-left: 18px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-family: 'ZCOOL XiaoWei', serif; font-size: 18px; color: #2b1d0f; background: url('../assets/kenney/ui/UI Adventure Pack/buttonLong_brown.png') center / 100% 100% no-repeat; border: none; cursor: pointer; margin: 6px 8px 6px 0; filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
+  .btn.gold { background-image: url('../assets/kenney/ui/UI Adventure Pack/buttonLong_beige.png'); color: #3a2410; }
+  .btn.small { background-image: url('../assets/kenney/ui/UI Adventure Pack/buttonLong_grey.png'); font-size: 15px; padding: 8px 16px; }
+  .bars { display: grid; gap: 8px; margin-top: 12px; }
+  .bar { position: relative; height: 22px; background: url('../assets/kenney/ui/UI Pack - Adventure/progress_white_border.png') center / 100% 100% no-repeat; }
+  .bar i { position: absolute; inset: 3px; width: var(--w, 60%); background: url('../assets/kenney/ui/UI Pack - Adventure/progress_red.png') center / 100% 100% no-repeat; display: block; }
+  .bar.blue i { background-image: url('../assets/kenney/ui/UI Pack - Adventure/progress_blue.png'); }
+  .bar.green i { background-image: url('../assets/kenney/ui/UI Pack - Adventure/progress_green.png'); }
+  .bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #fff; text-shadow: 0 1px 2px #000; }
+
+  .cards { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
+  .card { position: relative; width: 250px; aspect-ratio: 5 / 7; border-radius: 14px; padding: 12px 12px 14px; background: linear-gradient(160deg, #3a2c1e 0%, #221810 55%, #1a120c 100%); box-shadow: 0 0 0 2px #6c5327, 0 0 0 5px #2a1f12, 0 18px 34px rgba(0,0,0,.55); display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .card::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(200,162,74,.55); border-radius: 9px; pointer-events: none; }
+  .card .cost { position: absolute; left: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 24px; color: #fff3d6; background: radial-gradient(circle at 35% 30%, #d9a441, #7c3b16 65%, #3a1608); box-shadow: 0 0 0 2px #e8c677, 0 0 0 5px #2a1f12, 0 6px 12px rgba(0,0,0,.5); z-index: 2; }
+  .card .art { width: 100%; height: 46%; margin-top: 8px; border-radius: 8px; background: radial-gradient(circle at 50% 45%, rgba(200,162,74,.35), rgba(139,30,30,.18) 45%, rgba(0,0,0,.55) 78%), #1b130c; display: grid; place-items: center; border: 1px solid #7b5f2c; }
+  .icon-mask { display: inline-block; background: var(--gold-bright); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+  .card .art .icon-mask { width: 82px; height: 82px; filter: drop-shadow(0 0 14px rgba(232,198,119,.4)); }
+  .card h3 { font-family: 'ZCOOL XiaoWei', serif; font-weight: 400; font-size: 22px; margin: 12px 0 2px; color: var(--gold-bright); letter-spacing: .08em; text-align: center; }
+  .card .type { font-size: 11px; letter-spacing: .28em; color: #a8946d; font-family: 'Cinzel', 'Noto Serif SC Variable', serif; }
+  .card .rule { width: 70%; height: 1px; margin: 8px 0; background: linear-gradient(90deg, transparent, rgba(200,162,74,.7), transparent); }
+  .card .desc { font-size: 14px; line-height: 1.7; color: #f0e4cd; text-align: center; padding: 0 6px; }
+  .card .desc b { color: #ffd67a; font-weight: 600; }
+  .card .kw { margin-top: auto; font-size: 11px; color: #b39a6b; letter-spacing: .15em; }
+  .card.rare { box-shadow: 0 0 0 2px #c8a24a, 0 0 0 5px #2a1f12, 0 0 28px rgba(200,162,74,.35), 0 18px 34px rgba(0,0,0,.55); }
+  .card.curse { background: linear-gradient(160deg, #3a1a1a, #1b0d0d); box-shadow: 0 0 0 2px #8b1e1e, 0 0 0 5px #2a1f12, 0 18px 34px rgba(0,0,0,.55); }
+  .card.curse h3 { color: #ef8a7a; }
+
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; background: rgba(0,0,0,.25); border: 1px solid rgba(200,162,74,.18); border-radius: 8px; }
+  .icon-cell .icon-mask { width: 44px; height: 44px; }
+  .icon-cell span { font-size: 11px; color: #b9a884; font-family: 'Cinzel', 'Noto Serif SC Variable', serif; letter-spacing: .04em; }
+  .specimen { display: grid; gap: 10px; }
+  .specimen .zcool { font-family: 'ZCOOL XiaoWei', serif; font-size: 34px; color: var(--gold-bright); letter-spacing: .08em; }
+  .specimen .noto { font-family: 'Noto Serif SC Variable', serif; font-size: 16px; line-height: 1.9; }
+  .specimen .cinzel { font-family: 'Cinzel', serif; font-size: 26px; letter-spacing: .12em; color: #e0c88f; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border: 1px solid rgba(200,162,74,.5); border-radius: 999px; color: #cdb582; }
+  .foot { margin-top: 28px; color: #7e7057; font-size: 12px; line-height: 1.9; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>灰烬誓约</h1>
+      <div class="latin">ASHEN OATH · UI &amp; ART KIT PREVIEW</div>
+    </div>
+    <div class="ver">v0.1 概念预览 · 2026-12-16<br/>传统西幻 · 卡牌构筑 · 桌面 / 移动端</div>
+  </header>
+
+  <main class="grid">
+    <section class="col-7">
+      <div class="cards">
+        <article class="card">
+          <div class="cost">1</div>
+          <div class="art"><span class="icon-mask" style="mask-image:url('../assets/icons/broadsword.svg'); -webkit-mask-image:url('../assets/icons/broadsword.svg')"></span></div>
+          <h3>破甲斩</h3>
+          <div class="type">攻击 · 普通</div>
+          <div class="rule"></div>
+          <div class="desc">造成 <b>10</b> 点伤害，施加 <b>1</b> 层易伤。</div>
+          <div class="kw">升级：14 伤害 / 2 易伤</div>
+        </article>
+        <article class="card rare">
+          <div class="cost">2</div>
+          <div class="art"><span class="icon-mask" style="mask-image:url('../assets/icons/muscle-up.svg'); -webkit-mask-image:url('../assets/icons/muscle-up.svg')"></span></div>
+          <h3>誓约之力</h3>
+          <div class="type">能力 · 稀有</div>
+          <div class="rule"></div>
+          <div class="desc">战斗开始时获得 <b>2</b> 点力量；每回合开始时失去 <b>1</b> 点力量。</div>
+          <div class="kw">稀有 · 能力</div>
+        </article>
+        <article class="card curse">
+          <div class="cost">-</div>
+          <div class="art"><span class="icon-mask" style="mask-image:url('../assets/icons/cursed-star.svg'); -webkit-mask-image:url('../assets/icons/cursed-star.svg'); background:#e07a6a"></span></div>
+          <h3>悔恨</h3>
+          <div class="type">诅咒</div>
+          <div class="rule"></div>
+          <div class="desc">不可打出。回合结束时若在手牌，失去 <b>1</b> 点生命。</div>
+          <div class="kw">诅咒 · 不可打出</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="col-5">
+      <div class="panel">
+        <h2>肯尼奇幻 UI 组件</h2>
+        <p>面板、按钮与进度条来自 Kenney（CC0），可直接以 9-slice 方式用在战斗/地图/商店界面。</p>
+        <div>
+          <button class="btn gold">开始冒险</button>
+          <button class="btn">继续游戏</button>
+          <button class="btn small">返回</button>
+        </div>
+        <div class="bars">
+          <div class="bar"><i style="--w:74%"></i><span>生命 55 / 75</span></div>
+          <div class="bar blue"><i style="--w:46%"></i><span>格挡 / 护盾</span></div>
+          <div class="bar green"><i style="--w:28%"></i><span>经验</span></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <h2>字体样张</h2>
+        <div class="specimen">
+          <div class="zcool">余烬未熄，誓约犹在</div>
+          <div class="noto">当长明圣火熄灭，永夜自塔顶漫下。拾烬者携一枚余烬启程，在每一层塔的残垣间寻找被篡改的誓约。</div>
+          <div class="cinzel">ASHEN OATH · CARD &amp; RELIC</div>
+        </div>
+        <div class="chips"><span class="chip">Cinzel · OFL</span><span class="chip">Noto Serif SC · OFL</span><span class="chip">ZCOOL XiaoWei · OFL</span></div>
+      </div>
+    </section>
+
+    <section class="col-12">
+      <div class="panel">
+        <h2>game-icons 卡牌 / 遗物 / 敌人图标（CC BY 3.0）</h2>
+        <div class="icon-grid" id="icon-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot">
+    资源许可见 CREDITS.md 与 docs/开源资产清单.md · 图标通过 CSS mask 着色，统一为骨白 / 暗金 / 血红
+  </div>
+
+  <script>
+    const icons = [
+      ["broadsword","攻击"],["crossed-swords","战斗"],["shield-bash","盾击"],["bow-arrow","箭矢"],
+      ["flame-claws","火焰"],["ice-spell-cast","冰霜"],["bolt-spell-cast","奥术"],["heavy-lightning","闪电"],
+      ["healing-shield","护盾"],["thorn-helix","荆棘"],["regeneration","再生"],["poison-bottle","中毒"],
+      ["holy-grail","神圣"],["cursed-star","诅咒"],["muscle-up","力量"],["concentration-orb","奥能"],
+      ["crown-coin","金币"],["anvil-impact","锻造"],["scroll-unfurled","圣契"],["rune-stone","符文"],
+      ["black-knight-helm","骑士"],["wizard-face","女巫"],["rogue","游侠"],["archer","弓手"],
+      ["goblin-head","哥布林"],["skeleton-inside","骷髅"],["ghost","幽灵"],["ogre","食人魔"],
+      ["troll","巨魔"],["gargoyle","石像鬼"],["slime","史莱姆"],["werewolf","狼人"],
+      ["spiked-dragon-head","古龙"],["jeweled-chalice","圣杯"],["wolf-trap","陷阱"],["tattered-banner","战旗"]
+    ];
+    const grid = document.getElementById("icon-grid");
+    for (const [id, label] of icons) {
+      const cell = document.createElement("div");
+      cell.className = "icon-cell";
+      const m = document.createElement("span");
+      m.className = "icon-mask";
+      m.style.maskImage = `url('../assets/icons/${id}.svg')`;
+      m.style.webkitMaskImage = `url('../assets/icons/${id}.svg')`;
+      const cap = document.createElement("span");
+      cap.textContent = label;
+      cell.append(m, cap);
+      grid.appendChild(cell);
+    }
+  </script>
+</body>
+</html>

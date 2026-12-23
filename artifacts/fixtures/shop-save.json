@@ -1,0 +1,192 @@
+{
+  "version": 11,
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "run": {
+    "seed": 17,
+    "startedAt": 1797830766670,
+    "rng": 255636411,
+    "nextUid": 8,
+    "phase": "shop",
+    "classId": "knight",
+    "act": 1,
+    "thirdCardGroupUnlocked": true,
+    "ascension": 0,
+    "dailyKey": null,
+    "encounterIndex": 0,
+    "encounterIds": [],
+    "map": {
+      "rows": [
+        [
+          "n0"
+        ]
+      ],
+      "nodes": {
+        "n0": {
+          "id": "n0",
+          "row": 1,
+          "col": 1,
+          "type": "shop",
+          "next": []
+        }
+      }
+    },
+    "currentNodeId": "n0",
+    "player": {
+      "hp": 75,
+      "maxHp": 75
+    },
+    "gold": 1000,
+    "potions": [],
+    "inscriptions": [],
+    "trueNameEmbers": 0,
+    "emberInscriptionUsed": false,
+    "removals": 0,
+    "deck": [
+      {
+        "uid": "c0",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c1",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c2",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c3",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c4",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c5",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c6",
+        "defId": "holy-light",
+        "upgraded": false
+      },
+      {
+        "uid": "c7",
+        "defId": "shield-bash",
+        "upgraded": false
+      }
+    ],
+    "relics": [
+      "tattered-banner"
+    ],
+    "combat": null,
+    "rewardOptions": null,
+    "rewardRelicId": null,
+    "treasureRelicId": null,
+    "treasureGold": 0,
+    "treasureCursed": false,
+    "treasureOpened": true,
+    "treasureNeutralCardId": null,
+    "treasureNeutralTaken": false,
+    "shop": {
+      "cards": [
+        {
+          "defId": "vengeance",
+          "upgraded": true,
+          "price": 101,
+          "sold": false
+        },
+        {
+          "defId": "toughness",
+          "upgraded": false,
+          "price": 85,
+          "sold": false
+        },
+        {
+          "defId": "execute",
+          "upgraded": false,
+          "price": 73,
+          "sold": false
+        },
+        {
+          "defId": "battle-will",
+          "upgraded": false,
+          "price": 52,
+          "sold": false
+        },
+        {
+          "defId": "iron-wall",
+          "upgraded": false,
+          "price": 45,
+          "sold": false
+        }
+      ],
+      "neutralCards": [
+        {
+          "defId": "throwing-dagger",
+          "upgraded": false,
+          "price": 54,
+          "sold": false
+        },
+        {
+          "defId": "torch",
+          "upgraded": false,
+          "price": 50,
+          "sold": false
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "snake-fang",
+          "price": 189,
+          "sold": false
+        },
+        {
+          "relicId": "sharpening-stone",
+          "price": 160,
+          "sold": false
+        }
+      ],
+      "potions": [
+        {
+          "potionId": "fire",
+          "price": 47,
+          "sold": false
+        },
+        {
+          "potionId": "ember",
+          "price": 57,
+          "sold": false
+        },
+        {
+          "potionId": "strength",
+          "price": 49,
+          "sold": false
+        }
+      ],
+      "removalUsed": false,
+      "refreshes": 0
+    },
+    "currentEventId": null,
+    "eventsSeen": [],
+    "eventState": {},
+    "nextBattleEnemyStrength": 0,
+    "ending": null,
+    "hiddenBossDefeated": false,
+    "bossReward": null,
+    "stats": {
+      "fightsWon": 0,
+      "enemiesDefeated": 0,
+      "cardsPlayed": 0,
+      "damageDealt": 0,
+      "turns": 0
+    }
+  }
+}

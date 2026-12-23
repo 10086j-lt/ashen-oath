@@ -1,0 +1,125 @@
+{
+  "version": 11,
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "run": {
+    "seed": 1,
+    "startedAt": 1797830809538,
+    "rng": -2035282308,
+    "nextUid": 10,
+    "phase": "treasure",
+    "classId": "knight",
+    "act": 1,
+    "thirdCardGroupUnlocked": true,
+    "ascension": 0,
+    "dailyKey": null,
+    "encounterIndex": 0,
+    "encounterIds": [],
+    "map": {
+      "rows": [
+        [
+          "t0"
+        ]
+      ],
+      "nodes": {
+        "t0": {
+          "id": "t0",
+          "row": 1,
+          "col": 1,
+          "type": "treasure",
+          "next": []
+        }
+      }
+    },
+    "currentNodeId": "t0",
+    "player": {
+      "hp": 75,
+      "maxHp": 75
+    },
+    "gold": 99,
+    "potions": [],
+    "inscriptions": [],
+    "trueNameEmbers": 0,
+    "emberInscriptionUsed": false,
+    "removals": 0,
+    "deck": [
+      {
+        "uid": "c0",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c1",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c2",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c3",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c4",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c5",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c6",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c7",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c8",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c9",
+        "defId": "shield-bash",
+        "upgraded": false
+      }
+    ],
+    "relics": [
+      "tattered-banner",
+      "potion-belt"
+    ],
+    "combat": null,
+    "rewardOptions": null,
+    "rewardRelicId": null,
+    "treasureRelicId": "potion-belt",
+    "treasureGold": 0,
+    "treasureCursed": false,
+    "treasureOpened": true,
+    "treasureNeutralCardId": "holy-water",
+    "treasureNeutralTaken": false,
+    "shop": null,
+    "currentEventId": null,
+    "eventsSeen": [],
+    "eventState": {},
+    "nextBattleEnemyStrength": 0,
+    "ending": null,
+    "hiddenBossDefeated": false,
+    "bossReward": null,
+    "stats": {
+      "fightsWon": 0,
+      "enemiesDefeated": 0,
+      "cardsPlayed": 0,
+      "damageDealt": 0,
+      "turns": 0
+    }
+  }
+}

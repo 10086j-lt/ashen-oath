@@ -1,0 +1,122 @@
+{
+  "version": 11,
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "run": {
+    "seed": 7,
+    "startedAt": 1797915774329,
+    "rng": 1591618188,
+    "nextUid": 9,
+    "phase": "reward",
+    "classId": "knight",
+    "act": 1,
+    "thirdCardGroupUnlocked": true,
+    "ascension": 0,
+    "dailyKey": null,
+    "encounterIndex": 0,
+    "encounterIds": [],
+    "map": {
+      "rows": [
+        [
+          "n0"
+        ]
+      ],
+      "nodes": {
+        "n0": {
+          "id": "n0",
+          "row": 1,
+          "col": 1,
+          "type": "battle",
+          "encounterId": "throne-guard",
+          "next": []
+        }
+      }
+    },
+    "currentNodeId": "n0",
+    "pathNodeIds": [
+      "n0"
+    ],
+    "player": {
+      "hp": 58,
+      "maxHp": 75
+    },
+    "gold": 168,
+    "potions": [],
+    "inscriptions": [],
+    "trueNameEmbers": 0,
+    "emberInscriptionUsed": false,
+    "removals": 0,
+    "deck": [
+      {
+        "uid": "c0",
+        "defId": "holy-light",
+        "upgraded": false
+      },
+      {
+        "uid": "c1",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c2",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c3",
+        "defId": "cleave",
+        "upgraded": false
+      },
+      {
+        "uid": "c4",
+        "defId": "battle-will",
+        "upgraded": false
+      },
+      {
+        "uid": "c5",
+        "defId": "greed",
+        "upgraded": false
+      },
+      {
+        "uid": "c6",
+        "defId": "shield-bash",
+        "upgraded": false
+      },
+      {
+        "uid": "c7",
+        "defId": "iron-wall",
+        "upgraded": false
+      }
+    ],
+    "relics": [
+      "tattered-banner"
+    ],
+    "combat": null,
+    "rewardOptions": [
+      "cleave",
+      "iron-wall",
+      "battle-will"
+    ],
+    "rewardRelicId": "tattered-banner",
+    "treasureRelicId": null,
+    "treasureGold": 0,
+    "treasureCursed": false,
+    "treasureOpened": true,
+    "treasureNeutralCardId": null,
+    "treasureNeutralTaken": false,
+    "shop": null,
+    "currentEventId": null,
+    "eventsSeen": [],
+    "eventState": {},
+    "nextBattleEnemyStrength": 0,
+    "ending": null,
+    "hiddenBossDefeated": false,
+    "bossReward": null,
+    "stats": {
+      "fightsWon": 0,
+      "enemiesDefeated": 0,
+      "cardsPlayed": 0,
+      "damageDealt": 0,
+      "turns": 1
+    }
+  }
+}

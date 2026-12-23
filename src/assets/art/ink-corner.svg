@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+  <!-- Ashen Oath · original hand-inked corner bracket with brass rivet (self-authored, 2026) -->
+  <path d="M3 32 C3.6 20 6.4 9.6 13.4 6.4 C20 3.3 27 3.8 34 4.6" stroke="#070605" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M4.6 30 C5.4 19 8.4 10.8 14 8.2 C19.6 5.6 26 5.6 32 6.2" stroke="#c79c55" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M7.2 24 C8.2 16.6 10.4 12 15.4 10.2" stroke="#f1d79b" stroke-width="0.9" stroke-linecap="round" opacity=".75"/>
+  <circle cx="15.4" cy="15.6" r="4.2" fill="#0b0806"/>
+  <circle cx="15.4" cy="15.6" r="3" fill="#b98a44"/>
+  <circle cx="14.4" cy="14.5" r="1.05" fill="#ffe7b1"/>
+  <path d="M33.5 5.2 L37 4.7 M5.2 32.8 L4.7 36.2" stroke="#e07c3c" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+</svg>

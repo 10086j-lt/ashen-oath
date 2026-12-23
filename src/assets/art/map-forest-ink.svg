@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1284" viewBox="0 0 700 1284" preserveAspectRatio="none" fill="none">
+  <!-- Ashen Oath · original ink forest / ridge / cabin / campfire / eye drawings for the 7-column board
+       (self-authored, 2026, for theme-inscryption.css). Kept low-density so node seals and routes read on top. -->
+  <defs>
+    <g id="ip" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -48 L-11 -28 L-4 -29 L-17 -10 L-7 -11 L-22 10 L-3 8 L-3 23 L3 23 L3 8 L22 10 L7 -11 L17 -10 L4 -29 L11 -28 Z" stroke-width="1.9"/>
+      <path d="M0 -16 L0 10 M-6 -22 L0 -30 L6 -22" stroke-width="1.1" opacity=".7"/>
+    </g>
+    <g id="ip-trunk">
+      <path d="M0 0 L0 34 M0 14 L8 6 M0 20 L-8 12" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <radialGradient id="cabin-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e6a14c" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#e6a14c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke="#1b2016" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ── upper-left: forest line + ridge ── -->
+    <g opacity=".34">
+      <use href="#ip" transform="translate(86 148) scale(.92)"/>
+      <use href="#ip" transform="translate(122 162) scale(.72)"/>
+      <use href="#ip" transform="translate(156 150) scale(1.02)"/>
+      <use href="#ip" transform="translate(196 164) scale(.8)"/>
+      <use href="#ip" transform="translate(236 154) scale(.94)"/>
+      <use href="#ip" transform="translate(276 166) scale(.7)"/>
+      <path d="M52 184 C 112 176, 180 186, 244 178 C 270 175, 290 180, 312 176" stroke-width="1.8"/>
+      <path d="M64 190 C 118 184, 168 192, 222 186" stroke-width="1.1" opacity=".7"/>
+      <!-- ridge peaks -->
+      <path d="M330 178 L 364 128 L 386 154 L 414 112 L 446 164 L 470 140 L 506 182" stroke-width="2"/>
+      <path d="M356 148 L 364 140 L 374 152 M 400 132 L 414 120 L 428 144" stroke-width="1.2" opacity=".75"/>
+      <path d="M332 184 C 372 180, 430 186, 504 182" stroke-width="1.4" opacity=".7"/>
+    </g>
+
+    <!-- ── upper-right: the watching eye sigil ── -->
+    <g opacity=".36" transform="translate(606 118)">
+      <circle cx="0" cy="0" r="44" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="38" stroke-width="1.1" stroke-dasharray="60 8 26 7 100 9"/>
+      <path d="M-42 0 C -28 -20, -12 -28, 0 -28 C 12 -28, 28 -20, 42 0 C 28 20, 12 28, 0 28 C -12 28, -28 20, -42 0 Z" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="13.5" stroke-width="2"/>
+      <circle cx="0" cy="0" r="5" fill="#1b2016"/>
+      <path d="M0 -56 L 0 -47 M0 47 L 0 56 M-56 0 L -47 0 M47 0 L 56 0 M-34 -40 L -28 -34 M34 -40 L 28 -34 M-34 40 L -28 34 M34 40 L 28 34" stroke-width="2"/>
+    </g>
+
+    <!-- ── mid-left: pines + a small skull-less cairn of stones ── -->
+    <g opacity=".3">
+      <use href="#ip" transform="translate(46 420) scale(1.05)"/>
+      <use href="#ip" transform="translate(84 436) scale(.8)"/>
+      <use href="#ip" transform="translate(120 424) scale(.96)"/>
+      <path d="M20 462 C 70 454, 124 464, 152 456" stroke-width="1.7"/>
+      <ellipse cx="150" cy="486" rx="17" ry="8" stroke-width="1.6"/>
+      <ellipse cx="152" cy="472" rx="12" ry="6.4" stroke-width="1.6"/>
+      <ellipse cx="150" cy="461" rx="7.4" ry="4.6" stroke-width="1.6"/>
+      <path d="M138 500 C 146 506, 158 506, 166 500" stroke-width="1.2" opacity=".7"/>
+    </g>
+
+    <!-- ── mid-right: pines ── -->
+    <g opacity=".3">
+      <use href="#ip" transform="translate(566 430) scale(1.02)"/>
+      <use href="#ip" transform="translate(606 446) scale(.84)"/>
+      <use href="#ip" transform="translate(650 430) scale(1.08)"/>
+      <use href="#ip" transform="translate(684 448) scale(.76)"/>
+      <path d="M544 480 C 588 472, 640 482, 700 474" stroke-width="1.7"/>
+    </g>
+
+    <!-- ── mid: lone dead tree ── -->
+    <g opacity=".3" transform="translate(348 560)">
+      <path d="M0 62 C 2 40, -3 20, 0 0 M0 18 L -16 2 M-16 2 L -21 -10 M-16 2 L -6 -6 M0 30 L 16 14 M16 14 L 24 12 M16 14 L 18 2" stroke-width="2.2"/>
+      <path d="M-4 62 C 6 60, 12 62, 20 58" stroke-width="1.6"/>
+    </g>
+
+    <!-- ── cabin with smoking chimney (right-middle) ── -->
+    <g opacity=".42" transform="translate(612 636)">
+      <circle cx="6" cy="34" r="34" fill="url(#cabin-glow)"/>
+      <path d="M-30 24 L -30 2 L 0 -22 L 30 2 L 30 24 Z" stroke-width="2.4"/>
+      <path d="M-40 4 L 0 -28 L 40 4" stroke-width="2.6"/>
+      <path d="M-9 24 L -9 8 L 4 8 L 4 24" stroke-width="2.2"/>
+      <rect x="12" y="6" width="10" height="9" stroke-width="1.8" fill="#e6a14c" fill-opacity=".5"/>
+      <path d="M12 10.5 L 22 10.5 M17 6 L 17 15" stroke-width="1.1"/>
+      <path d="M-20 24 L -20 2 L -6 -10" stroke-width="1.1" opacity=".7"/>
+      <!-- chimney + smoke -->
+      <path d="M14 -20 L 14 -38 L 24 -38 L 24 -12" stroke-width="2.2"/>
+      <path d="M20 -42 C 28 -50, 16 -58, 26 -66 C 36 -74, 22 -82, 32 -92" stroke-width="1.8" opacity=".8"/>
+      <path d="M28 -40 C 36 -46, 30 -52, 38 -58" stroke-width="1.4" opacity=".65"/>
+      <!-- fence & ground -->
+      <path d="M-58 24 L 58 24 M-44 24 L -44 12 M -32 24 L -32 12 M36 24 L 36 12 M48 24 L 48 12 M-48 17 L 52 17" stroke-width="1.6"/>
+      <path d="M-70 30 C -40 26, -10 33, 22 29 C 46 26, 64 31, 82 27" stroke-width="1.5" opacity=".75"/>
+    </g>
+
+    <!-- ── campfire (left-lower) ── -->
+    <g opacity=".4" transform="translate(92 812)">
+      <path d="M-26 18 L 22 6 M-24 6 L 26 18" stroke-width="2.6"/>
+      <path d="M-16 26 C -22 12, -10 6, -6 -8 C -4 2, 2 -2, 4 -18 C 12 -6, 20 4, 14 16 C 20 14, 22 20, 18 26" stroke-width="2.2"/>
+      <path d="M-2 26 C -4 16, 2 12, 4 4 C 8 12, 10 18, 8 26" stroke-width="1.6"/>
+      <path d="M-10 -22 C -4 -34, 8 -36, 14 -28 M0 -38 C 6 -48, 18 -48, 24 -40" stroke-width="1.4" opacity=".65"/>
+      <path d="M-38 34 C -14 30, 12 36, 38 32" stroke-width="1.5" opacity=".7"/>
+    </g>
+
+    <!-- ── lower forest cluster ── -->
+    <g opacity=".32">
+      <use href="#ip" transform="translate(158 1030) scale(.9)"/>
+      <use href="#ip" transform="translate(194 1044) scale(.72)"/>
+      <use href="#ip" transform="translate(232 1032) scale(.98)"/>
+      <use href="#ip" transform="translate(274 1046) scale(.76)"/>
+      <path d="M124 1066 C 182 1058, 240 1068, 300 1060" stroke-width="1.8"/>
+      <path d="M386 1030 L 396 1012 L 406 1030 M402 1034 L 414 1012 L 426 1034 M422 1030 L 432 1016 L 442 1030" stroke-width="1.6" opacity=".8"/>
+      <path d="M372 1042 C 400 1038, 430 1044, 456 1040" stroke-width="1.4" opacity=".7"/>
+    </g>
+
+    <!-- ── bottom ridge friezes ── -->
+    <g opacity=".3">
+      <path d="M0 1258 L 22 1240 L 40 1256 L 62 1234 L 84 1254 L 104 1242 L 126 1258 L 150 1238 L 172 1254 L 196 1244 L 220 1258" stroke-width="1.9"/>
+      <path d="M250 1260 L 272 1244 L 292 1256 L 316 1236 L 338 1256 L 362 1244 L 384 1258 L 410 1240 L 432 1254 L 458 1244 L 482 1258" stroke-width="1.9"/>
+      <path d="M522 1258 L 544 1240 L 564 1256 L 588 1232 L 612 1254 L 634 1242 L 654 1258 L 678 1240 L 700 1252" stroke-width="1.9"/>
+      <path d="M0 1272 L 120 1268 M 180 1274 L 330 1270 M 380 1272 L 520 1268 M 560 1274 L 700 1270" stroke-width="1.2" opacity=".65"/>
+      <!-- small pines in the margins -->
+      <use href="#ip" transform="translate(14 1150) scale(.52)"/>
+      <use href="#ip" transform="translate(686 1132) scale(.56)"/>
+      <use href="#ip" transform="translate(676 1160) scale(.42)"/>
+      <use href="#ip-trunk" transform="translate(30 1110) scale(.6)"/>
+      <use href="#ip-trunk" transform="translate(664 1082) scale(.6)"/>
+    </g>
+
+    <!-- ── winding dotted trail & tally marks ── -->
+    <g opacity=".34" stroke-width="2">
+      <path d="M112 990 C 150 964, 118 930, 152 904 C 182 880, 172 852, 150 830" stroke-dasharray="1.5 9"/>
+      <path d="M584 736 C 552 760, 566 792, 540 812 C 520 828, 520 850, 540 868" stroke-dasharray="1.5 9"/>
+      <path d="M282 318 L 282 342 M 290 316 L 290 342 M 298 320 L 298 342 M 306 317 L 306 342 M 276 334 L 312 328" stroke-width="1.8"/>
+      <path d="M486 610 L 486 630 M 493 609 L 493 631 M 500 612 L 500 630 M 479 624 L 506 619" stroke-width="1.6" opacity=".8"/>
+    </g>
+
+    <!-- ── contour hills ── -->
+    <g opacity=".16" stroke-width="1.5">
+      <path d="M40 700 C 70 672, 116 674, 136 702 C 154 728, 138 760, 108 766 C 76 772, 42 744, 40 700 Z"/>
+      <path d="M56 704 C 78 684, 110 686, 124 706 C 136 724, 124 746, 104 750 C 82 754, 58 734, 56 704 Z"/>
+      <path d="M520 950 C 550 924, 596 926, 618 952 C 638 978, 620 1010, 590 1016 C 558 1022, 522 994, 520 950 Z"/>
+      <path d="M538 954 C 560 934, 592 936, 606 956 C 618 974, 606 994, 586 998 C 566 1002, 540 982, 538 954 Z"/>
+      <path d="M300 690 C 326 666, 366 668, 386 692 C 404 714, 388 742, 362 746 C 334 750, 302 728, 300 690 Z"/>
+    </g>
+
+    <!-- ── ink spatters & long scratches ── -->
+    <g fill="#1b2016">
+      <circle cx="206" cy="286" r="2.1" opacity=".3"/>
+      <circle cx="220" cy="300" r="1.2" opacity=".26"/>
+      <circle cx="470" cy="500" r="1.8" opacity=".26"/>
+      <circle cx="660" cy="820" r="2.2" opacity=".3"/>
+      <circle cx="640" cy="836" r="1.2" opacity=".24"/>
+      <circle cx="310" cy="1120" r="1.7" opacity=".24"/>
+      <circle cx="62" cy="960" r="1.5" opacity=".26"/>
+    </g>
+    <g opacity=".12" stroke-width="1.1">
+      <path d="M140 228 C 260 238, 400 222, 520 236"/>
+      <path d="M70 880 C 220 892, 420 874, 640 886"/>
+      <path d="M110 1130 C 240 1120, 420 1136, 600 1124"/>
+    </g>
+  </g>
+</svg>

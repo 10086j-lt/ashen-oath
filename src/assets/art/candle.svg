@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="230" viewBox="0 0 120 230" fill="none">
+  <!-- Ashen Oath · original guttering candle (self-authored, 2026, for theme-inscryption.css) -->
+  <defs>
+    <radialGradient id="cg" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd88e" stop-opacity=".55"/>
+      <stop offset=".38" stop-color="#ffb057" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3cf"/>
+      <stop offset=".45" stop-color="#ffc25a"/>
+      <stop offset="1" stop-color="#d85a1e"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d7055"/>
+      <stop offset=".38" stop-color="#d9caa4"/>
+      <stop offset=".68" stop-color="#b5a480"/>
+      <stop offset="1" stop-color="#6a5e46"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b4238"/>
+      <stop offset=".5" stop-color="#231e18"/>
+      <stop offset="1" stop-color="#0e0c09"/>
+    </linearGradient>
+  </defs>
+
+  <!-- halo -->
+  <circle cx="60" cy="40" r="58" fill="url(#cg)"/>
+
+  <!-- flame (kept slightly asymmetric: it gutters in a draught) -->
+  <path d="M60 8 C 67 22, 76 30, 73 44 C 71 54, 63 59, 58 59 C 51 59, 45 52, 46 42 C 47 34, 54 30, 57 20 C 58 15, 58 11, 60 8 Z" fill="url(#flame)" stroke="#1b120a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M60 26 C 64 34, 66 42, 62 50 C 59 55, 55 53, 54 47 C 53 41, 58 36, 60 26 Z" fill="#fff0c0" opacity=".85"/>
+  <path d="M58 60 C 58 54, 60 50, 60 46" stroke="#19120b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- wax body with drips -->
+  <path d="M39 58 C 44 54, 52 55, 58 56 C 66 57, 72 54, 80 57 C 84 66, 80 78, 80 88 C 78 98, 82 108, 80 124 C 80 142, 79 158, 79 172 L 41 172 C 41 158, 40 140, 41 122 C 42 108, 39 96, 38 84 C 37 72, 37 64, 39 58 Z" fill="url(#wax)" stroke="#17110b" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- drips -->
+  <path d="M44 60 C 42 72, 43 82, 46 86 C 49 82, 48 70, 47 60 Z" fill="#d3c49e" stroke="#17110b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M72 58 C 76 70, 74 84, 72 92 C 68 86, 69 72, 69 59 Z" fill="#bfae88" stroke="#17110b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M55 57 C 54 64, 55 68, 58 70 C 61 66, 61 62, 61 57 Z" fill="#e1d3ae" stroke="#17110b" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- wax contours -->
+  <path d="M52 104 C 54 120, 53 140, 52 166 M64 110 C 66 128, 65 150, 65 166" stroke="#5b513a" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M46 90 C 45 110, 45 136, 46 160" stroke="#f1e3bd" stroke-opacity=".25" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- iron dish -->
+  <path d="M30 172 L90 172 L86 182 C 80 188, 70 190, 60 190 C 50 190, 40 188, 34 182 Z" fill="url(#iron)" stroke="#0b0907" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M36 176 C 50 180, 70 180, 84 176" stroke="#8a7b64" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M40 190 C 50 196, 70 196, 80 190 L 82 198 C 70 203, 50 203, 38 198 Z" fill="#1a1611" stroke="#0b0907" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M46 196 L 74 196" stroke="#7c6c55" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- wax pool -->
+  <path d="M34 171 C 42 167, 52 169, 60 168 C 68 169, 78 167, 86 171 C 78 175, 70 175, 60 175 C 50 175, 42 175, 34 171 Z" fill="#cdbc93" stroke="#17110b" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

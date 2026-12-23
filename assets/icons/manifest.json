@@ -1,0 +1,618 @@
+﻿[
+    {
+        "id":  "crossed-swords",
+        "file":  "crossed-swords.svg",
+        "author":  "Lorc",
+        "path":  "lorc/crossed-swords.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/crossed-swords.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "broadsword",
+        "file":  "broadsword.svg",
+        "author":  "Lorc",
+        "path":  "lorc/broadsword.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/broadsword.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "broad-dagger",
+        "file":  "broad-dagger.svg",
+        "author":  "Lorc",
+        "path":  "lorc/broad-dagger.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/broad-dagger.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "cloak-dagger",
+        "file":  "cloak-dagger.svg",
+        "author":  "Lorc",
+        "path":  "lorc/cloak-dagger.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/cloak-dagger.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "shield-bash",
+        "file":  "shield-bash.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/shield-bash.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/shield-bash.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "bow-arrow",
+        "file":  "bow-arrow.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/bow-arrow.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/bow-arrow.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "archer",
+        "file":  "archer.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/archer.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/archer.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "flame-claws",
+        "file":  "flame-claws.svg",
+        "author":  "Lorc",
+        "path":  "lorc/flame-claws.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/flame-claws.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "bone-mace",
+        "file":  "bone-mace.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/bone-mace.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/bone-mace.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "mailed-fist",
+        "file":  "mailed-fist.svg",
+        "author":  "Lorc",
+        "path":  "lorc/mailed-fist.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/mailed-fist.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "wolf-head",
+        "file":  "wolf-head.svg",
+        "author":  "Lorc",
+        "path":  "lorc/wolf-head.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/wolf-head.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "wolf-trap",
+        "file":  "wolf-trap.svg",
+        "author":  "Lorc",
+        "path":  "lorc/wolf-trap.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/wolf-trap.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "rune-sword",
+        "file":  "rune-sword.svg",
+        "author":  "Lorc",
+        "path":  "lorc/rune-sword.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/rune-sword.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "fire-spell-cast",
+        "file":  "fire-spell-cast.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/fire-spell-cast.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/fire-spell-cast.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "ice-spell-cast",
+        "file":  "ice-spell-cast.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/ice-spell-cast.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/ice-spell-cast.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "bolt-spell-cast",
+        "file":  "bolt-spell-cast.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/bolt-spell-cast.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/bolt-spell-cast.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "heavy-lightning",
+        "file":  "heavy-lightning.svg",
+        "author":  "Lorc",
+        "path":  "lorc/heavy-lightning.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/heavy-lightning.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "healing-shield",
+        "file":  "healing-shield.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/healing-shield.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/healing-shield.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "cross-shield",
+        "file":  "cross-shield.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/cross-shield.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/cross-shield.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "thorn-helix",
+        "file":  "thorn-helix.svg",
+        "author":  "Lorc",
+        "path":  "lorc/thorn-helix.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/thorn-helix.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "regeneration",
+        "file":  "regeneration.svg",
+        "author":  "Sbed",
+        "path":  "sbed/regeneration.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/sbed/regeneration.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "muscle-up",
+        "file":  "muscle-up.svg",
+        "author":  "Lorc",
+        "path":  "lorc/muscle-up.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/muscle-up.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "lightning-dome",
+        "file":  "lightning-dome.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/lightning-dome.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/lightning-dome.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "ice",
+        "file":  "ice.svg",
+        "author":  "Game-icons.net (badges)",
+        "path":  "badges/ice.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/badges/ice.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "poison-bottle",
+        "file":  "poison-bottle.svg",
+        "author":  "Lorc",
+        "path":  "lorc/poison-bottle.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/poison-bottle.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "poison",
+        "file":  "poison.svg",
+        "author":  "Sbed",
+        "path":  "sbed/poison.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/sbed/poison.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "cursed-star",
+        "file":  "cursed-star.svg",
+        "author":  "Lorc",
+        "path":  "lorc/cursed-star.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/cursed-star.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "holy-grail",
+        "file":  "holy-grail.svg",
+        "author":  "Lorc",
+        "path":  "lorc/holy-grail.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/holy-grail.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "holy-water",
+        "file":  "holy-water.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/holy-water.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/holy-water.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "chalice-drops",
+        "file":  "chalice-drops.svg",
+        "author":  "Lorc",
+        "path":  "lorc/chalice-drops.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/chalice-drops.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "angel-wings",
+        "file":  "angel-wings.svg",
+        "author":  "Lorc",
+        "path":  "lorc/angel-wings.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/angel-wings.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "ringing-bell",
+        "file":  "ringing-bell.svg",
+        "author":  "Lorc",
+        "path":  "lorc/ringing-bell.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/ringing-bell.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "lantern-flame",
+        "file":  "lantern-flame.svg",
+        "author":  "Lorc",
+        "path":  "lorc/lantern-flame.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/lantern-flame.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "rune-stone",
+        "file":  "rune-stone.svg",
+        "author":  "Lorc",
+        "path":  "lorc/rune-stone.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/rune-stone.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "tattered-banner",
+        "file":  "tattered-banner.svg",
+        "author":  "Lorc",
+        "path":  "lorc/tattered-banner.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/tattered-banner.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "knight-banner",
+        "file":  "knight-banner.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/knight-banner.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/knight-banner.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "scroll-unfurled",
+        "file":  "scroll-unfurled.svg",
+        "author":  "Lorc",
+        "path":  "lorc/scroll-unfurled.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/scroll-unfurled.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "tied-scroll",
+        "file":  "tied-scroll.svg",
+        "author":  "Lorc",
+        "path":  "lorc/tied-scroll.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/tied-scroll.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "anvil-impact",
+        "file":  "anvil-impact.svg",
+        "author":  "Lorc",
+        "path":  "lorc/anvil-impact.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/anvil-impact.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "anvil",
+        "file":  "anvil.svg",
+        "author":  "Lorc",
+        "path":  "lorc/anvil.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/anvil.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "crown-coin",
+        "file":  "crown-coin.svg",
+        "author":  "Lorc",
+        "path":  "lorc/crown-coin.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/crown-coin.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "gold-stack",
+        "file":  "gold-stack.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/gold-stack.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/gold-stack.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "gem-pendant",
+        "file":  "gem-pendant.svg",
+        "author":  "Lorc",
+        "path":  "lorc/gem-pendant.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/gem-pendant.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "concentration-orb",
+        "file":  "concentration-orb.svg",
+        "author":  "Lorc",
+        "path":  "lorc/concentration-orb.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/concentration-orb.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "focused-lightning",
+        "file":  "focused-lightning.svg",
+        "author":  "Lorc",
+        "path":  "lorc/focused-lightning.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/focused-lightning.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "jeweled-chalice",
+        "file":  "jeweled-chalice.svg",
+        "author":  "Lorc",
+        "path":  "lorc/jeweled-chalice.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/jeweled-chalice.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "heart",
+        "file":  "heart.svg",
+        "author":  "Game-icons.net (badges)",
+        "path":  "badges/heart.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/badges/heart.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "fire-gem",
+        "file":  "fire-gem.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/fire-gem.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/fire-gem.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "eye",
+        "file":  "eye.svg",
+        "author":  "Game-icons.net (badges)",
+        "path":  "badges/eye.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/badges/eye.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "swordman",
+        "file":  "swordman.svg",
+        "author":  "Cathelineau",
+        "path":  "cathelineau/swordman.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/cathelineau/swordman.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "swordwoman",
+        "file":  "swordwoman.svg",
+        "author":  "Cathelineau",
+        "path":  "cathelineau/swordwoman.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/cathelineau/swordwoman.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "black-knight-helm",
+        "file":  "black-knight-helm.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/black-knight-helm.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/black-knight-helm.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "wizard-face",
+        "file":  "wizard-face.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/wizard-face.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/wizard-face.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "witch-face",
+        "file":  "witch-face.svg",
+        "author":  "Cathelineau",
+        "path":  "cathelineau/witch-face.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/cathelineau/witch-face.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "rogue",
+        "file":  "rogue.svg",
+        "author":  "Lorc",
+        "path":  "lorc/rogue.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/rogue.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "werewolf",
+        "file":  "werewolf.svg",
+        "author":  "Lorc",
+        "path":  "lorc/werewolf.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/werewolf.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "shambling-zombie",
+        "file":  "shambling-zombie.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/shambling-zombie.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/shambling-zombie.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "ghost",
+        "file":  "ghost.svg",
+        "author":  "Lorc",
+        "path":  "lorc/ghost.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/ghost.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "slime",
+        "file":  "slime.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/slime.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/slime.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "ogre",
+        "file":  "ogre.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/ogre.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/ogre.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "troll",
+        "file":  "troll.svg",
+        "author":  "Skoll",
+        "path":  "skoll/troll.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/skoll/troll.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "gargoyle",
+        "file":  "gargoyle.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/gargoyle.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/gargoyle.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "rock-golem",
+        "file":  "rock-golem.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/rock-golem.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/rock-golem.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "goblin",
+        "file":  "goblin.svg",
+        "author":  "Caro Asercion",
+        "path":  "caro-asercion/goblin.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/caro-asercion/goblin.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "goblin-head",
+        "file":  "goblin-head.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/goblin-head.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/goblin-head.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "skeleton-inside",
+        "file":  "skeleton-inside.svg",
+        "author":  "Lorc",
+        "path":  "lorc/skeleton-inside.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/lorc/skeleton-inside.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "rat",
+        "file":  "rat.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/rat.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/rat.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "vampire-dracula",
+        "file":  "vampire-dracula.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/vampire-dracula.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/vampire-dracula.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "spiked-dragon-head",
+        "file":  "spiked-dragon-head.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/spiked-dragon-head.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/spiked-dragon-head.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "dragon-orb",
+        "file":  "dragon-orb.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/dragon-orb.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/dragon-orb.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "castle",
+        "file":  "castle.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/castle.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/castle.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "castle-ruins",
+        "file":  "castle-ruins.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/castle-ruins.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/castle-ruins.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "resting-vampire",
+        "file":  "resting-vampire.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/resting-vampire.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/resting-vampire.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "healing",
+        "file":  "healing.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/healing.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/healing.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "health-potion",
+        "file":  "health-potion.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/health-potion.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/health-potion.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "magic-potion",
+        "file":  "magic-potion.svg",
+        "author":  "Delapouite",
+        "path":  "delapouite/magic-potion.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/delapouite/magic-potion.svg",
+        "license":  "CC BY 3.0"
+    },
+    {
+        "id":  "round-potion",
+        "file":  "round-potion.svg",
+        "author":  "Caro Asercion",
+        "path":  "caro-asercion/round-potion.svg",
+        "source":  "https://github.com/game-icons/icons/blob/master/caro-asercion/round-potion.svg",
+        "license":  "CC BY 3.0"
+    }
+]

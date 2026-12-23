@@ -1,0 +1,298 @@
+{
+  "version": 11,
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "run": {
+    "seed": 7,
+    "startedAt": 1798031379189,
+    "rng": 959782518,
+    "nextUid": 11,
+    "phase": "combat",
+    "classId": "knight",
+    "act": 3,
+    "thirdCardGroupUnlocked": true,
+    "ascension": 0,
+    "dailyKey": null,
+    "encounterIndex": 0,
+    "encounterIds": [],
+    "map": {
+      "rows": [
+        [
+          "n0"
+        ]
+      ],
+      "nodes": {
+        "n0": {
+          "id": "n0",
+          "row": 1,
+          "col": 1,
+          "type": "boss",
+          "encounterId": "boss-usurper",
+          "next": []
+        }
+      }
+    },
+    "currentNodeId": "n0",
+    "pathNodeIds": [
+      "n0"
+    ],
+    "player": {
+      "hp": 60,
+      "maxHp": 75
+    },
+    "gold": 132,
+    "potions": [],
+    "inscriptions": [
+      "bulwark",
+      "vigil",
+      "hunter"
+    ],
+    "trueNameEmbers": 0,
+    "emberInscriptionUsed": false,
+    "removals": 0,
+    "deck": [
+      {
+        "uid": "c0",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c1",
+        "defId": "strike",
+        "upgraded": false
+      },
+      {
+        "uid": "c2",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c3",
+        "defId": "defend",
+        "upgraded": false
+      },
+      {
+        "uid": "c4",
+        "defId": "cleave",
+        "upgraded": false
+      },
+      {
+        "uid": "c5",
+        "defId": "battle-will",
+        "upgraded": false
+      },
+      {
+        "uid": "c6",
+        "defId": "holy-light",
+        "upgraded": false
+      },
+      {
+        "uid": "c7",
+        "defId": "iron-wall",
+        "upgraded": false
+      },
+      {
+        "uid": "c8",
+        "defId": "shield-bash",
+        "upgraded": false
+      },
+      {
+        "uid": "c9",
+        "defId": "greed",
+        "upgraded": false
+      }
+    ],
+    "relics": [
+      "tattered-banner",
+      "iron-amulet",
+      "ash-pendant",
+      "thorn-brooch",
+      "stamina-bracer",
+      "wolf-whistle",
+      "traveler-cloak",
+      "worn-coin",
+      "prayer-beads",
+      "sharpening-stone",
+      "shepherd-bell",
+      "potion-belt"
+    ],
+    "combat": {
+      "encounterId": "boss-usurper",
+      "nodeId": "n0",
+      "encounterKind": "boss",
+      "encounterIndex": 0,
+      "turn": 1,
+      "enemies": [
+        {
+          "uid": "e10",
+          "defId": "usurper",
+          "name": "伪王 埃德里克",
+          "icon": "crown-coin",
+          "hp": 120,
+          "maxHp": 120,
+          "block": 0,
+          "statuses": {
+            "strength": 0,
+            "dexterity": 0,
+            "thorns": 0,
+            "tempStrength": 0,
+            "vulnerable": 0,
+            "weak": 0,
+            "poison": 0,
+            "burn": 0
+          },
+          "intentIndex": 0,
+          "acts": 0,
+          "lastMoves": [],
+          "phase": 1,
+          "usedOnce": [],
+          "stolenGold": 0
+        }
+      ],
+      "drawPile": [
+        {
+          "uid": "c9",
+          "defId": "greed",
+          "upgraded": false
+        },
+        {
+          "uid": "c1",
+          "defId": "strike",
+          "upgraded": false
+        },
+        {
+          "uid": "c0",
+          "defId": "strike",
+          "upgraded": false
+        },
+        {
+          "uid": "c2",
+          "defId": "defend",
+          "upgraded": false
+        },
+        {
+          "uid": "c4",
+          "defId": "cleave",
+          "upgraded": false
+        }
+      ],
+      "hand": [
+        {
+          "uid": "c7",
+          "defId": "iron-wall",
+          "upgraded": false
+        },
+        {
+          "uid": "c6",
+          "defId": "holy-light",
+          "upgraded": false
+        },
+        {
+          "uid": "c8",
+          "defId": "shield-bash",
+          "upgraded": false
+        },
+        {
+          "uid": "c3",
+          "defId": "defend",
+          "upgraded": false
+        },
+        {
+          "uid": "c5",
+          "defId": "battle-will",
+          "upgraded": false
+        }
+      ],
+      "discardPile": [],
+      "exhaustPile": [],
+      "energy": 3,
+      "maxEnergy": 3,
+      "block": 0,
+      "statuses": {
+        "strength": 0,
+        "dexterity": 0,
+        "thorns": 0,
+        "tempStrength": 0,
+        "vulnerable": 0,
+        "weak": 0,
+        "poison": 0,
+        "burn": 0
+      },
+      "oath": 1,
+      "arcane": 0,
+      "maxArcane": 5,
+      "comboPoints": 0,
+      "maxComboPoints": 3,
+      "comboCount": 0,
+      "attacksPlayedThisTurn": 0,
+      "skillsPlayedThisTurn": 0,
+      "nextAttackBonus": 0,
+      "nextAttackBonusForCard": 0,
+      "nextAttackBonusApplied": false,
+      "arcaneGainedThisTurn": 0,
+      "arcaneConsumedThisTurn": 0,
+      "firstPoisonApplied": false,
+      "drawPenaltyNextTurn": 0,
+      "inscriptionAttackDiscountUsed": false,
+      "inscriptionPowerDiscountUsed": false,
+      "censerUsed": false,
+      "immortalHeartUsed": false,
+      "powers": {
+        "warSpirit": 0,
+        "indomitable": 0,
+        "toughness": 0,
+        "strengthDecay": 0,
+        "oathShield": 0,
+        "elementalAttunement": 0,
+        "arcaneFocus2": 0,
+        "arcaneFocus1": 0,
+        "arcaneWard": 0,
+        "eternalFrost": 0,
+        "elementalIncarnation": 0,
+        "hunterInstinct": 0,
+        "tracker": 0,
+        "thousandShadows": 0,
+        "corruptBlood": 0
+      },
+      "powersPlayed": [],
+      "log": [
+        "战斗开始：伪王 · 埃德里克",
+        "残破战旗：获得 1 层誓约（1）",
+        "—— 你的第 1 回合 ——"
+      ],
+      "damageTakenThisEnemyPhase": 0,
+      "lastEnemyTurnDamage": 0,
+      "enemyTurnsCompleted": 0,
+      "outcome": "ongoing"
+    },
+    "rewardOptions": null,
+    "rewardRelicId": null,
+    "treasureRelicId": null,
+    "treasureGold": 0,
+    "treasureCursed": false,
+    "treasureOpened": true,
+    "treasureNeutralCardId": null,
+    "treasureNeutralTaken": false,
+    "shop": null,
+    "currentEventId": null,
+    "eventsSeen": [
+      "bound-merchant",
+      "moss-whisper",
+      "mirror-hall",
+      "sleeping-pilgrim",
+      "moss-whisper",
+      "unfinished-requiem"
+    ],
+    "eventState": {},
+    "nextBattleEnemyStrength": 0,
+    "ending": null,
+    "hiddenBossDefeated": false,
+    "bossReward": null,
+    "stats": {
+      "fightsWon": 0,
+      "enemiesDefeated": 0,
+      "cardsPlayed": 0,
+      "damageDealt": 0,
+      "turns": 1
+    }
+  }
+}

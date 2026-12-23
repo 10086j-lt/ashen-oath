@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1284" viewBox="0 0 700 1284" preserveAspectRatio="none" fill="none">
+  <!-- Ashen Oath · original faint cartographer's ink for the parchment map (self-authored, 2026).
+       Drawn for the 7-column board coordinate space (700 × 1284). Kept at low ink density
+       so node stamps, route lines and labels always read clearly on top. -->
+
+  <!-- raised contour hills sprinkled between the columns -->
+  <g stroke="#3e2a15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g opacity=".13" stroke-width="1.5">
+      <path d="M46 1010 C 70 980, 118 976, 140 1004 C 160 1030, 150 1064, 122 1074 C 92 1085, 52 1062, 46 1010 Z"/>
+      <path d="M60 1014 C 80 992, 114 990, 131 1010 C 145 1028, 138 1052, 116 1060 C 94 1068, 64 1050, 60 1014 Z"/>
+      <path d="M76 1018 C 90 1004, 110 1003, 121 1015 C 129 1025, 125 1040, 110 1045 C 94 1050, 79 1038, 76 1018 Z"/>
+    </g>
+    <g opacity=".12" stroke-width="1.4">
+      <path d="M562 640 C 592 606, 644 610, 668 648 C 688 682, 668 724, 630 732 C 590 740, 556 700, 562 640 Z"/>
+      <path d="M580 646 C 604 622, 640 626, 656 654 C 670 680, 654 710, 626 716 C 598 722, 574 690, 580 646 Z"/>
+      <path d="M598 654 C 614 638, 638 642, 646 660 C 654 678, 642 696, 624 699 C 606 702, 592 682, 598 654 Z"/>
+    </g>
+    <g opacity=".11" stroke-width="1.4">
+      <path d="M236 432 C 262 404, 304 404, 326 430 C 346 456, 334 490, 304 498 C 272 506, 238 478, 236 432 Z"/>
+      <path d="M254 438 C 274 418, 300 418, 314 436 C 328 454, 318 476, 298 482 C 276 488, 254 468, 254 438 Z"/>
+    </g>
+    <g opacity=".11" stroke-width="1.3">
+      <path d="M380 1180 C 410 1152, 460 1154, 484 1184 C 506 1212, 488 1248, 454 1252 C 418 1256, 380 1226, 380 1180 Z"/>
+      <path d="M400 1184 C 424 1166, 454 1168, 470 1188 C 486 1210, 472 1232, 448 1236 C 422 1240, 400 1218, 400 1184 Z"/>
+    </g>
+    <g opacity=".1" stroke-width="1.3">
+      <path d="M270 760 C 300 734, 344 738, 364 768 C 380 794, 360 824, 328 826 C 296 828, 268 800, 270 760 Z"/>
+      <path d="M290 764 C 312 746, 340 750, 352 770 C 362 788, 346 810, 324 812 C 302 814, 290 790, 290 764 Z"/>
+    </g>
+    <g opacity=".1" stroke-width="1.3">
+      <path d="M486 350 C 510 328, 548 330, 566 352 C 582 374, 566 402, 540 406 C 512 410, 484 386, 486 350 Z"/>
+      <path d="M504 354 C 520 340, 544 342, 554 356 C 564 372, 552 390, 534 392 C 516 394, 502 376, 504 354 Z"/>
+    </g>
+  </g>
+
+  <!-- faint ridge friezes along the top and bottom sheet edges -->
+  <g stroke="#3e2a15" stroke-linejoin="round" stroke-linecap="round">
+    <g opacity=".2" stroke-width="1.5">
+      <path d="M0 30 L18 22 L34 32 L52 17 L70 33 L90 24 L108 34 L128 21 L150 35" fill="#3e2a15" fill-opacity=".07"/>
+      <path d="M178 30 L196 24 L214 33 L234 19 L250 33 L272 25 L292 34" fill="#3e2a15" fill-opacity=".07"/>
+      <path d="M440 31 L460 21 L476 32 L496 18 L514 33 L534 25 L552 34 L572 22 L594 33" fill="#3e2a15" fill-opacity=".07"/>
+      <path d="M622 30 L642 23 L660 33 L682 20 L700 31" fill="#3e2a15" fill-opacity=".07"/>
+    </g>
+    <g opacity=".16" stroke-width="1.4">
+      <path d="M0 1274 L22 1264 L40 1275 L60 1260 L80 1274 L102 1265 L124 1276 L150 1262 L172 1275 L196 1266 L220 1276" fill="#3e2a15" fill-opacity=".07"/>
+      <path d="M262 1276 L284 1264 L304 1274 L326 1261 L348 1275 L372 1266 L394 1276 L420 1263 L442 1274 L466 1265 L488 1276" fill="#3e2a15" fill-opacity=".07"/>
+      <path d="M540 1275 L562 1263 L582 1274 L606 1260 L626 1274 L648 1264 L670 1276 L694 1264 L700 1270" fill="#3e2a15" fill-opacity=".07"/>
+    </g>
+    <!-- little pines in the left margin -->
+    <g opacity=".22" stroke-width="1.2">
+      <path d="M14 1150 L20 1138 L26 1150 Z M17 1142 L20 1132 L23 1142 M20 1150 L20 1156"/>
+      <path d="M675 902 L681 890 L687 902 Z M678 894 L681 884 L684 894 M681 902 L681 908"/>
+      <path d="M668 924 L674 912 L680 924 Z M671 916 L674 906 L677 916 M674 924 L674 930"/>
+      <path d="M10 980 L16 968 L22 980 Z M13 972 L16 962 L19 972 M16 980 L16 986"/>
+    </g>
+  </g>
+
+  <!-- watchtower sketch, top-left corner of the sheet -->
+  <g transform="translate(20 40)" stroke="#3e2a15" stroke-linecap="round" stroke-linejoin="round" opacity=".42">
+    <path d="M8 96 C 9 78, 10 58, 11 44 L6 44 L4 34 L14 29 L20 6 L26 29 L36 34 L34 44 L29 44 C 30 58, 31 78, 32 96 Z" fill="#3e2a15" fill-opacity=".14" stroke-width="1.7"/>
+    <path d="M20 6 C 17 0, 22 -6, 27 -2 C 30 2, 25 4, 23 8" stroke-width="1.3"/>
+    <path d="M14 54 L14 64 L18 64 L18 54 Z M23 54 L23 64 L27 64 L27 54 Z" stroke-width="1.1" fill="#3e2a15" fill-opacity=".2"/>
+    <path d="M9 82 L31 82 M0 96 C 8 92, 14 100, 22 95 C 30 90, 38 98, 46 94" stroke-width="1.2"/>
+    <path d="M34 40 L48 30" stroke-width="1.2" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- dotted 'old road' flourish threading between two columns -->
+  <g stroke="#3e2a15" stroke-linecap="round" opacity=".22" stroke-width="1.6">
+    <path d="M112 300 C 140 330, 118 366, 96 392 C 78 414, 80 444, 104 468" stroke-dasharray="1 8"/>
+    <path d="M584 760 C 610 790, 590 828, 566 852 C 546 872, 542 900, 562 922" stroke-dasharray="1 8"/>
+  </g>
+
+  <!-- a few ink spatters & creases -->
+  <g fill="#3e2a15">
+    <circle cx="88" cy="560" r="1.8" opacity=".2"/>
+    <circle cx="101" cy="574" r="1.1" opacity=".18"/>
+    <circle cx="612" cy="1040" r="2" opacity=".18"/>
+    <circle cx="626" cy="1058" r="1.2" opacity=".16"/>
+    <circle cx="346" cy="920" r="1.5" opacity=".16"/>
+    <circle cx="470" cy="180" r="1.4" opacity=".16"/>
+  </g>
+  <g stroke="#3e2a15" opacity=".08" stroke-width="1">
+    <path d="M120 180 C 260 192, 420 176, 560 190"/>
+    <path d="M60 700 C 220 714, 400 692, 640 706"/>
+    <path d="M90 1100 C 260 1088, 430 1110, 630 1096"/>
+  </g>
+</svg>

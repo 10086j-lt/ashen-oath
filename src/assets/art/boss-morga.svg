@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice">
+  <title>修道院长 · 莫尔甘 — 第二幕首领</title>
+  <defs>
+    <linearGradient id="mo-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07161c"/>
+      <stop offset=".5" stop-color="#06110f"/>
+      <stop offset="1" stop-color="#020605"/>
+    </linearGradient>
+    <radialGradient id="mo-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8fe6d0" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#2b7c7a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0a2426" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mo-robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f726a"/>
+      <stop offset=".4" stop-color="#1c4344"/>
+      <stop offset="1" stop-color="#071616"/>
+    </linearGradient>
+    <linearGradient id="mo-robe-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a4d4a"/>
+      <stop offset=".5" stop-color="#122c2e"/>
+      <stop offset="1" stop-color="#040d0e"/>
+    </linearGradient>
+    <linearGradient id="mo-skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e2d2"/>
+      <stop offset=".5" stop-color="#9fb8ad"/>
+      <stop offset="1" stop-color="#3f5c59"/>
+    </linearGradient>
+    <linearGradient id="mo-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3e2a6"/>
+      <stop offset=".45" stop-color="#b1934c"/>
+      <stop offset="1" stop-color="#4a3a1a"/>
+    </linearGradient>
+    <linearGradient id="mo-mitre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d49a"/>
+      <stop offset=".5" stop-color="#8a7c48"/>
+      <stop offset="1" stop-color="#2b2a1a"/>
+    </linearGradient>
+    <linearGradient id="mo-staff" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c2d2a"/>
+      <stop offset=".5" stop-color="#6d8a7a"/>
+      <stop offset="1" stop-color="#1c2d2a"/>
+    </linearGradient>
+    <radialGradient id="mo-orb" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4fff8"/>
+      <stop offset=".3" stop-color="#7fe6d6"/>
+      <stop offset=".65" stop-color="#2b8f8c"/>
+      <stop offset="1" stop-color="#0b3c3e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mo-vig" cx=".5" cy=".45" r=".76">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".82"/>
+    </radialGradient>
+    <filter id="mo-fire" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mo-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="17" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.62  0 0 0 0 0.6  0 0 0 0.3 0"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="340" fill="url(#mo-bg)"/>
+  <ellipse cx="240" cy="150" rx="260" ry="190" fill="url(#mo-glow)"/>
+
+  <!-- 沉没修道院的拱窗 -->
+  <g fill="none" stroke="#1b3b3d" stroke-width="3" opacity=".85">
+    <path d="M28 340 L28 132 C28 70 78 24 118 10 C150 32 168 70 168 112 L168 340"/>
+    <path d="M312 340 L312 112 C312 70 330 32 362 10 C402 24 452 70 452 132 L452 340"/>
+    <path d="M118 10 L118 130 M362 10 L362 130 M54 84 L168 84 M54 150 L168 150 M312 84 L426 84 M312 150 L426 150 M54 40 L168 120 M54 120 L150 52 M312 40 L426 120 M312 120 L408 52" stroke-width="2"/>
+  </g>
+  <g fill="#0a1c1e" opacity=".85">
+    <path d="M28 340 L28 132 C28 70 78 24 118 10 C150 32 168 70 168 112 L168 340 Z" transform="translate(316 0)"/>
+  </g>
+  <g fill="#3e8a84" opacity=".16">
+    <path d="M78 340 L78 128 C78 82 100 50 118 38 L118 340 Z"/>
+    <path d="M362 340 L362 60 C390 72 420 100 420 150 L420 340 Z"/>
+  </g>
+  <!-- 光柱 -->
+  <path d="M200 0 L256 0 L330 340 L124 340 Z" fill="#9fe8d8" opacity=".05"/>
+
+  <!-- 潮汐触须（后层） -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 340 C60 320 96 280 96 236 C96 204 74 188 58 204 C42 220 56 244 78 248" stroke="#12383a" stroke-width="26"/>
+    <path d="M0 340 C60 320 96 280 96 236 C96 204 74 188 58 204" stroke="#2f6b67" stroke-width="6" opacity=".55"/>
+    <path d="M480 340 C426 318 396 284 388 244 C382 214 398 196 416 206 C434 216 430 240 412 246" stroke="#0f3134" stroke-width="24"/>
+    <path d="M480 340 C426 318 396 284 388 244 C382 214 398 196 416 206" stroke="#2f6b67" stroke-width="5" opacity=".5"/>
+  </g>
+
+  <!-- 长袍 -->
+  <path d="M138 340 C142 292 162 246 192 226 L188 178 L292 178 L288 224 C322 244 342 290 348 340 Z" fill="url(#mo-robe)"/>
+  <path d="M188 178 C182 232 176 290 172 340 M292 178 C300 234 306 292 312 340" fill="none" stroke="#071616" stroke-width="4" opacity=".65"/>
+  <path d="M226 240 C224 276 226 308 232 340 M264 240 C266 276 264 308 258 340" fill="none" stroke="#5b978c" stroke-width="2" opacity=".35"/>
+  <!-- 圣带 -->
+  <path d="M220 196 L226 340 L240 340 L234 196 Z" fill="#173c3c" stroke="url(#mo-gold)" stroke-width="1.6"/>
+  <path d="M248 196 L244 340 L258 340 L262 196 Z" fill="#173c3c" stroke="url(#mo-gold)" stroke-width="1.6"/>
+  <g fill="url(#mo-gold)" opacity=".9">
+    <path d="M229 230 L234 240 L229 250 L224 240 Z"/>
+    <path d="M229 268 L234 278 L229 288 L224 278 Z"/>
+    <path d="M252 230 L257 240 L252 250 L247 240 Z"/>
+    <path d="M252 268 L257 278 L252 288 L247 278 Z"/>
+  </g>
+  <!-- 肩披（湿透的祭披） -->
+  <path d="M150 230 C168 206 196 194 240 194 C284 194 314 206 332 230 C310 256 278 262 240 262 C202 262 170 256 150 230 Z" fill="url(#mo-robe-dark)" stroke="url(#mo-gold)" stroke-width="2.2"/>
+  <path d="M176 236 C196 246 218 250 240 250 C262 250 284 246 304 236" fill="none" stroke="#7fe6d6" stroke-width="1.6" opacity=".45"/>
+  <path d="M150 230 C170 256 202 262 240 262 C278 262 310 256 332 230" fill="none" stroke="#0b2223" stroke-width="4" opacity=".7"/>
+  <!-- 海藻挂饰 -->
+  <g fill="none" stroke="#3f6f44" stroke-width="3" stroke-linecap="round" opacity=".8">
+    <path d="M160 240 C150 262 148 282 154 300 M174 250 C168 272 172 290 180 304 M322 240 C332 260 336 280 330 300 M306 252 C314 272 310 290 302 302"/>
+  </g>
+  <!-- 胸前潮汐十字 -->
+  <g filter="url(#mo-fire)">
+    <path d="M240 214 L240 244 M228 224 L252 224" stroke="#c9fff3" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="240" cy="224" r="15" fill="none" stroke="#7fe6d6" stroke-width="1.8"/>
+  </g>
+
+  <!-- 法杖与提灯 -->
+  <path d="M366 340 C362 290 358 230 356 170 C354 134 360 106 374 92 C384 82 398 84 400 98 C402 112 388 118 380 108" fill="none" stroke="url(#mo-staff)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M368 340 C364 292 360 230 358 170" fill="none" stroke="#bfe6d8" stroke-width="1.6" opacity=".3"/>
+  <path d="M376 94 C368 84 364 74 368 62 C376 68 382 76 384 86" fill="#33524e"/>
+  <path d="M398 100 C400 116 398 130 388 142" fill="none" stroke="url(#mo-gold)" stroke-width="1.6"/>
+  <circle cx="386" cy="156" r="34" fill="url(#mo-orb)" opacity=".85"/>
+  <path d="M376 144 L396 144 L400 160 L386 172 L372 160 Z" fill="#0a1e1f" stroke="url(#mo-gold)" stroke-width="2"/>
+  <circle cx="386" cy="156" r="6" fill="#d9fff6" filter="url(#mo-fire)"/>
+  <path d="M386 136 L386 144 M370 140 L374 146 M402 140 L398 146" stroke="url(#mo-gold)" stroke-width="1.6"/>
+  <!-- 握杖的手 -->
+  <path d="M330 268 C342 260 356 262 362 272 C368 282 362 294 348 296 C336 296 328 286 330 268 Z" fill="url(#mo-skin)"/>
+  <path d="M334 276 C344 270 354 270 360 276 M334 284 C344 280 354 280 360 286" fill="none" stroke="#42605c" stroke-width="1.6"/>
+
+  <!-- 披肩兜帽与脸 -->
+  <path d="M192 182 C184 144 200 112 238 102 C278 110 296 144 288 184 C276 200 206 202 192 182 Z" fill="#0c2224"/>
+  <ellipse cx="240" cy="152" rx="32" ry="42" fill="url(#mo-skin)"/>
+  <path d="M208 140 C212 112 226 102 240 102 C254 102 268 112 272 140 C264 126 252 120 240 120 C228 120 216 126 208 140 Z" fill="#0c2224"/>
+  <!-- 眼窝 -->
+  <path d="M216 150 C222 142 232 142 236 150 C230 158 222 158 216 150 Z" fill="#04100f"/>
+  <path d="M244 150 C248 142 258 142 264 150 C258 158 250 158 244 150 Z" fill="#04100f"/>
+  <g filter="url(#mo-fire)">
+    <circle cx="226" cy="150" r="2.8" fill="#9ff5e3"/>
+    <circle cx="254" cy="150" r="2.8" fill="#9ff5e3"/>
+  </g>
+  <path d="M240 156 L238 168 L243 170" fill="none" stroke="#55736d" stroke-width="1.5"/>
+  <path d="M224 178 Q240 186 256 178 Q240 192 224 178 Z" fill="#223c3c"/>
+  <!-- 湿发与胡须 -->
+  <g fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M208 158 C204 178 206 196 214 210 M216 166 C214 184 218 200 224 214 M272 158 C276 178 274 196 266 210 M264 166 C266 184 262 200 256 214" stroke="#b8c9bd" stroke-width="3"/>
+    <path d="M226 188 C228 204 232 216 236 228 M240 190 L240 230 M254 188 C252 204 248 216 244 228" stroke="#d8e2d2" stroke-width="3.4"/>
+    <path d="M224 180 C232 186 248 186 256 180" fill="none" stroke="#d8e2d2" stroke-width="3"/>
+  </g>
+  <!-- 主教冠 -->
+  <path d="M206 128 C204 88 220 52 240 28 C260 52 276 88 274 128 C260 136 220 136 206 128 Z" fill="url(#mo-mitre)" stroke="url(#mo-gold)" stroke-width="2.5"/>
+  <path d="M240 32 L240 128" stroke="#3d341a" stroke-width="2" opacity=".6"/>
+  <path d="M240 52 L240 100 M226 70 L254 70" stroke="#f3e2a6" stroke-width="3.4" opacity=".9"/>
+  <circle cx="240" cy="70" r="7" fill="#7fe6d6" filter="url(#mo-fire)"/>
+  <path d="M206 122 C222 130 258 130 274 122 L272 134 C256 142 224 142 208 134 Z" fill="url(#mo-gold)"/>
+  <g fill="#7fe6d6" opacity=".85"><circle cx="220" cy="120" r="2.4"/><circle cx="240" cy="122" r="2.4"/><circle cx="260" cy="120" r="2.4"/></g>
+  <path d="M210 100 C214 78 224 60 234 46 M270 100 C266 78 256 60 246 46" fill="none" stroke="#f3e2a6" stroke-width="1.6" opacity=".5"/>
+
+  <!-- 水线与倒影 -->
+  <ellipse cx="240" cy="336" rx="240" ry="30" fill="#0b2f33"/>
+  <path d="M0 326 C60 318 110 334 170 326 C230 318 290 334 350 326 C400 320 440 330 480 324 L480 340 L0 340 Z" fill="#123c40" opacity=".9"/>
+  <g fill="none" stroke="#9fe8d8" stroke-width="1.4" opacity=".4">
+    <path d="M30 330 C70 324 110 334 150 328 M300 328 C340 322 380 334 426 326 M180 334 C210 330 250 336 286 332"/>
+  </g>
+
+  <!-- 气泡与游鱼 -->
+  <g fill="none" stroke="#9fe8d8" stroke-width="1.4" opacity=".55">
+    <circle cx="76" cy="180" r="5"/><circle cx="90" cy="146" r="3"/><circle cx="62" cy="120" r="2.4"/>
+    <circle cx="402" cy="180" r="5.5"/><circle cx="416" cy="140" r="3"/><circle cx="420" cy="218" r="2.2"/>
+    <circle cx="132" cy="290" r="3.4"/><circle cx="352" cy="306" r="3"/>
+  </g>
+  <g fill="#0a2022" opacity=".85">
+    <path d="M300 44 C316 36 334 40 342 50 C332 60 314 62 300 54 L292 60 L294 48 Z"/>
+    <path d="M340 72 C352 68 364 70 370 76 C362 82 350 84 340 80 L334 84 L336 74 Z"/>
+    <path d="M92 60 C104 54 116 56 122 62 C114 68 102 70 92 66 L86 70 L88 58 Z"/>
+  </g>
+
+  <rect width="480" height="340" fill="url(#mo-vig)"/>
+  <rect width="480" height="340" filter="url(#mo-grain)" opacity=".3" style="mix-blend-mode:overlay"/>
+</svg>

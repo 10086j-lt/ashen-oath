@@ -1,0 +1,31 @@
+# 依赖 / 构建 / 原生打包产物（可随时重建）
+node_modules/
+dist/
+release/*
+!release/README.md
+*.log
+
+# Capacitor / Gradle 生成物与本地配置
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+ios/App/App/public/
+ios/App/DerivedData/
+ios/App/Pods/
+
+# 运行产物：默认忽略，只保留测试夹具、说明与示例文档
+# 当前版本的 zip / 截图 / 日志是可重新生成的交付物，默认不进版本库；
+# 需要归档时放 artifacts/archive/ 或另行发布，不要提交整包解压目录。
+artifacts/*
+!artifacts/README.md
+!artifacts/fixtures/
+!artifacts/fixtures/**
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

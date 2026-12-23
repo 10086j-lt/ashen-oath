@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice">
+  <title>初誓之影 — 隐藏首领</title>
+  <defs>
+    <linearGradient id="oa-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset=".5" stop-color="#0a1118"/>
+      <stop offset="1" stop-color="#030508"/>
+    </linearGradient>
+    <radialGradient id="oa-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/>
+      <stop offset=".4" stop-color="#5fb4b0" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#122434" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oa-shroud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbbf9f"/>
+      <stop offset=".28" stop-color="#7d8179"/>
+      <stop offset=".55" stop-color="#2a3b42"/>
+      <stop offset="1" stop-color="#060b12"/>
+    </linearGradient>
+    <linearGradient id="oa-void" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070c"/>
+      <stop offset="1" stop-color="#101c24"/>
+    </linearGradient>
+    <linearGradient id="oa-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset=".4" stop-color="#e8c677"/>
+      <stop offset="1" stop-color="#7b5a24"/>
+    </linearGradient>
+    <linearGradient id="oa-chain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a464e"/>
+      <stop offset=".5" stop-color="#aab7bb"/>
+      <stop offset="1" stop-color="#3a464e"/>
+    </linearGradient>
+    <radialGradient id="oa-core" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".25" stop-color="#ffe9b0"/>
+      <stop offset=".6" stop-color="#7fc9c2"/>
+      <stop offset="1" stop-color="#255a63" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oa-vig" cx=".5" cy=".45" r=".76">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".82"/>
+    </radialGradient>
+    <filter id="oa-fire" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="oa-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="oa-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="53" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.62  0 0 0 0 0.66  0 0 0 0.3 0"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="340" fill="url(#oa-bg)"/>
+  <ellipse cx="240" cy="150" rx="280" ry="200" fill="url(#oa-glow)"/>
+
+  <!-- 碎裂誓环 -->
+  <g fill="none" stroke="#e8c677" opacity=".65">
+    <circle cx="240" cy="140" r="104" stroke-width="2" stroke-dasharray="42 12 6 12 74 16 26 10"/>
+    <circle cx="240" cy="140" r="116" stroke-width="1" stroke-dasharray="2 9"/>
+    <circle cx="240" cy="140" r="88" stroke-width="1.4" stroke-dasharray="14 6 70 18 30 8"/>
+  </g>
+  <g stroke="#ffe9b0" stroke-width="2" opacity=".55">
+    <path d="M240 24 L240 36 M240 244 L240 256 M124 140 L136 140 M344 140 L356 140"/>
+    <path d="M158 58 L166 66 M322 58 L314 66 M158 222 L166 214 M322 222 L314 214"/>
+  </g>
+  <g fill="#e8c677" opacity=".8">
+    <path d="M240 16 L245 28 L240 40 L235 28 Z"/>
+    <path d="M112 140 L124 135 L136 140 L124 145 Z"/>
+    <path d="M344 140 L356 135 L368 140 L356 145 Z"/>
+  </g>
+  <!-- 光柱 -->
+  <path d="M214 0 L266 0 L300 340 L180 340 Z" fill="#9fe8e0" opacity=".045"/>
+
+  <!-- 浮空王冠碎片 -->
+  <g filter="url(#oa-fire)">
+    <path d="M182 56 L188 38 L200 50 L208 30 L220 50 L232 34 L240 54 Z" fill="#f3e2a6" opacity=".85"/>
+    <path d="M246 54 L254 30 L264 48 L276 26 L286 50 L300 34 L306 58 L288 64 L270 60 L250 66 Z" fill="#cfe9df" opacity=".7"/>
+  </g>
+  <g fill="none" stroke="#e8c677" stroke-width="1.2" opacity=".6">
+    <path d="M176 62 C196 70 220 66 240 60 M246 62 C266 70 288 68 310 62"/>
+  </g>
+
+  <!-- 披风/残影下摆 -->
+  <path d="M168 142 C150 186 138 236 128 286 C142 276 152 292 164 280 C174 300 188 288 198 306 C208 296 220 304 232 318 C240 302 250 304 260 320 C270 302 282 306 292 288 C304 300 316 284 326 292 C334 272 344 280 354 284 C342 234 330 184 312 140 Z" fill="url(#oa-shroud)" opacity=".9"/>
+  <path d="M168 142 C150 186 138 236 128 286 M312 142 C330 184 342 234 354 284" fill="none" stroke="#ffe9b0" stroke-width="2" opacity=".55" filter="url(#oa-fire)"/>
+  <g fill="none" stroke="#0a1118" stroke-width="3" opacity=".5">
+    <path d="M196 170 C186 214 178 256 170 286 M284 170 C294 214 302 256 310 286 M240 200 L240 300"/>
+  </g>
+
+  <!-- 兜帽 -->
+  <path d="M182 152 C172 108 196 62 240 48 C286 62 310 108 298 152 C288 172 272 182 240 184 C208 182 192 172 182 152 Z" fill="url(#oa-shroud)"/>
+  <path d="M190 148 C182 108 202 70 240 56" fill="none" stroke="#fff3d0" stroke-width="2.2" opacity=".55"/>
+  <path d="M290 148 C298 108 278 70 240 56" fill="none" stroke="#0a1118" stroke-width="3" opacity=".65"/>
+  <!-- 兜帽内的虚空 -->
+  <path d="M198 150 C192 118 210 88 240 80 C270 88 288 118 282 150 C276 174 260 186 240 188 C220 186 204 174 198 150 Z" fill="url(#oa-void)"/>
+  <path d="M204 146 C200 118 216 92 240 84" fill="none" stroke="#ffe9b0" stroke-width="1.6" opacity=".45"/>
+  <!-- 虚空之眼与初誓印记 -->
+  <g filter="url(#oa-fire)">
+    <path d="M212 140 Q222 130 234 140 Q222 150 212 140 Z" fill="#bfeee4"/>
+    <path d="M246 140 Q258 130 268 140 Q258 150 246 140 Z" fill="#bfeee4"/>
+    <path d="M240 154 L246 166 L240 180 L234 166 Z" fill="#ffe9b0"/>
+    <path d="M240 150 L240 184" stroke="#ffb04c" stroke-width="1.6"/>
+  </g>
+  <path d="M214 140 Q222 132 234 140 M246 140 Q258 132 268 140" fill="none" stroke="#e8c677" stroke-width="1.2"/>
+  <!-- 面部骨纹 -->
+  <g fill="none" stroke="#6d8b8c" stroke-width="1.4" opacity=".6">
+    <path d="M226 160 L222 172 M254 160 L258 172 M232 184 L232 196 M248 184 L248 196"/>
+  </g>
+
+  <!-- 双臂与锁链 -->
+  <path d="M180 178 C156 190 132 210 118 238 C112 252 120 262 132 258 C148 244 166 222 190 204 Z" fill="url(#oa-shroud)" opacity=".9"/>
+  <path d="M300 178 C324 190 348 210 362 238 C368 252 360 262 348 258 C332 244 314 222 290 204 Z" fill="url(#oa-shroud)" opacity=".9"/>
+  <path d="M182 178 C156 190 134 210 120 236 M298 178 C324 190 346 210 360 236" fill="none" stroke="#ffe9b0" stroke-width="1.8" opacity=".45"/>
+  <!-- 手 -->
+  <g fill="url(#oa-shroud)" stroke="#ffe9b0" stroke-width="1.2" stroke-opacity=".5">
+    <path d="M116 248 C106 252 96 262 94 272 C102 276 110 272 116 266 C112 276 112 284 118 288 C124 284 128 274 130 266 C132 274 138 280 144 280 C146 270 140 260 132 254 Z"/>
+    <path d="M364 248 C374 252 384 262 386 272 C378 276 370 272 364 266 C368 276 368 284 362 288 C356 284 352 274 350 266 C348 274 342 280 336 280 C334 270 340 260 348 254 Z"/>
+  </g>
+  <g fill="none" stroke="url(#oa-chain)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 8">
+    <path d="M108 268 C86 280 78 300 92 314 C104 326 122 316 120 302"/>
+    <path d="M372 268 C394 280 402 300 388 314 C376 326 358 316 360 302"/>
+  </g>
+  <g fill="none" stroke="#bfeee4" stroke-width="1.2" opacity=".5">
+    <path d="M106 270 C86 282 80 300 92 312 M374 270 C394 282 400 300 388 312"/>
+  </g>
+
+  <!-- 初誓核心 -->
+  <circle cx="240" cy="222" r="40" fill="url(#oa-core)" opacity=".7"/>
+  <circle cx="240" cy="222" r="13" fill="none" stroke="#fff3d0" stroke-width="2.4" filter="url(#oa-fire)"/>
+  <path d="M240 208 L247 222 L240 238 L233 222 Z" fill="#fff8e4" filter="url(#oa-fire)"/>
+  <g fill="none" stroke="#ffe9b0" stroke-width="1.4" opacity=".7">
+    <path d="M216 222 L204 222 M264 222 L276 222 M240 198 L240 188 M240 246 L240 256"/>
+  </g>
+
+  <!-- 灰烬与残片 -->
+  <g filter="url(#oa-fire)">
+    <circle cx="104" cy="156" r="2.8" fill="#ffe9b0"/>
+    <circle cx="382" cy="168" r="2.4" fill="#bfeee4"/>
+    <circle cx="140" cy="96" r="2" fill="#ffe9b0"/>
+    <circle cx="352" cy="88" r="2.2" fill="#ffe9b0"/>
+    <circle cx="88" cy="210" r="1.8" fill="#bfeee4"/>
+    <circle cx="404" cy="206" r="1.8" fill="#bfeee4"/>
+  </g>
+  <g fill="#cfe9df" opacity=".55">
+    <path d="M70 300 L78 292 L84 300 L78 310 Z"/>
+    <path d="M408 284 L416 276 L422 284 L416 294 Z"/>
+    <path d="M336 30 L342 24 L346 30 L342 38 Z"/>
+    <path d="M136 30 L142 24 L146 30 L142 38 Z"/>
+    <path d="M58 100 L64 94 L68 100 L64 108 Z"/>
+  </g>
+  <g fill="#ffe9b0" opacity=".7">
+    <circle cx="76" cy="126" r="1.1"/><circle cx="412" cy="118" r="1.2"/><circle cx="118" cy="310" r="1.2"/>
+    <circle cx="372" cy="304" r="1.1"/><circle cx="310" cy="72" r="1.2"/><circle cx="170" cy="70" r="1"/>
+  </g>
+
+  <rect width="480" height="340" fill="url(#oa-vig)"/>
+  <rect width="480" height="340" filter="url(#oa-grain)" opacity=".28" style="mix-blend-mode:overlay"/>
+</svg>

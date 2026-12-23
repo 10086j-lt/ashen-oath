@@ -1,0 +1,1105 @@
+/* ==========================================================================
+   灰烬誓约 · S24 UI 全面优化覆盖层 (theme-polish.css)
+   Responsive / readability / touch / large-text polish on top of the S23
+   "candlelit cabin" skin. Loaded LAST (after theme-inscryption.css).
+   - No DOM / logic / testid / i18n edits. No theme change beyond targeted fixes.
+   - Mobile (≤640px): horizontally snapping class cards + fixed thumb CTA,
+     compact mobile Boss battle, 44px touch targets, denser card typography,
+     fixed shop exit, sticky compendium header/tabs.
+   - Large text: global zoom 1.08 → 1.05 with layout compensation so battle,
+     boss, map and modals still fit 1280×800 / 390×844.
+   - Desktop Boss: keeps S23's 345px side-panel cap, adds a readable scrollbar
+     + sticky ▼ hint (scroll wheel still reveals every section).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global small things
+   -------------------------------------------------------------------------- */
+
+.audio-toggle {
+  min-height: 36px;
+  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+/* main region must be able to shrink/scroll normally on small screens */
+.app-shell > main {
+  min-width: 0;
+}
+
+/* desktop shop: header sticks so the new top "leave" button is always reachable */
+@media (min-width: 641px) {
+  .shop-head {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+
+  .shop-leave-top {
+    flex: 0 0 auto;
+    align-self: center;
+    min-height: 44px;
+    padding: 6px 18px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* the top leave button is a desktop convenience only (mobile uses the fixed bar) */
+@media (max-width: 640px) {
+  .shop-leave-top {
+    display: none;
+  }
+}
+
+/* event disabled options: less grey, reason stays readable (P2-11) */
+.event-option:disabled {
+  opacity: 0.74;
+  filter: saturate(0.82);
+}
+
+.event-option:disabled .event-option-label {
+  color: #d6c5a3;
+}
+
+.event-option:disabled .event-option-reason {
+  color: #e6ab90;
+}
+
+/* treasure neutral strip: replace the cold teal with warm ink/brass (P2-12) */
+.treasure-neutral {
+  background: linear-gradient(140deg, #2f261c 0%, #1e1711 52%, #120f0c 100%);
+  border-color: #060504;
+  box-shadow: inset 0 0 0 1px rgba(190, 160, 104, 0.26), 0 2px 0 #050403, 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+.treasure-neutral-icon {
+  background: radial-gradient(circle, #4a3a22, #1c150e 70%);
+  color: #e2c68e;
+  box-shadow: 0 0 0 2px #4a3a22, inset 0 0 0 1px rgba(220, 190, 130, 0.3);
+}
+
+.treasure-neutral-kicker {
+  color: #c7ae7f;
+}
+
+.treasure-neutral-info h3 {
+  color: #eedfbe;
+}
+
+.treasure-neutral-info p {
+  color: #c6b89b;
+}
+
+/* --------------------------------------------------------------------------
+   2. Large text (data-text-size=large): zoom 1.08 → 1.05 + compensation
+   -------------------------------------------------------------------------- */
+
+html[data-text-size="large"] .app-shell {
+  zoom: 1.05;
+  /* .app-shell's own 100dvh min-height would otherwise become 844*1.05 = 886px */
+  min-height: calc(100dvh * 0.9524);
+}
+
+/* the shell's 100dvh min-heights must be divided by the zoom, otherwise an
+   empty page is already 844*1.05 = 886px tall */
+html[data-text-size="large"] .app-shell > main {
+  min-height: calc((100dvh - env(safe-area-inset-top, 0px)) * 0.9524);
+}
+
+html[data-text-size="large"] .battle-screen {
+  padding-top: 5px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  gap: 4px;
+}
+
+html[data-text-size="large"] .battle-screen:has(.enemy.is-boss) {
+  padding-top: 4px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  gap: 4px;
+}
+
+html[data-text-size="large"] .battle-screen .topbar {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+html[data-text-size="large"] .battle-screen .battle-main {
+  gap: 6px;
+}
+
+html[data-text-size="large"] .battle-screen .hand-zone {
+  padding-top: 4px;
+  padding-bottom: 5px;
+  gap: 4px;
+}
+
+html[data-text-size="large"] .battle-screen .hand {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  min-height: 222px;
+}
+
+html[data-text-size="large"] .battle-screen .hand-head {
+  box-shadow: none;
+}
+
+html[data-text-size="large"] .battle-screen .btn-endturn {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  min-height: 42px;
+}
+
+html[data-text-size="large"] .battle-screen .side-section {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+html[data-text-size="large"] .battle-screen .enemy-zone {
+  min-height: 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* desktop map: shorten the sheet window + tighten gaps so the page lands ≤800 */
+@media (min-width: 641px) {
+  html[data-text-size="large"] .map-screen {
+    gap: 4px;
+    padding-top: 6px;
+  }
+
+  html[data-text-size="large"] .map-head {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  html[data-text-size="large"] .map-head h1 {
+    font-size: clamp(24px, 2.9vw, 30px);
+    margin: 0 0 1px;
+  }
+
+  html[data-text-size="large"] .map-next-bar {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  html[data-text-size="large"] .map-scroll {
+    height: clamp(330px, calc(100dvh - 420px), 410px);
+  }
+
+  html[data-text-size="large"] .map-inspector {
+    gap: 6px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  html[data-text-size="large"] .map-stage-head {
+    padding-top: 5px;
+    padding-bottom: 4px;
+  }
+
+  /* large-text desktop title: slightly tighter so the page still lands ≤800 */
+  html[data-text-size="large"] .title-screen {
+    gap: 5px;
+    padding-top: 6px;
+    padding-bottom: 5px;
+  }
+
+  html[data-text-size="large"] .title-name {
+    font-size: clamp(46px, 7vw, 72px);
+    margin: 3px 0 4px;
+  }
+
+  html[data-text-size="large"] .class-card {
+    padding-top: 10px;
+    padding-bottom: 9px;
+  }
+
+  html[data-text-size="large"] .class-art {
+    width: 76px;
+    height: 98px;
+    margin-bottom: 4px;
+  }
+
+  html[data-text-size="large"] .class-card h2 {
+    margin: 1px 0;
+  }
+
+  html[data-text-size="large"] .class-desc {
+    margin: 5px 0 2px;
+  }
+
+  html[data-text-size="large"] .class-note {
+    line-height: 1.45;
+  }
+
+  html[data-text-size="large"] .title-actions {
+    gap: 4px;
+  }
+}
+
+/* modals are fixed to the viewport; un-scale their max-height too */
+html[data-text-size="large"] .meta-modal {
+  max-height: calc(100dvh * 0.9524 - 48px);
+}
+
+html[data-text-size="large"] .deck-modal-panel {
+  max-height: min(84dvh, calc(100dvh * 0.9524 - 40px));
+}
+
+html[data-text-size="large"] .card-inspect-panel {
+  max-height: calc(100dvh * 0.9524 - 40px);
+  overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. ≤640px: title screen — snapping class cards, fixed thumb CTA, tidy tools
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .title-screen {
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 12px 12px calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .title-hero {
+    width: 100%;
+  }
+
+  .title-name {
+    font-size: clamp(46px, 13.5vw, 62px);
+    margin: 4px 0 5px;
+  }
+
+  .title-sub {
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 0 6px;
+  }
+
+  /* horizontal snap-scroller: only one full class card in view at a time */
+  .class-row {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0 -12px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 4px calc(50vw - 41vw) 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .class-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .class-card,
+  html[lang="en"] .class-card {
+    flex: 0 0 82vw;
+    width: 82vw;
+    max-width: 82vw;
+    min-width: 0;
+    scroll-snap-align: center;
+    padding: 12px 14px 12px;
+  }
+
+  .class-art {
+    width: 104px;
+    height: 122px;
+    margin-bottom: 6px;
+  }
+
+  .class-card h2 {
+    font-size: 21px;
+    margin: 2px 0 3px;
+  }
+
+  .class-resource {
+    font-size: 11.5px;
+    padding: 2px 10px;
+  }
+
+  .class-desc {
+    font-size: 13px;
+    margin: 6px 0 3px;
+  }
+
+  .class-note {
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .lock-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  /* meta chips: one horizontally scrollable line instead of 3–4 ragged rows */
+  .title-meta {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 1px 12px 3px;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+
+  .title-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .title-meta span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 2px 9px;
+  }
+
+  /* tools: 2×2 grid, daily summary on its own centered line */
+  .title-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 340px);
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .title-tool {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+
+  .daily-summary {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  /* ascension picker: single tidy row with a 44px select */
+  .ascension-picker {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px 8px;
+  }
+
+  .ascension-picker-label {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px 8px;
+  }
+
+  .ascension-picker select,
+  #ascension-select {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  .ascension-picker-cap {
+    font-size: 11px;
+  }
+
+  /* inscriptions: a little tighter so the fixed CTA isn't far below them */
+  .inscription-row {
+    gap: 5px;
+  }
+
+  .inscription-options {
+    gap: 6px;
+  }
+
+  .inscription-option {
+    padding: 6px 9px;
+    min-height: 48px;
+  }
+
+  .inscription-info small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* .title-actions is its own stacking context (z-index 1 in S21); lift it above
+     the fixed candle bar (44) so the CTA (45) is not covered by the bar, while
+     modal backdrops (50 / 100) still sit above it. */
+  .title-screen > .title-actions {
+    z-index: 46;
+  }
+
+  /* sticky thumb-zone CTA: only the primary (continue when a save exists, else start) */
+  .title-actions .btn-primary {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 45;
+    width: min(84vw, 320px);
+    min-width: 220px;
+    min-height: 52px;
+    margin: 0;
+    padding: 10px 18px;
+    font-size: 22px;
+    line-height: 1.2;
+    box-shadow:
+      inset 0 0 0 1px rgba(250, 196, 150, 0.42),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+      0 4px 0 #180504,
+      0 8px 18px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(190, 58, 38, 0.35);
+  }
+
+  .title-actions .btn-primary:hover:not(:disabled) {
+    transform: translateX(-50%) translateY(-1px);
+  }
+
+  .title-actions .btn-primary:active:not(:disabled) {
+    transform: translateX(-50%) translateY(1px);
+  }
+
+  /* dark bar + two fixed candles behind the CTA (painted layer, never blocks input) */
+  .title-screen::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(86px + env(safe-area-inset-bottom, 0px));
+    z-index: 44;
+    pointer-events: none;
+    background-image:
+      var(--insc-candle),
+      var(--insc-candle),
+      linear-gradient(to top, rgba(8, 6, 5, 0.97) 46%, rgba(8, 6, 5, 0.82) 72%, rgba(8, 6, 5, 0) 100%);
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: right 6px bottom 3px, left 6px bottom 3px, center;
+    background-size: 54px auto, 48px auto, auto;
+  }
+
+  .title-actions {
+    gap: 8px;
+    padding-bottom: 0;
+  }
+
+  .title-actions .btn:not(.btn-primary) {
+    min-height: 42px;
+    font-size: 16px;
+  }
+
+  .title-note {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 0 6px;
+  }
+
+  .title-foot {
+    font-size: 10.5px;
+    line-height: 1.6;
+    padding: 0 8px;
+    color: #a5987f;
+  }
+
+  /* candles already sit in the fixed bottom bar on phones; drop the page-bottom pair */
+  .title-glow {
+    background-image:
+      radial-gradient(540px 310px at 50% 104%, rgba(236, 156, 74, 0.26), transparent 70%),
+      radial-gradient(340px 260px at 86% 20%, rgba(236, 156, 74, 0.1), transparent 72%),
+      radial-gradient(560px 340px at 4% 54%, rgba(8, 10, 8, 0.55), transparent 70%);
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: center;
+    background-size: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. ≤640px: 44px touch targets
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .audio-toggle {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .title-tool,
+  .map-deck-toggle,
+  .map-abandon,
+  .map-recenter-btn,
+  #battle-deck-toggle,
+  .btn-endturn,
+  .shop-buy-btn,
+  .shop-refresh,
+  .compendium-tab,
+  .potion-slot,
+  .map-next-option,
+  .rest-option,
+  .meta-modal-close,
+  .deck-modal-panel .btn {
+    min-height: 44px;
+  }
+
+  .map-abandon {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    margin-left: 2px;
+  }
+
+  .map-hint {
+    align-items: center;
+    row-gap: 0;
+  }
+
+  .map-recenter-btn {
+    padding: 6px 12px;
+  }
+
+  .map-deck-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+  }
+
+  .btn-endturn {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    min-height: 44px;
+  }
+
+  #battle-deck-toggle {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .shop-section-head .shop-refresh,
+  .shop-section-head .btn-secondary {
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  .shop-buy-btn {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .compendium-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .event-option,
+  .meta-modal-close {
+    min-height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. ≤640px: mobile Boss battle — compact portrait + capped side panel
+       (normal battle & desktop Boss rules are untouched)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .battle-screen:has(.enemy.is-boss) {
+    padding-top: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 5px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .topbar {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .battle-main {
+    gap: 6px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy-zone {
+    min-height: 0;
+    padding: 2px 4px;
+    gap: 8px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss {
+    padding: 6px 8px 7px;
+    gap: 2px;
+    min-height: 0;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .boss-portrait {
+    height: 118px;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .boss-portrait img {
+    object-position: 50% 22%;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .enemy-name {
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .intent {
+    padding: 1px 9px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .boss-portrait-epithet {
+    font-size: 10px;
+    bottom: 3px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .hp-bar {
+    height: 9px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .enemy.is-boss .enemy-meta {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel {
+    max-height: 124px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(206, 170, 104, 0.72) rgba(0, 0, 0, 0.3);
+    padding-right: 4px;
+    align-content: start;
+    align-items: start;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar-thumb {
+    background: rgba(206, 170, 104, 0.72);
+    border-radius: 4px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel .side-section {
+    padding: 6px 8px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel .side-title {
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel .side-log .log-list {
+    max-height: 88px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .hand-zone {
+    padding-top: 5px;
+    padding-bottom: 6px;
+    gap: 4px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .hand {
+    min-height: 222px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. ≤640px: card density & small-type readability
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .card .card-footer {
+    display: none;
+  }
+
+  .card .card-text {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .card .card-kind {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .card .card-title {
+    font-size: 18px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .enemy-meta,
+  .pile-box {
+    font-size: 11.5px;
+  }
+
+  .side-log .log-list {
+    font-size: 11.5px;
+  }
+
+  .map-next-option-floor {
+    font-size: 10px;
+  }
+
+  .map-hint {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .title-meta {
+    font-size: 11px;
+  }
+
+  .class-note {
+    font-size: 11.5px;
+  }
+
+  /* list scroll containers keep the rounded look; tucked scrollbar is fine */
+  .side-panel {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(206, 170, 104, 0.62) rgba(0, 0, 0, 0.26);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Settings modal: no duplicated value, select fills the row, no overflow
+   -------------------------------------------------------------------------- */
+
+.settings-row:has(select) > b {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .settings-row {
+    gap: 8px;
+    min-width: 0;
+    min-height: 46px;
+  }
+
+  .settings-row.settings-check {
+    min-height: 46px;
+  }
+
+  .settings-row > span {
+    flex: 0 0 38%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .settings-row select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    max-width: 100%;
+    height: 44px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .settings-row > b {
+    min-width: 44px;
+    font-size: 12px;
+  }
+
+  .settings-row input[type="range"] {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+    margin-right: 46px;
+  }
+
+  .settings-row input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -9.5px;
+  }
+
+  .settings-row input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .settings-row.settings-check {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  .settings-row.settings-check > input {
+    margin-left: 0;
+    flex: 0 0 auto;
+  }
+
+  .settings-row.settings-check > b {
+    margin-left: auto;
+  }
+
+  .settings-hint {
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .meta-modal {
+    overflow-x: hidden;
+  }
+
+  .settings-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+/* desktop short screens: compress settings so "恢复默认" is visible in 1280×800 */
+@media (min-width: 641px) and (max-height: 860px) {
+  .meta-modal:has(.settings-grid) .settings-grid {
+    gap: 1px;
+  }
+
+  .meta-modal:has(.settings-grid) .settings-section {
+    padding-bottom: 1px;
+  }
+
+  .meta-modal:has(.settings-grid) .settings-row {
+    min-height: 30px;
+  }
+
+  .meta-modal:has(.settings-grid) .settings-hint {
+    margin: 1px 0 4px;
+  }
+
+  .meta-modal:has(.settings-grid) .meta-section-title {
+    margin: 5px 0 2px;
+  }
+
+  .meta-modal:has(.settings-grid) .settings-actions {
+    margin-top: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Shop: fixed mobile exit bar + bottom padding; desktop top button exists
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .shop-screen {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .shop-foot {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(8, 6, 5, 0.97) 48%, rgba(8, 6, 5, 0.82) 76%, rgba(8, 6, 5, 0) 100%);
+    pointer-events: none;
+  }
+
+  .shop-foot [data-testid="leave-shop"] {
+    pointer-events: auto;
+    width: min(84vw, 320px);
+    min-height: 48px;
+    padding: 10px 18px;
+    font-size: 19px;
+    box-shadow:
+      inset 0 0 0 1px rgba(226, 190, 126, 0.4),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+      0 3px 0 #050403,
+      0 8px 16px rgba(0, 0, 0, 0.55);
+  }
+
+  .shop-head {
+    padding-bottom: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Compendium / stats: sticky header + sticky tabs, close stays reachable
+   -------------------------------------------------------------------------- */
+
+.meta-modal {
+  --polish-head-h: 72px;
+  scroll-padding-top: calc(var(--polish-head-h) + 60px);
+}
+
+.meta-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: -6px -4px 6px;
+  padding: 8px 4px 8px;
+  background: #221b15;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 6px 10px -7px rgba(0, 0, 0, 0.7);
+}
+
+/* while stuck, cover the modal's top padding strip so scrolled cards never peek
+   above the sticky header (clipped by the modal's own rounded scrollport) */
+.meta-modal-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -32px;
+  height: 32px;
+  background: #221b15;
+  pointer-events: none;
+}
+
+.meta-modal:has(.compendium-tabs) .meta-modal-head {
+  height: var(--polish-head-h);
+  box-sizing: border-box;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.meta-modal:has(.compendium-tabs) .compendium-tabs {
+  top: var(--polish-head-h);
+  z-index: 4;
+  margin-top: 0;
+  background: #19140f;
+  box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.75);
+}
+
+.meta-modal:has(.compendium-tabs) .compendium-cards,
+.meta-modal:has(.compendium-tabs) .compendium-list {
+  scroll-margin-top: calc(var(--polish-head-h) + 58px);
+}
+
+@media (max-width: 640px) {
+  .meta-modal {
+    --polish-head-h: 66px;
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .meta-modal-head h1 {
+    font-size: 26px;
+  }
+
+  .meta-modal-close {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .meta-modal:has(.compendium-tabs) .meta-modal-head {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .meta-modal:has(.compendium-tabs) .compendium-tabs {
+    margin-bottom: 10px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .meta-modal:has(.compendium-tabs) .compendium-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .meta-modal:has(.compendium-tabs) .compendium-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Desktop Boss: keep the 345px cap; make the scrollbar & hint visible
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 901px) and (max-height: 860px) {
+  .battle-screen:has(.enemy.is-boss) .side-panel {
+    scrollbar-width: auto;
+    scrollbar-color: rgba(226, 190, 122, 0.86) rgba(0, 0, 0, 0.34);
+    padding-right: 6px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(190, 160, 104, 0.18);
+    border-radius: 5px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e2c184 0%, #a5844f 100%);
+    border: 1px solid #1c140c;
+    border-radius: 5px;
+  }
+
+  .battle-screen:has(.enemy.is-boss) .side-panel::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f0d49a 0%, #bb995d 100%);
+  }
+
+  /* sticky language-neutral chevron hint at the bottom of the scrollport */
+  .battle-screen:has(.enemy.is-boss) .side-panel::after {
+    content: "▼";
+    position: sticky;
+    bottom: 0;
+    align-self: flex-end;
+    flex: 0 0 auto;
+    display: block;
+    margin-top: -20px;
+    padding: 8px 10px 2px 22px;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #e6c88f;
+    text-shadow: 0 1px 2px #000;
+    background: linear-gradient(to left, rgba(14, 11, 8, 0.92) 0%, rgba(14, 11, 8, 0.7) 62%, rgba(14, 11, 8, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+}

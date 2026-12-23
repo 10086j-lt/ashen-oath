@@ -1,0 +1,63 @@
+import type { CardDef } from "./types";
+
+const curseText: Record<string, string> = {
+  greed: "不可打出。回合结束时若在手牌，失去 2 金币。",
+  burden: "不可打出。回合结束时若在手牌，获得虚弱（2 回合）。",
+  remorse: "不可打出。回合结束时若在手牌，失去 1 点生命。",
+  sluggish: "不可打出。回合结束时若在手牌，下回合少抽 1 张牌。",
+};
+
+export const CURSE_CARDS: Record<string, CardDef> = {
+  greed: {
+    id: "greed",
+    name: "贪婪",
+    classId: "neutral",
+    type: "curse",
+    rarity: "curse",
+    icon: "gold-stack",
+    cost: 0,
+    target: "none",
+    unplayable: true,
+    base: { text: curseText.greed, effects: [] },
+    upgraded: { text: curseText.greed, effects: [] },
+  },
+  burden: {
+    id: "burden",
+    name: "重负",
+    classId: "neutral",
+    type: "curse",
+    rarity: "curse",
+    icon: "tied-scroll",
+    cost: 0,
+    target: "none",
+    unplayable: true,
+    base: { text: curseText.burden, effects: [] },
+    upgraded: { text: curseText.burden, effects: [] },
+  },
+  remorse: {
+    id: "remorse",
+    name: "悔恨",
+    classId: "neutral",
+    type: "curse",
+    rarity: "curse",
+    icon: "cursed-star",
+    cost: 0,
+    target: "none",
+    unplayable: true,
+    base: { text: curseText.remorse, effects: [] },
+    upgraded: { text: curseText.remorse, effects: [] },
+  },
+  sluggish: {
+    id: "sluggish",
+    name: "迟滞",
+    classId: "neutral",
+    type: "curse",
+    rarity: "curse",
+    icon: "heavy-lightning",
+    cost: 0,
+    target: "none",
+    unplayable: true,
+    base: { text: curseText.sluggish, effects: [] },
+    upgraded: { text: curseText.sluggish, effects: [] },
+  },
+};

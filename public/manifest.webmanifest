@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "灰烬誓约 · Ashen Oath",
+  "short_name": "灰烬誓约",
+  "description": "圣火熄灭三年，永夜笼罩王国。带上那枚会说话的余烬，登上灰烬之塔——暗黑奇幻 Roguelike 卡牌构筑游戏。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#100c08",
+  "theme_color": "#120e0a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/pwa-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pwa-icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

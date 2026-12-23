@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+  <title>游侠 · 罗文 — 荒原上的猎人</title>
+  <defs>
+    <linearGradient id="ra-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08130f"/>
+      <stop offset=".55" stop-color="#0f130d"/>
+      <stop offset="1" stop-color="#050504"/>
+    </linearGradient>
+    <radialGradient id="ra-moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f6e9b8" stop-opacity=".95"/>
+      <stop offset=".32" stop-color="#b8a05c" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#3f4b2c" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#1b2417" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ra-cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#44583c"/>
+      <stop offset=".42" stop-color="#263524"/>
+      <stop offset="1" stop-color="#0a100b"/>
+    </linearGradient>
+    <linearGradient id="ra-hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#52663f"/>
+      <stop offset=".5" stop-color="#2a3823"/>
+      <stop offset="1" stop-color="#0b110b"/>
+    </linearGradient>
+    <linearGradient id="ra-leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6d3e"/>
+      <stop offset=".5" stop-color="#5a3b22"/>
+      <stop offset="1" stop-color="#24150c"/>
+    </linearGradient>
+    <linearGradient id="ra-bow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d2714"/>
+      <stop offset=".5" stop-color="#a67a45"/>
+      <stop offset="1" stop-color="#3d2714"/>
+    </linearGradient>
+    <linearGradient id="ra-skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe0c8"/>
+      <stop offset=".6" stop-color="#c2a17e"/>
+      <stop offset="1" stop-color="#6c4f3b"/>
+    </linearGradient>
+    <radialGradient id="ra-arrow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff5d6"/>
+      <stop offset=".4" stop-color="#ffb95c"/>
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ra-vig" cx=".5" cy=".44" r=".78">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".82"/>
+    </radialGradient>
+    <filter id="ra-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ra-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="41" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0 0.36  0 0 0 0.3 0"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="480" fill="url(#ra-bg)"/>
+  <!-- 月与雾 -->
+  <circle cx="96" cy="102" r="168" fill="url(#ra-moon)" opacity=".85"/>
+  <circle cx="96" cy="102" r="54" fill="#141c16" opacity=".45"/>
+  <circle cx="96" cy="102" r="54" fill="none" stroke="#e8d79c" stroke-width="2" opacity=".6"/>
+  <ellipse cx="180" cy="356" rx="220" ry="46" fill="#8fa27a" opacity=".08"/>
+  <ellipse cx="120" cy="400" rx="200" ry="36" fill="#8fa27a" opacity=".06"/>
+
+  <!-- 远树 -->
+  <g fill="#060b09">
+    <path d="M0 480 L0 250 L14 250 L14 200 L22 200 L22 160 L28 150 L34 160 L34 200 L44 200 L44 250 L58 250 L58 330 L80 330 L80 480 Z"/>
+    <path d="M322 480 L322 290 L332 290 L332 230 L340 220 L348 230 L348 290 L360 290 L360 480 Z"/>
+    <path d="M270 480 L270 372 L276 372 L276 330 L282 322 L288 330 L288 372 L298 372 L298 480 Z" opacity=".85"/>
+  </g>
+  <g fill="none" stroke="#060b09" stroke-linecap="round">
+    <path d="M24 184 C44 168 56 150 60 126 M30 176 C18 162 12 148 10 132 M240 60 C252 46 262 40 274 38" stroke-width="5"/>
+  </g>
+
+  <!-- 披风与肩 -->
+  <path d="M74 480 C84 404 110 340 146 304 L160 286 L214 292 L242 322 C272 356 288 420 292 480 Z" fill="url(#ra-cloak)"/>
+  <path d="M104 480 C114 424 132 374 158 340" fill="none" stroke="#7d9460" stroke-width="2" opacity=".35"/>
+  <path d="M268 480 C262 422 244 374 216 338" fill="none" stroke="#050805" stroke-width="3" opacity=".6"/>
+
+  <!-- 箭袋与箭羽 -->
+  <path d="M116 292 L164 280 L176 356 L126 370 Z" fill="url(#ra-leather)"/>
+  <path d="M116 292 L164 280 L166 292 L119 304 Z" fill="#2e1c10"/>
+  <path d="M138 300 L150 356" stroke="#c8a24a" stroke-width="2" opacity=".5"/>
+  <g stroke="#3d2714" stroke-width="2">
+    <path d="M128 284 L112 226 M140 281 L130 220 M152 278 L148 222"/>
+  </g>
+  <g fill="#c64b3c">
+    <path d="M112 226 L102 214 L108 204 L118 216 Z"/>
+    <path d="M130 220 L122 206 L128 198 L136 210 Z"/>
+    <path d="M148 222 L142 206 L150 200 L156 214 Z" fill="#d9c8a4"/>
+  </g>
+  <g fill="#d9c8a4">
+    <path d="M112 228 L104 238 L108 248 L116 238 Z"/>
+    <path d="M130 224 L124 236 L128 246 L135 234 Z"/>
+  </g>
+
+  <!-- 兜帽 -->
+  <path d="M148 300 C126 262 132 202 164 170 C190 146 226 148 244 176 C262 206 258 258 238 300 L214 318 L160 316 Z" fill="url(#ra-hood)"/>
+  <path d="M160 184 C174 160 204 152 226 162" fill="none" stroke="#9db07c" stroke-width="2" opacity=".45"/>
+  <path d="M238 300 C252 248 250 196 228 170" fill="none" stroke="#060b07" stroke-width="3" opacity=".6"/>
+  <!-- 兜帽内的阴影与脸 -->
+  <path d="M172 218 C186 198 216 194 234 212 C240 236 236 264 222 284 C204 294 182 284 174 266 C168 250 168 232 172 218 Z" fill="#050705"/>
+  <path d="M196 214 C214 208 230 214 234 226 C238 246 234 266 224 278 C216 268 212 252 212 238 C204 232 198 226 196 214 Z" fill="url(#ra-skin)"/>
+  <path d="M196 214 C212 208 228 212 234 226" fill="none" stroke="#e6d3b0" stroke-width="1.4" opacity=".5"/>
+  <g filter="url(#ra-glow)">
+    <path d="M216 234 L228 236 L218 241 Z" fill="#ffc66d"/>
+  </g>
+  <path d="M226 256 Q230 252 233 256" fill="none" stroke="#6b4a35" stroke-width="1.4"/>
+  <path d="M212 244 C214 256 214 262 210 270" fill="none" stroke="#8a6a50" stroke-width="1.6" opacity=".7"/>
+  <!-- 兜帽金边 -->
+  <path d="M150 298 C130 262 134 206 166 174" fill="none" stroke="url(#ra-bow)" stroke-width="2.4" opacity=".8"/>
+  <path d="M180 310 C200 322 220 320 238 304" fill="none" stroke="#c8a24a" stroke-width="2" opacity=".5"/>
+  <!-- 胸前皮甲与扣饰 -->
+  <path d="M150 330 C168 322 196 320 220 326 L232 402 L186 480 L128 480 Z" fill="#16201a" opacity=".9"/>
+  <path d="M178 324 L214 326 L220 372 L196 396 L170 372 Z" fill="url(#ra-leather)"/>
+  <path d="M178 324 L214 326 L220 372 L196 396 L170 372 Z" fill="none" stroke="#c8a24a" stroke-width="1.6" opacity=".7"/>
+  <path d="M196 336 L206 356 L196 380 L186 356 Z" fill="#ffb95c" opacity=".85" filter="url(#ra-glow)"/>
+  <!-- 披风系带 -->
+  <path d="M154 312 C166 334 208 342 232 316" fill="none" stroke="#3d2714" stroke-width="5"/>
+  <circle cx="194" cy="330" r="9" fill="url(#ra-bow)" stroke="#2b1a0e" stroke-width="2"/>
+  <circle cx="194" cy="330" r="3.4" fill="#ffb95c"/>
+
+  <!-- 弓 -->
+  <path d="M242 146 C288 206 296 300 262 382 C254 402 244 414 232 422" fill="none" stroke="url(#ra-bow)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M242 146 C288 206 296 300 262 382" fill="none" stroke="#ffcf8a" stroke-width="2" opacity=".4"/>
+  <path d="M242 146 C250 152 256 158 262 166 M232 422 C240 414 246 406 250 396" fill="none" stroke="#d9b06a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M242 148 L226 284 L234 420" fill="none" stroke="#e6d7ad" stroke-width="1.4" opacity=".8"/>
+  <!-- 握弓的手 -->
+  <path d="M258 266 C270 262 282 268 286 282 C288 294 280 304 266 304 C256 302 252 292 252 282 Z" fill="#5a3b22"/>
+  <g fill="#c2a17e">
+    <rect x="262" y="264" width="14" height="7" rx="3.5" transform="rotate(12 269 267)"/>
+    <rect x="266" y="274" width="16" height="7" rx="3.5" transform="rotate(8 274 277)"/>
+    <rect x="266" y="284" width="15" height="7" rx="3.5" transform="rotate(2 273 287)"/>
+    <rect x="262" y="294" width="13" height="7" rx="3.5" transform="rotate(-8 268 297)"/>
+  </g>
+
+  <!-- 拉弦的手臂 -->
+  <path d="M148 344 C166 356 186 334 202 300 L216 282 C226 292 224 306 214 316 C196 340 178 368 150 366 Z" fill="url(#ra-cloak)"/>
+  <path d="M200 302 L216 282 L226 292 L210 314 Z" fill="url(#ra-leather)"/>
+  <path d="M212 284 C206 276 212 268 220 270 L230 274 L226 288 Z" fill="url(#ra-skin)"/>
+
+  <!-- 箭 -->
+  <path d="M200 284 L292 274" stroke="#d9c8a4" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#ffb95c" filter="url(#ra-glow)">
+    <path d="M292 274 L312 271 L296 281 Z"/>
+  </g>
+  <circle cx="306" cy="274" r="22" fill="url(#ra-arrow)" opacity=".9"/>
+  <g fill="#c64b3c">
+    <path d="M196 278 L186 268 L180 276 L192 288 Z"/>
+    <path d="M196 292 L186 302 L180 294 L192 282 Z"/>
+  </g>
+
+  <!-- 狼影 -->
+  <g>
+    <path d="M8 480 C12 430 26 404 56 396 C58 372 72 356 92 360 L98 344 L106 364 C122 366 136 378 144 398 L168 420 L150 430 L152 480 Z" fill="#070b08"/>
+    <path d="M58 394 C74 382 92 378 108 382" fill="none" stroke="#a9b57d" stroke-width="2" opacity=".4"/>
+    <path d="M100 366 L106 380 L114 372" fill="none" stroke="#a9b57d" stroke-width="1.4" opacity=".35"/>
+    <circle cx="112" cy="384" r="3.2" fill="#ffc66d" filter="url(#ra-glow)"/>
+    <path d="M132 402 L146 406 L138 412 Z" fill="#1a2318"/>
+  </g>
+  <!-- 狼头前的小狼 -->
+  <g opacity=".55">
+    <path d="M300 480 C296 452 304 434 320 428 L318 414 L326 426 C336 428 344 438 348 450 L360 462 L360 480 Z" fill="#060a08"/>
+    <circle cx="326" cy="440" r="2.2" fill="#ffc66d"/>
+  </g>
+
+  <!-- 火星与萤光 -->
+  <g filter="url(#ra-glow)">
+    <circle cx="316" cy="240" r="2.6" fill="#ffb95c"/>
+    <circle cx="72" cy="252" r="2" fill="#ffb95c"/>
+    <circle cx="300" cy="190" r="1.8" fill="#ffb95c"/>
+    <circle cx="316" cy="330" r="1.8" fill="#b9d38a"/>
+  </g>
+  <g fill="#ffd58f" opacity=".75">
+    <circle cx="330" cy="212" r="1.2"/><circle cx="58" cy="300" r="1.1"/><circle cx="286" cy="430" r="1.2"/>
+  </g>
+
+  <rect width="360" height="480" fill="url(#ra-vig)"/>
+  <rect width="360" height="480" filter="url(#ra-grain)" opacity=".28" style="mix-blend-mode:overlay"/>
+</svg>

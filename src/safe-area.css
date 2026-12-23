@@ -1,0 +1,66 @@
+/* Edge-to-edge safe areas for Android 15+ (targetSdk 35+) and notched iOS.
+ * Android 17 forces edge-to-edge: the WebView renders behind the status bar and
+ * navigation gesture bar. The status bar on the test device is 46 CSS px tall.
+ * On desktop and regular mobile browsers env() falls back to 0px, so layout is
+ * unchanged there.
+ */
+
+.app-shell {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Main screens declare min-height: 100dvh. Subtract the shell's top inset so
+ * shifting content below the status bar does not create an extra scroll area. */
+.app-shell > main {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+}
+
+.audio-toggle {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: calc(10px + env(safe-area-inset-right, 0px));
+}
+
+/* Full-screen overlays: keep their top padding clear of the status bar. */
+.deck-modal,
+.card-inspect-modal {
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.meta-modal-backdrop {
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.meta-modal {
+  max-height: calc(100dvh - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+
+.deck-modal-panel {
+  max-height: min(86dvh, calc(100dvh - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+}
+
+/* Floating toasts / PWA banner sit above the gesture bar. */
+.unlock-toast {
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.pwa-update-banner {
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Real-device layout fix (Xiaomi 15 Pro, 384 CSS px wide): the map header's
+ * kicker reserves 88px for the fixed audio toggle. Because the kicker's parent
+ * was a shrink-wrapped flex item (133px), only 45px remained and every Chinese
+ * character wrapped onto its own line. Let the first column span the row so
+ * the reservation works as intended; the stats row already wraps below it. */
+@media (max-width: 640px) {
+  .map-head > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
