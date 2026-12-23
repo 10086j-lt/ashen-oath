@@ -1,6 +1,6 @@
 import { NODE_TYPE_ICON, type RouteLayer } from "../engine/map";
 import type { ActMap, MapNode, NodeType } from "../engine/types";
-import { getEncounterDefL, getNodeTypeLabels, t, type MessageKey } from "../i18n";
+import { getEncounterDefL, getEnemyDefL, getNodeTypeLabels, t, type MessageKey } from "../i18n";
 import { Icon } from "./Icon";
 import { getRowMilestone, MILESTONE_LABEL_KEY } from "./mapStage";
 
@@ -17,11 +17,25 @@ interface MapInspectorProps {
   onEnter: (nodeId: string) => void;
 }
 
-function encounterInfo(node: MapNode): { name: string; subtitle: string } | null {
+interface EncounterPreview {
+  name: string;
+  subtitle: string;
+  enemies: { defId: string; name: string; icon: string }[];
+}
+
+function encounterInfo(node: MapNode): EncounterPreview | null {
   if (!node.encounterId) return null;
   try {
     const def = getEncounterDefL(node.encounterId);
-    return { name: def.name, subtitle: def.subtitle };
+    const enemies = def.enemies.flatMap((spec) => {
+      try {
+        const enemy = getEnemyDefL(spec.defId);
+        return [{ defId: spec.defId, name: enemy.name, icon: enemy.icon }];
+      } catch {
+        return [];
+      }
+    });
+    return { name: def.name, subtitle: def.subtitle, enemies };
   } catch {
     return null;
   }
@@ -74,6 +88,7 @@ export function MapInspector({
   const nextCounts = nextLayer?.counts ?? [];
   const beyondCounts = beyondLayer?.counts ?? [];
   const hasChildren = (map.nodes[node.id]?.next.length ?? 0) > 0;
+  const intelEnemies = encounter?.enemies ?? [];
   const badgeKey: MessageKey = current
     ? "map.inspectorCurrent"
     : visited
@@ -129,6 +144,24 @@ export function MapInspector({
       )}
 
       <p className="map-inspector-desc">{description}</p>
+
+      {intelEnemies.length > 0 && (
+        <div className="map-inspector-intel" data-testid="map-inspector-intel">
+          <h3>{t("map.inspectorIntel")}</h3>
+          <div className="map-inspector-enemies">
+            {intelEnemies.map((enemy, index) => (
+              <span
+                key={`${enemy.defId}-${index}`}
+                className="map-inspector-enemy"
+                data-testid={`map-inspector-enemy-${index}`}
+                title={enemy.name}
+              >
+                <Icon name={enemy.icon} /> {enemy.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="map-inspector-route" data-testid="map-inspector-next" data-ids={nextLayer?.ids.join(",") ?? ""}>
         <h3>{t("map.inspectorNext")}</h3>

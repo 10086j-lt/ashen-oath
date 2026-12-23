@@ -217,9 +217,28 @@ for (const [name, viewport] of [["battleLargeDesktop", viewports.desktop], ["bat
       const b = el.getBoundingClientRect();
       return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height) };
     })(),
+    intel: (() => {
+      const el = document.querySelector('[data-testid="map-inspector-intel"]');
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return {
+        top: Math.round(b.top),
+        bottom: Math.round(b.bottom),
+        title: el.querySelector("h3")?.textContent?.trim() ?? "",
+        enemies: [...el.querySelectorAll(".map-inspector-enemy")].map((n) => n.textContent?.trim() ?? ""),
+      };
+    })(),
     selectable: document.querySelectorAll('[data-testid^="map-node-"][data-selectable="true"]').length,
   }));
-  checks.mapLargeDesktopFits = m.docH <= m.winH + 1 && m.docW <= m.winW + 1 && m.selectable > 0 && m.mapScroll !== null;
+  checks.mapLargeDesktopFits =
+    m.docH <= m.winH + 1 &&
+    m.docW <= m.winW + 1 &&
+    m.selectable > 0 &&
+    m.mapScroll !== null &&
+    m.intel !== null &&
+    m.intel.title.length > 0 &&
+    m.intel.enemies.length > 0 &&
+    m.intel.bottom <= m.winH;
   details.mapLargeDesktop = m;
   await context.close();
 }

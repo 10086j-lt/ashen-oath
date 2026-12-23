@@ -5847,3 +5847,146 @@ html[data-reduce-motion="true"] .map-node.is-selectable .map-node-medallion {
     display: none;
   }
 }
+
+/* S26：地图预览的遭遇情报（敌人阵容，帮助路线取舍；只读展示，不改规则）。 */
+.map-inspector-intel {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(170, 146, 100, 0.2);
+}
+
+.map-inspector-intel h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #b6a480;
+}
+
+.map-inspector-enemies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+}
+
+.map-inspector-enemy {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid rgba(190, 160, 104, 0.24);
+  border-radius: 4px;
+  background: rgba(8, 7, 5, 0.3);
+  color: #e2d4b7;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.map-inspector-enemy .icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  color: #cba96f;
+}
+
+/* S26：统计页 6 项/3 项网格铺满可用宽度，避免右侧大片空白。 */
+.meta-modal .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meta-modal .stats-grid:has(> :nth-child(4)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .meta-modal .stats-grid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* S26：Boss 奖励长页的常驻选择进度（只提示，不拦截点击；全选后引擎自动推进）。 */
+.boss-reward-screen {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.boss-reward-progress {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 14px;
+  border: 2px solid #060504;
+  border-radius: 5px 4px 6px 4px;
+  background:
+    linear-gradient(180deg, rgba(236, 214, 168, 0.06), transparent 30%),
+    linear-gradient(180deg, #2a2219, #15110d);
+  box-shadow: 0 3px 0 #050403, 0 -8px 24px rgba(0, 0, 0, 0.38);
+  color: #e4d6b9;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.boss-reward-progress-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #d8c6a4;
+  white-space: nowrap;
+}
+
+.boss-reward-progress-label .icon {
+  width: 13px;
+  height: 13px;
+  color: #c9a76c;
+}
+
+.boss-reward-progress-steps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 5px;
+}
+
+.boss-reward-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid rgba(170, 144, 96, 0.24);
+  border-radius: 4px;
+  background: rgba(5, 5, 4, 0.28);
+  color: #b5a482;
+  white-space: nowrap;
+}
+
+.boss-reward-step.is-done {
+  border-color: rgba(196, 162, 100, 0.55);
+  background: rgba(74, 54, 24, 0.55);
+  color: #f0e0c1;
+}
+
+@media (max-width: 640px) {
+  .boss-reward-screen {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .boss-reward-progress {
+    width: calc(100vw - 20px);
+    padding: 7px 10px;
+    gap: 4px 8px;
+    font-size: 10.5px;
+  }
+}

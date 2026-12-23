@@ -2,8 +2,8 @@
 
 传统西幻风格的 Roguelike 卡牌构筑游戏（类《杀戮尖塔》），面向 **Web/PWA、Windows 桌面与 Android/iOS 移动端**。
 
-> 当前阶段：**S25 三幕主线 + 7 列分支地图 + 全界面 UI 优化 + 地图方向键导航 + 《邪恶铭刻》式烛光木屋/旧纸/复古恐怖主题“烛屋墨牌” + 元进度全套 + 4 张中立牌全来源 + 动态配乐/战斗特效/原创立绘 + 中英双语 + Electron 桌面版 + Android debug APK + PWA 更新提示 + 工程整理/开发体验**。设计基线 v1.0 的规则不变，进阶 19/20 数值按抽样做平衡修订（见下文）；S25 只整理文档/工具/产物并升级版本脚注，游戏规则、数值、UI 表现与地图生成沿用 S21–S24。
-> 第六至十八开发块完成第三幕与三结局/隐藏终局、职业/第三组牌/跨局统计、**进阶 1–20**、**图鉴/统计/解锁提示**、**设置页**、**每日种子**、战斗飘字、长按查看与多项 E2E；第十九开发块完成 PWA 更新提示；第二十开发块补齐快捷键 0/9 与输入框聚焦 E2E；第二十一开发块实现 **4 张中立牌**；第二十二开发块补上**普通宝箱夹层**来源并生成 S18 试玩包；第二十三开发块完成**高阶平衡修订与强代理抽样、程序化 BGM/战斗特效/原创立绘、中英双语、Electron/Capacitor 打包**并生成 S19 试玩包；第二十四开发块完成**地图体验重做、Android debug APK、女巫/游侠整回合规划代理与自检脚本**并生成 S20 试玩包；第二十五开发块完成**7 列分支地图关卡合理化与《杀戮尖塔》向墨线/羊皮纸美术主题**，生成 S21 试玩包；第二十六开发块完成**《邪恶铭刻》向“烛屋墨牌”主题（Inscryption-inspired 原创视觉）与 S22 打包**；第二十七开发块完成**地图方向键导航、Boss 战 1280×800 首屏适配、视觉 QA 补齐与 S23 打包**；第二十八开发块完成**全界面 UI 审计与全面优化（`theme-polish.css`、17 项 UI 回归、S24 打包）**；第二十九开发块完成**工程整理与开发体验（文档入口/开发指南/维护发布/项目结构、doctor/verify/clean-artifacts、旧解压产物清理、S25 打包）**。详见 [第二十九开发块进度与自检](docs/开发进度-第二十九开发块.md)。
+> 当前阶段：**S26 三幕主线 + 7 列分支地图 + 地图遭遇情报 + Boss 奖励选择进度条 + 全界面 UI 优化 + 地图方向键导航 + 《邪恶铭刻》式烛光木屋/旧纸/复古恐怖主题“烛屋墨牌” + 元进度全套 + 4 张中立牌全来源 + 动态配乐/战斗特效/原创立绘 + 中英双语 + Electron 桌面版 + Android debug APK + PWA 更新提示 + 工程整理/开发体验**。设计基线 v1.0 的规则不变，进阶 19/20 数值按抽样做平衡修订（见下文）；S26 只新增只读遭遇情报/奖励进度条/统计网格，游戏规则、数值、地图生成与存档沿用 S21–S25。
+> 第六至十八开发块完成第三幕与三结局/隐藏终局、职业/第三组牌/跨局统计、**进阶 1–20**、**图鉴/统计/解锁提示**、**设置页**、**每日种子**、战斗飘字、长按查看与多项 E2E；第十九开发块完成 PWA 更新提示；第二十开发块补齐快捷键 0/9 与输入框聚焦 E2E；第二十一开发块实现 **4 张中立牌**；第二十二开发块补上**普通宝箱夹层**来源并生成 S18 试玩包；第二十三开发块完成**高阶平衡修订与强代理抽样、程序化 BGM/战斗特效/原创立绘、中英双语、Electron/Capacitor 打包**并生成 S19 试玩包；第二十四开发块完成**地图体验重做、Android debug APK、女巫/游侠整回合规划代理与自检脚本**并生成 S20 试玩包；第二十五开发块完成**7 列分支地图关卡合理化与《杀戮尖塔》向墨线/羊皮纸美术主题**，生成 S21 试玩包；第二十六开发块完成**《邪恶铭刻》向“烛屋墨牌”主题（Inscryption-inspired 原创视觉）与 S22 打包**；第二十七开发块完成**地图方向键导航、Boss 战 1280×800 首屏适配、视觉 QA 补齐与 S23 打包**；第二十八开发块完成**全界面 UI 审计与全面优化（`theme-polish.css`、17 项 UI 回归、S24 打包）**；第二十九开发块完成**工程整理与开发体验（文档入口/开发指南/维护发布/项目结构、doctor/verify/clean-artifacts、旧解压产物清理、S25 打包）**；第三十开发块完成**地图遭遇情报、Boss 奖励进度条、统计网格优化与 S26 打包**。详见 [第三十开发块进度与自检](docs/开发进度-第三十开发块.md)。
 
 ![标题页：三职业 + 开局铭文](artifacts/desktop-title.png)
 ![全新档案：仅骑士可用](artifacts/desktop-title-fresh-locked.png)
@@ -18,9 +18,9 @@ npm.cmd run preview    # http://127.0.0.1:4173
 
 浏览器打开后可作为 PWA 安装；生产构建注册 Service Worker，离线刷新仍可进入标题页。预览地址：http://127.0.0.1:4173。
 
-分享给他人试玩：`artifacts/ashen-oath-s25-playtest-windows-portable.zip`（51,614,687 字节；SHA-256：`AEFA50E43B00E1233033A05FB81686AF82B98C7E52F8030565CBB94F1E2AE5E7`；Windows 解压后双击 `start-windows.bat`，内置 Node 运行时；从全新档案开始，含职业/第三组牌解锁、进阶 1–20、图鉴、统计、每日试炼、设置、快捷键、战斗飘字、长按查看、PWA 更新提示、4 张中立牌全来源、动态配乐、战斗特效、原创立绘、中英双语、7 列分支地图与 Inscryption-inspired 烛屋墨牌主题、地图方向键导航、手机/桌面 Boss 首屏、全界面 UI 优化）。Android 调试 APK：[`release/Ashen-Oath-S25-android-debug.apk`](release/Ashen-Oath-S25-android-debug.apk)；Electron 便携版：[`release/Ashen-Oath-S25-0.1.0-win-x64-portable.exe`](release/Ashen-Oath-S25-0.1.0-win-x64-portable.exe)。S18–S24 包保留作历史版本。
+分享给他人试玩：`artifacts/ashen-oath-s26-playtest-windows-portable.zip`（51,616,212 字节；SHA-256：`482C86CF8891DA520CFAD95608AC7B1D707A949A6C5D9964627B87FA41598EF5`；Windows 解压后双击 `start-windows.bat`，内置 Node 运行时；从全新档案开始，含职业/第三组牌解锁、进阶 1–20、图鉴、统计、每日试炼、设置、快捷键、战斗飘字、长按查看、PWA 更新提示、4 张中立牌全来源、动态配乐、战斗特效、原创立绘、中英双语、7 列分支地图与 Inscryption-inspired 烛屋墨牌主题、地图方向键导航、遭遇情报、Boss 奖励进度条、手机/桌面 Boss 首屏、全界面 UI 优化）。Android 调试 APK：[`release/Ashen-Oath-S26-android-debug.apk`](release/Ashen-Oath-S26-android-debug.apk)；Electron 便携版：[`release/Ashen-Oath-S26-0.1.0-win-x64-portable.exe`](release/Ashen-Oath-S26-0.1.0-win-x64-portable.exe)。S18–S25 包保留作历史版本。
 
-## 已实现（截至第二十九开发块）
+## 已实现（截至第三十开发块）
 
 > **先看工程入口**：[docs/README.md](docs/README.md)（文档总入口）· [docs/开发指南.md](docs/开发指南.md)（接手/扩展/排错）· [docs/维护与发布.md](docs/维护与发布.md)（版本/发布检查单）· [docs/项目结构.md](docs/项目结构.md) · [CONTRIBUTING.md](CONTRIBUTING.md)。日常改动用 `npm run doctor` / `npm run verify` / `npm run verify:full`；发布与产物见 [docs/维护与发布.md](docs/维护与发布.md)。下文保留完整功能与验收长文。
 
@@ -104,7 +104,8 @@ npm.cmd run preview    # http://127.0.0.1:4173
   - **触控与字号**：≤640px 音频/标题工具/进阶下拉/铭文、牌组/放弃/重定位、结束回合、商店买/刷新、图鉴页签、设置 select/滑条等关键目标 ≥44px；手机卡牌隐藏重复 footer 小字，正文提到 12px，其它小字 ≥10–11.5px。大字号 `zoom` 1.08→**1.05** 并折算 `100dvh`/弹窗高度 + 收紧战斗/地图间距，使桌面/手机大字号战斗、桌面大字号地图、手机统计/图鉴弹窗重新收进视口（手牌/底部不裁）。
   - **长页面/反馈**：手机 Boss 侧栏 9px 亮金滚动条+底部 ▼；手机设置 select 行去重、防溢出；商店手机固定底部“离开商店”（顶部 779–830 可见），桌面 header 出口吸顶；图鉴/统计标题+图鉴页签 sticky（滚 600px 后仍可关闭/切换）；事件禁用选项提亮、宝箱夹层条带从冷青改暖墨/黄铜。
   - 新回归 `node scripts/ui-polish-check.mjs`：**17/17** 通过（手机标题 CTA/横滑/工具/触控，手机 Boss 首屏/侧栏/触控，large 战斗/地图，设置无溢出，图鉴吸顶，商店固定出口/触控）。审计截图 `artifacts/audit-s24/`，优化后 27 张截图 `artifacts/ui-polish/`、结果 `artifacts/ui-polish-check.json`。
-- **工程整理与开发体验（S25，当前）**：新增 7 份工程文档（`docs/README.md` 总入口、`docs/开发指南.md` 架构/数据流/7 个扩展配方/排查、`docs/维护与发布.md` 版本地图/发布门禁/产物校验、`docs/项目结构.md`、`CONTRIBUTING.md`、`artifacts/README.md`、`release/README.md`）；新增 `npm run doctor`（关键文件/版本一致性/主题加载顺序/i18n 491 键配对/夹具/本地文档链接/.gitignore 静态自检）、`npm run verify`（doctor+tsc+单测+build）、`npm run verify:full`（+ UI 17 项，自动起临时 4173）、`npm run clean:artifacts`（默认 dry-run；`--apply` 只清旧版解压目录，保留 ZIP/fixtures/release/当前版本）。更新 `.gitignore`（只保留 fixtures/README 入库）、`.editorconfig`、`.gitattributes`。本次实际清理 **20 个**旧解压目录，释放 **约 2,161.2MB**（artifacts 约 3.5GB/8974 文件 → 约 1.52GB/1726 文件）。**游戏规则/数值/UI 表现未改**；详见 [第二十九开发块](docs/开发进度-第二十九开发块.md)。
+- **工程整理与开发体验（S25）**：新增 7 份工程文档（`docs/README.md` 总入口、`docs/开发指南.md` 架构/数据流/7 个扩展配方/排查、`docs/维护与发布.md` 版本地图/发布门禁/产物校验、`docs/项目结构.md`、`CONTRIBUTING.md`、`artifacts/README.md`、`release/README.md`）；新增 `npm run doctor`（关键文件/版本一致性/主题加载顺序/i18n 491 键配对/夹具/本地文档链接/.gitignore 静态自检）、`npm run verify`（doctor+tsc+单测+build）、`npm run verify:full`（+ UI 17 项，自动起临时 4173）、`npm run clean:artifacts`（默认 dry-run；`--apply` 只清旧版解压目录，保留 ZIP/fixtures/release/当前版本）。更新 `.gitignore`（只保留 fixtures/README 入库）、`.editorconfig`、`.gitattributes`。本次实际清理 **20 个**旧解压目录，释放 **约 2,161.2MB**（artifacts 约 3.5GB/8974 文件 → 约 1.52GB/1726 文件）。**游戏规则/数值/UI 表现未改**；详见 [第二十九开发块](docs/开发进度-第二十九开发块.md)。
+- **遭遇情报 + 奖励进度 + 统计网格（S26，当前）**：① **地图遭遇情报**：路线预览面板（`map-inspector`）新增“遭遇情报”，按当前语言显示预览节点的敌人阵容（图标+名字，多只并列），帮助在分岔前评估风险；纯只读展示，不改遭遇/奖励/路线，不增加地图页高度（大字号地图仍 1280×800）。② **Boss 奖励选择进度条**：底部常驻“选择进度 x/3 · 全部选完自动进入下一幕”与三项状态（稀有牌/Boss 遗物/新铭文），长页滚动时也能看清还差什么；底部留白 96/112px、`pointer-events:none` 不拦截选项点击；全选后仍由引擎自动推进（原审计 P2 的“sticky 确认条”因无确认按钮改为进度条）。③ **统计网格**：统计弹窗 6 项总览/3 项结局分布改等宽网格铺满宽度（桌面 6 列/3 列，手机 3 列）。i18n 新增 5 个键；`ui-polish-check` 的 `mapLargeDesktopFits` 增加情报存在性/敌人项/视口内断言，仍 17/17 通过。详见 [第三十开发块](docs/开发进度-第三十开发块.md)。
 
 **英文语言（i18n）**
 - `src/i18n/` 提供 `t(key, vars)`、`useLanguage()`、`getCardDefL` / `getRelicDefL` / `getEnemyDefL` / `getEventDefL` / `getClassDefL` / `getActMetaL` / `getAscensionEffectsL` 等本地化查询；英文集中在 `content.en.ts`（按稳定 ID 映射，不改引擎规则）。
@@ -152,11 +153,11 @@ npm.cmd run preview    # http://127.0.0.1:4173
 **平台能力**
 - localStorage 自动存档 v11（含 act、ending、hiddenBossDefeated、thirdCardGroupUnlocked、ascension、职业、金币、药水、遗物、铭文、真名灰烬、Boss 奖励、宝箱夹层、地图、战斗、开局时间、统计等）；标题页“继续游戏”；坏档/旧档/已结束局拒绝。
 - 结算页显示击败敌人数、用时、种子、结局、遗物、铭文、真名灰烬等统计。
-- PWA：manifest、any+maskable/apple-touch 图标、Service Worker 壳/资源/图标/音效缓存、离线导航回退、旧缓存清理、安装按钮；SW 版本 v23（S25 最新构建）。
+- PWA：manifest、any+maskable/apple-touch 图标、Service Worker 壳/资源/图标/音效缓存、离线导航回退、旧缓存清理、安装按钮；SW 版本 v24（S26 最新构建）。
 - PWA 更新提示：新 Service Worker 安装后进入 waiting，页面左下角出现“新版本可用 / 立即更新”（`pwa-update-banner` / `pwa-update`）；点击后等待中的 SW 接管并刷新，旧缓存清理、新版本缓存生效；首次安装仍正常激活。`pwa-check.mjs` 真实执行“改写版本 → 等待 → 提示 → 点击 → 刷新 → 新缓存”全流程（`updatePrompt: true`、`updateApplied: true`）。
 - 音效：点击、选牌、命中、确认、胜利、失败、金币（Kenney CC0）；右上角“音效：开/关”持久化；BGM 见“表现层”。
-- **Electron 桌面版**：`electron/main.cjs`（单实例/安全窗口/内置 127.0.0.1 随机端口静态服务器/来源白名单/SW 清理）、`electron/preload.cjs`；`npm run desktop:start|pack|portable`。已真实构建目录版与 S25 便携版（`release/Ashen-Oath-S25-0.1.0-win-x64-portable.exe`，123,494,440 字节；SHA-256 `6F20C3D2BF1F2D80310D5565260D4503CCA5348B7D7D1FB4D3E0CA2A6C689866`），`scripts/electron-smoke-test.mjs` 冒烟 **30/30** 与 **5/5** 通过。
-- **Capacitor 原生工程**：`capacitor.config.ts`（appId `com.ashenoath.game`、webDir `dist`）；`android/` 已由 Capacitor 9.2.0 生成并同步 S25。已用外置 Temurin JDK 21 + Android SDK（platforms 37/build-tools 37）真实构建 **Android debug APK**：[`release/Ashen-Oath-S25-android-debug.apk`](release/Ashen-Oath-S25-android-debug.apk)（18,000,772 字节；SHA-256 `C55C3974160A04E87D2819D4060E818B1ADE10FF7A925A17A7915942B92EA277`），`apksigner` v2 调试签名验证通过；未上真机/模拟器，未做 release 签名/AAB。`ios/` 工程已生成且 Web 资源已同步到 S25，但 Windows 上 SPM 符号链接步骤仍失败，需在 macOS 重建；无 IPA。工具链与步骤详见 [平台打包说明](docs/平台打包说明.md) 与 `artifacts/android-s25/`。
+- **Electron 桌面版**：`electron/main.cjs`（单实例/安全窗口/内置 127.0.0.1 随机端口静态服务器/来源白名单/SW 清理）、`electron/preload.cjs`；`npm run desktop:start|pack|portable`。已真实构建目录版与 S26 便携版（`release/Ashen-Oath-S26-0.1.0-win-x64-portable.exe`，123,495,286 字节；SHA-256 `1C73B7C125E50D281CCE97AEC089CDA4895AB70706AB92E5D4E805C5FD60059C`），`scripts/electron-smoke-test.mjs` 冒烟 **30/30** 与 **5/5** 通过。
+- **Capacitor 原生工程**：`capacitor.config.ts`（appId `com.ashenoath.game`、webDir `dist`）；`android/` 已由 Capacitor 9.2.0 生成并同步 S26。已用外置 Temurin JDK 21 + Android SDK（platforms 37/build-tools 37）真实构建 **Android debug APK**：[`release/Ashen-Oath-S26-android-debug.apk`](release/Ashen-Oath-S26-android-debug.apk)（18,002,125 字节；SHA-256 `DDC423908F66474CAE7898B2A1A5142C736A4DBD100C55C94E019DC3BEBAF1B6`），`apksigner` v2 调试签名验证通过；未做 release 签名/AAB。真机边界：S25 在一台已连接 Android 17 真机上 `adb install -r` 成功、冷启动 728ms、前台焦点确认，随后设备断开未完成页面走查；另一台 Android 16 真机安装被系统限制 `INSTALL_FAILED_USER_RESTRICTED` 拒绝（未绕过）；完整交互走查/模拟器仍待完成。`ios/` 工程已生成且 Web 资源已同步到 S26，但 Windows 上 SPM 符号链接步骤仍失败，需在 macOS 重建；无 IPA。工具链与步骤详见 [平台打包说明](docs/平台打包说明.md) 与 `artifacts/android-s26/`、`artifacts/android-s26-device/README.md`。
 
 ## 测试与验证
 
@@ -179,7 +180,7 @@ node scripts/pwa-check.mjs      # PWA manifest/SW/安装性/离线
 node scripts/balance-sample.mjs # 强代理抽样：A5–20 × 三职业 × 24 种子 + 16 每日日期 + 48 种子×3 铭文（约 9 分钟；可 --quick）
 npm.cmd run desktop:portable    # 重新构建 Electron 单文件便携版（先 build，产物在 release/）
 node scripts/electron-smoke-test.mjs --exe "release/win-unpacked/Ashen Oath.exe" --label unpacked
-# Android：先用 artifacts/android-s25/env.ps1 设置 JAVA_HOME/ANDROID_HOME（外置工具），再 cd android; .\gradlew.bat assembleDebug --no-daemon --console=plain
+# Android：先用 artifacts/android-s26/env.ps1 设置 JAVA_HOME/ANDROID_HOME（外置工具），再 cd android; .\gradlew.bat assembleDebug --no-daemon --console=plain
 ```
 
 - **`?seed=3` + 坚壁自动通关（S21/S22 七列地图）**（回归脚本注入“三职业已解锁、第三组牌已解锁”的老玩家元进度；本轮起默认固定选择“坚壁”保证可复现；结局选“重燃”）：
@@ -207,19 +208,19 @@ node scripts/electron-smoke-test.mjs --exe "release/win-unpacked/Ashen Oath.exe"
 - **新地图 E2E（`mapUxOk: true`，41/41 项）**：7 列行计数（15 层、各行 3–4 / 第 14 层 1–3 / 第 15 层 1、`data-col` 0..6）、48 节点 0 重叠；自动定位后桌面 4/4 可走节点都在 map-scroll 视口（scrollTop=852、舞台高 434、节点 68×64、圆章 44px），移动端内部横向滚动（scrollW 648/clientW 370、scrollLeft 70 对中簇中心）、4 个下一步按钮 174×46 两列；未来节点 `aria-disabled=true`/`disabled=false`，hover 只预览、点击钉住不改 phase；滚到顶后 `map-recenter` 0→852；下一步条点击进战斗、存档 `pathNodeIds` 记录 `n-1-2`（第二场追加）；current/frontier/lit edges/visited 均正确；移动 tap 未来节点不前进、tap 下一步条能进战斗。S22 截图 `artifacts/insc-map-*.png`、`artifacts/insc-en-map.png`；S21 的 `map-ux7-*` 与 `sts-map-*` 留作历史。
 - **Boss 战短视口 E2E（S23，`bossViewportOk: true`，6/6 项）**：`artifacts/fixtures/boss-save.json`（第三幕伪王战、12 遗物、3 铭文、长记录）在 1280×800 下：Boss 可见、`document.scrollHeight=800`（修复前 946）、5 张手牌全部在首屏（bottom 541–776）、侧栏 `.side-panel` 限高 345 且内部可滚、`overflow-y=auto`、无 page error；截图 `artifacts/insc-boss-1280.png`（入场横幅结束后）。
 - **地图方向键 E2E（S23，`mapKeyboardOk: true`，9/9 项）**：初始预览 `n-1-0` → `ArrowRight` 到同层可走 `n-1-2`（不跳层） → `ArrowLeft` 回 `n-1-0` → `ArrowUp` 到第 2 层事件 `n-2-0`（节点仍在视口） → `Enter` 钉住不改 phase/path → `Esc` 清焦点回默认预览 → `ArrowRight` 回到可走 `n-1-2` → `Enter` 进入战斗、`phase=combat`、`pathNodeIds=["n-1-2"]`；`map-keyboard-hint` 可见；无 page error。截图 `artifacts/insc-map-keyboard.png`。
-- **收尾自检**：`npm run self-check`（`scripts/self-check.mjs`）依次跑单测、build 与真实浏览器冒烟（title→map 自动定位可见→进入战斗→手牌存在、无 console/page error、无横向溢出），保存 `artifacts/self-check-latest.png`；S25 收尾实跑 **exit 0 / selfCheckOk:true**（结果见 `artifacts/self-check-s25.log`；25 files / 240 tests；map.selectable=4/firstVisible=true/scrollTop=852、handCount=6、musicScene=battle playing、errors=[]）。
+- **收尾自检**：`npm run self-check`（`scripts/self-check.mjs`）依次跑单测、build 与真实浏览器冒烟（title→map 自动定位可见→进入战斗→手牌存在、无 console/page error、无横向溢出），保存 `artifacts/self-check-latest.png`；S26 收尾实跑 **exit 0 / selfCheckOk:true**（结果见 `artifacts/self-check-s26.log`；25 files / 240 tests；map.selectable=4/firstVisible=true/scrollTop=852、handCount=6、musicScene=battle playing、errors=[]）。
 - **UI 优化回归（S24，`scripts/ui-polish-check.mjs`）**：**exit 0，uiPolishOk=true，17/17 checks，errors=0**（`artifacts/ui-polish-check.json`）。覆盖手机标题 CTA 固定+首屏、职业横向吸附、2×2 工具、触控；手机 Boss 整页 844/结束回合/全部手牌/侧栏 124 限高+可滚/触控；大字号 1280×800 与 390×844 战斗、桌面大字号地图整页收进视口；手机设置 `scrollW=clientW`/select ≥44；图鉴滚 600px 后关闭+页签吸顶可点；手机商店固定出口首屏/购买/刷新 ≥44/桌面顶部出口隐藏。
 - 新档案：`auto-bot.test.ts`/`balance.test.ts` 保留种子 9 + 坚壁（第三组牌未解锁）强代理回归；`e2e-map-run.mjs --fresh` 实测全新档案（seed 19 + 坚壁）完整通关：30 胜、42 敌人、462 出牌、1172 伤害、161 回合、牌组 41、遗物 9、铭文 3、真名灰烬 3/3、3 精英、3 Boss、2 次 Boss 奖励，真实触发女巫/游侠/骑士进阶 1 解锁提示，`errors: []`。
-- PWA 检查 `ok: true`、exit 0（SW v23）：可安装、SW 控制、离线标题与深链回退通过；`updatePrompt: true`、`updateApplied: true`。
-- **Electron S25**：目录版冒烟 `artifacts/electron-s25/smoke-unpacked.json` 30/30 PASS，便携窗口级 `smoke-portable.json` 5/5 PASS；`artifacts/electron-s25-builder.log`。
-- **Android S25**：`gradlew assembleDebug` exit 0（JDK 21 / Android SDK 37 / Gradle 9.8.2）；`apksigner verify` exit 0（v2 调试签名）、`aapt2 dump badging` exit 0；APK 840 条目，`assets/public` 的 `index.html`/`sw.js`/`assets/index-vv4gzv4i.js`/`assets/index-CxWp28Jw.css` 与 dist 同 SHA-256（SW v23）。日志 `artifacts/android-s25/`；未做真机/模拟器运行。
+- PWA 检查 `ok: true`、exit 0（SW v24）：可安装、SW 控制、离线标题与深链回退通过；`updatePrompt: true`、`updateApplied: true`。
+- **Electron S26**：目录版冒烟 `artifacts/electron-s26/smoke-unpacked.json` 30/30 PASS，便携窗口级 `smoke-portable.json` 5/5 PASS；`artifacts/electron-s26-builder.log`。
+- **Android S26**：`gradlew assembleDebug` exit 0（JDK 21 / Android SDK 37 / Gradle 9.8.2）；`apksigner verify` exit 0（v2 调试签名）、`aapt2 dump badging` exit 0；APK 840 条目，`assets/public` 的 `index.html`/`sw.js`/`assets/index-DsVFC1h3.js`/`assets/index-7gY9qvkf.css` 与 dist 同 SHA-256（SW v24）。日志 `artifacts/android-s26/`；模拟器/完整真机走查见文档限制。
 - 截图：`artifacts/maprun-map-act3.png`、`maprun-event-sarcophagus.png`、`maprun-boss-act3.png`、`maprun-ending.png`、`maprun-result.png` 等。
 - 手动启动预览：`npm.cmd run preview`；若 4173 被占用请先停掉旧进程。
 
 ## 设计文档（v1.0 定稿，暂停变更）
 
 - [设计自检与定稿记录](docs/设计自检与定稿记录.md) · [设计定稿说明](docs/设计定稿说明.md) · [游戏设计文档（总纲）](docs/游戏设计文档.md) · [世界观与叙事设定](docs/世界观与叙事设定.md) · [玩法系统设计](docs/玩法系统设计.md) · [玩家视角试玩报告与修订](docs/玩家视角试玩报告与修订.md)（历史）
-- 开发记录：[开发方案](docs/开发方案.md)、[第一开发块](docs/开发进度-第一开发块.md)、[第二开发块](docs/开发进度-第二开发块.md)、[第三开发块](docs/开发进度-第三开发块.md)、[第四开发块](docs/开发进度-第四开发块.md)、[第五开发块](docs/开发进度-第五开发块.md)、[第六开发块](docs/开发进度-第六开发块.md)、[第七开发块](docs/开发进度-第七开发块.md)、[第八开发块](docs/开发进度-第八开发块.md)、[第九开发块](docs/开发进度-第九开发块.md)、[第十开发块](docs/开发进度-第十开发块.md)、[第十一开发块](docs/开发进度-第十一开发块.md)、[第十二开发块](docs/开发进度-第十二开发块.md)、[第十三开发块](docs/开发进度-第十三开发块.md)、[第十四开发块](docs/开发进度-第十四开发块.md)、[第十五开发块](docs/开发进度-第十五开发块.md)、[第十六开发块](docs/开发进度-第十六开发块.md)、[第十七开发块](docs/开发进度-第十七开发块.md)、[第十八开发块](docs/开发进度-第十八开发块.md)、[第十九开发块](docs/开发进度-第十九开发块.md)、[第二十开发块](docs/开发进度-第二十开发块.md)、[第二十一开发块](docs/开发进度-第二十一开发块.md)、[第二十二开发块](docs/开发进度-第二十二开发块.md)、[第二十三开发块](docs/开发进度-第二十三开发块.md)、[第二十四开发块](docs/开发进度-第二十四开发块.md)、[第二十五开发块](docs/开发进度-第二十五开发块.md)、[第二十六开发块](docs/开发进度-第二十六开发块.md)、[第二十七开发块](docs/开发进度-第二十七开发块.md)、[第二十八开发块](docs/开发进度-第二十八开发块.md)、[第二十九开发块](docs/开发进度-第二十九开发块.md) · [平台打包说明](docs/平台打包说明.md)
+- 开发记录：[开发方案](docs/开发方案.md)、[第一开发块](docs/开发进度-第一开发块.md)、[第二开发块](docs/开发进度-第二开发块.md)、[第三开发块](docs/开发进度-第三开发块.md)、[第四开发块](docs/开发进度-第四开发块.md)、[第五开发块](docs/开发进度-第五开发块.md)、[第六开发块](docs/开发进度-第六开发块.md)、[第七开发块](docs/开发进度-第七开发块.md)、[第八开发块](docs/开发进度-第八开发块.md)、[第九开发块](docs/开发进度-第九开发块.md)、[第十开发块](docs/开发进度-第十开发块.md)、[第十一开发块](docs/开发进度-第十一开发块.md)、[第十二开发块](docs/开发进度-第十二开发块.md)、[第十三开发块](docs/开发进度-第十三开发块.md)、[第十四开发块](docs/开发进度-第十四开发块.md)、[第十五开发块](docs/开发进度-第十五开发块.md)、[第十六开发块](docs/开发进度-第十六开发块.md)、[第十七开发块](docs/开发进度-第十七开发块.md)、[第十八开发块](docs/开发进度-第十八开发块.md)、[第十九开发块](docs/开发进度-第十九开发块.md)、[第二十开发块](docs/开发进度-第二十开发块.md)、[第二十一开发块](docs/开发进度-第二十一开发块.md)、[第二十二开发块](docs/开发进度-第二十二开发块.md)、[第二十三开发块](docs/开发进度-第二十三开发块.md)、[第二十四开发块](docs/开发进度-第二十四开发块.md)、[第二十五开发块](docs/开发进度-第二十五开发块.md)、[第二十六开发块](docs/开发进度-第二十六开发块.md)、[第二十七开发块](docs/开发进度-第二十七开发块.md)、[第二十八开发块](docs/开发进度-第二十八开发块.md)、[第二十九开发块](docs/开发进度-第二十九开发块.md)、[第三十开发块](docs/开发进度-第三十开发块.md) · [平台打包说明](docs/平台打包说明.md)
 
 ## 目录结构
 
@@ -232,7 +233,7 @@ src/
   App.tsx, store.ts, save.ts, audio.ts, music.ts, settings.ts, pwa.ts, styles.css, theme-sts.css, theme-inscryption.css, theme-polish.css, main.tsx
 public/            icons(77) / ui / pwa-icons / audio / manifest.webmanifest / sw.js
 scripts/           e2e.mjs、e2e-map-run.mjs、ui-polish-check.mjs、pwa-check.mjs、self-check.mjs、doctor.mjs、verify.mjs、clean-artifacts.mjs、balance-sample.mjs、electron-smoke-test.mjs、make-*-fixture.mjs 等
-electron/, capacitor.config.ts, android/, ios/, release/（S25 Electron.exe / S25 Android debug APK）
+electron/, capacitor.config.ts, android/, ios/, release/（S26 Electron.exe / S26 Android debug APK）
 docs/（入口 docs/README.md）、artifacts/（说明 artifacts/README.md）、assets/, preview/
 ```
 
@@ -243,19 +244,20 @@ docs/（入口 docs/README.md）、artifacts/（说明 artifacts/README.md）、
 3. **第三幕实现约定**：三幕的普通/精英遭遇组合由本原型补充（设计只给敌人表）；敌人 HP 使用设计区间代表值；圣歌队和声轮转在全部使用过后回落到第一只；第三幕 Boss 的“篡夺”按清空全部力量/敏捷、获得 2 力量实现；“不焚/不灭初誓”在敌方回合开始触发。
 4. **规则近似与边界**：蛇之牙+猎人徽记叠加按 +1+1；净化香炉只覆盖已有入口；血誓圣杯覆盖全部统一治疗入口（含 Boss 回复/终局回复）；铭文开局随机非种子确定；商店 +25% 作用于刷新/移除；Boss 奖励为单页三区选择。
 5. **事件实现约定**：全部 12 个事件已实现；事件 11A 的 Boss 遗物已集齐时改为随机稀有遗物；事件 10A 的回复全部生命沿用统一治疗入口（受最大生命上限约束）；无名的安魂曲生命支付不足时选项置灰。
-6. **PWA/平台**：离线字体偶发回退；有安装按钮与更新提示（`updatePrompt`/`updateApplied` 已验证）。Electron 已真实构建 S25 Windows x64 目录版/便携版并通过冒烟；Android 已用外置 JDK 21 + Android SDK 真实构建 **debug APK**（v2 调试签名、静态包内容与 dist 同 hash），但**未在真机/模拟器运行**，未做 release 签名/AAB；iOS 工程已生成、Web 资源已同步到 S25，但 Windows 上 SPM 符号链接失败需在 macOS 重建，**无 IPA**；未做 Windows 代码签名/自动更新，macOS/Linux Electron 仅配置未实机构建。
+6. **PWA/平台**：离线字体偶发回退；有安装按钮与更新提示（`updatePrompt`/`updateApplied` 已验证）。Electron 已真实构建 S26 Windows x64 目录版/便携版并通过冒烟；Android 已用外置 JDK 21 + Android SDK 真实构建 **debug APK**（v2 调试签名、静态包内容与 dist 同 hash），未做 release 签名/AAB。真机现状：S25 曾在一台已连接 Android 17 真机 `adb install -r` 成功、冷启动 728ms、前台焦点确认，随即设备断开，页面交互/音效/触控走查未完成；另一台 Android 16 真机因系统 USB 安装限制（`INSTALL_FAILED_USER_RESTRICTED`）未能安装；无模拟器。iOS 工程已生成、Web 资源已同步到 S26，但 Windows 上 SPM 符号链接失败需在 macOS 重建，**无 IPA**；未做 Windows 代码签名/自动更新，macOS/Linux Electron 仅配置未实机构建。记录见 `artifacts/android-s26-device/README.md`。
 7. **表现层**：已上线程序化 BGM（7 类场景）、战斗特效层与 8 张原创 SVG 立绘/远景；S22 的 Inscryption-inspired 主题为 **原创自写**（无任何 Inscryption 图片/角色/Logo/字体/UI 原文件），只借鉴烛光木屋、旧纸墨线、血红火漆与模拟恐怖颗粒；BGM 混音听感、立绘与主题仍需真人验收；headless 只验证了 AudioContext 状态、场景切换、增益、计算样式/截图与无异常，不能代替真实扬声器试听与肉眼审美。S23 已复核现有 `maprun-ending.png`、`desktop-defeat.png`、`maprun-boss-reward-act2.png`、`maprun-boss-act3.png` 等；结局/结算/事件/Boss 奖励/统计弹窗仍无独立 fixture 逐屏截图，走共享面板 CSS 覆盖。`body::before` 扫描线 opacity .42 若低分屏觉得发糊可调低到 .3；reduceMotion 下不创建战斗特效、关闭烛火/标题闪烁/节点脉冲。
 8. **平衡**：S21 新 7 列地图下强代理抽样 A20 为 13/72（18.1%，K1/W3/R9），略高于 5–15% 目标上限；A19 12/72（16.7%，K0/W3/R9），骑士 A19 仍是薄弱点；A5–20 总计 481/1152（41.75%）。对比 S20 3 列地图 A20 45/144（31.3%）明显回落；bot 拥有完全信息且不失误，不能直接等同真人，需真人样本校准。隐藏 Boss 与第三枚真名灰烬的实战难度仍仅由单测/状态构造验证。
 9. **UI/地图**：S21 结构已是设计 §6.1 的 15×7 分支（每层 3–4 节点/不交叉/无死路），S22 只换视觉，S23 新增方向键导航，S24 全界面响应式/触控/大字号/长页优化；移动端 390 宽下 4 个可走节点不能一次完整显示（棋盘内部横向滚动+下一步条列出全部）；第 13 层不出现休息（连续同类型约束）；桌面 1280×800 整页 800px，S23 桌面 Boss 345px 限高、S24 手机 Boss 844 首屏（`ui-polish-check` 17/17）。更矮的窗口（如 1366×700）仍可能纵向滚动。方向键只用于预览导航，边界/焦点规则见 S23 文档；极端小屏、触屏长按/拖拽/触感真机未测。
-10. **其他终版内容**：4 张中立牌已接入事件/商店/普通宝箱夹层三种来源，商店与宝箱各有独立 E2E；英文界面与战斗日志已覆盖全部内容；BGM、立绘、Electron 桌面版、Android debug APK、S22 Inscryption-inspired“烛屋墨牌”主题（烛光木屋/旧纸/血蜡/CRT）、S23 地图方向键与 Boss 800px 首屏、S24 全界面 UI 优化已交付，S21 StS-inspired 主题保留为历史对照。尚未做 APK 真机安装/release 签名、iOS IPA、Windows 代码签名、更多语言、真人美术听感验收。
+10. **其他终版内容**：4 张中立牌已接入事件/商店/普通宝箱夹层三种来源，商店与宝箱各有独立 E2E；英文界面与战斗日志已覆盖全部内容；BGM、立绘、Electron 桌面版、Android debug APK、S22 Inscryption-inspired“烛屋墨牌”主题（烛光木屋/旧纸/血蜡/CRT）、S23 地图方向键与 Boss 800px 首屏、S24 全界面 UI 优化、S25 工程整理、S26 遭遇情报/Boss 奖励进度条/统计网格已交付，S21 StS-inspired 主题保留为历史对照。尚未完成 APK 完整真机交互走查/模拟器、release 签名、iOS IPA、Windows 代码签名、更多语言、真人美术听感验收。
 11. **进阶验证边界**：A19/A20 沿用 S19 修订（A19 Boss 额外生命 +15%→+5%；A20 取消回血、只额外 +1 力量）；`ascension.test.ts` 同步；S21 新地图强代理下 A20 为 13/72（18.1%），A19 12/72，A5–20 481/1152（41.75%）。S19/S20 的 3 列地图数据（12/144=8.3%、45/144=31.3%）保留作历史对照，不再作为当前结论。A20 的“额外阶段”通过阶段 2 额外力量体现，不是新增整套意图循环。
 12. **设置/快捷键验证边界**：真实拖拽出牌 E2E 已完成一次 `dragTo`；键盘快捷键 E2E 验证了 E 结束回合、数字键 1 出牌、Meta+e 忽略、Esc 取消选中、0/9 顺序出牌与越界无操作、输入框聚焦不误触；触感反馈未在真实移动设备验证；BGM 音量 300ms 轮询 + 事件更新已验证，但未在真实移动端锁屏/切后台长时间试听。S24 大字号改为 zoom 1.05+折算，已实测 1280×800 与 390×844 战斗、桌面大字号地图、手机统计/图鉴弹窗；仍未覆盖所有极端字号/语言/屏幕组合。
-13. **S24 UI 优化边界**：`theme-polish.css` 依赖 `:has(.enemy.is-boss)`（现代 Chromium/WebView 均支持）、手机标题固定 CTA 层级（z-index 45/44/模态 50+）与图鉴吸顶高度变量（--polish-head-h 桌面 72/手机 66）；后续改布局需同步。手机标题 meta 为单行横向滚动（部分初始被遮）、手机 Boss 立绘压缩至 118px、设置 checkbox input 本身仍 20×20（整行 46px 可点）、桌面≤860 设置压缩为保守处理。P2 未做：统计 `.stats-grid` 等宽铺满、Boss 奖励粘性确认条等；详见 [第二十八开发块](docs/开发进度-第二十八开发块.md)。
+13. **S24 UI 优化边界**：`theme-polish.css` 依赖 `:has(.enemy.is-boss)`（现代 Chromium/WebView 均支持）、手机标题固定 CTA 层级（z-index 45/44/模态 50+）与图鉴吸顶高度变量（--polish-head-h 桌面 72/手机 66）；后续改布局需同步。手机标题 meta 为单行横向滚动（部分初始被遮）、手机 Boss 立绘压缩至 118px、设置 checkbox input 本身仍 20×20（整行 46px 可点）、桌面≤860 设置压缩为保守处理。审计 P2 中，**S26 已补**统计 `.stats-grid` 等宽铺满与 Boss 奖励底部进度条（原“sticky 确认条”：Boss 奖励为自动推进、无确认按钮，故改为只读进度提示）；其余见 [第二十八开发块](docs/开发进度-第二十八开发块.md)。
 14. **S25 工程整理边界**：新增 7 份工程文档与 doctor/verify/clean-artifacts；旧版解压目录已清（20 个，释放约 2.16GB），但历史 ZIP、旧 release exe/APK 仍保留（多处历史文档引用）。已初始化本地 git（`main` 分支，基线提交；详见 [第二十九开发块](docs/开发进度-第二十九开发块.md)），后续按 `.gitignore` 提交源码/文档/配置/fixtures；旧命名目录 `artifacts/ashen-oath-s5-playtest*` 未匹配清理模式；`doctor` 的 SW 规则为 Sxx→v(xx-2)。详见 [第二十九开发块](docs/开发进度-第二十九开发块.md)。
+15. **S26 体验优化边界**：遭遇情报是**只读预览**，按 `EncounterDef.enemies` 显示敌人图标+当前语言名称；不显示进阶后的 Boss 实际血量/意图，避免与真实战斗数值不一致；Boss 奖励底部进度条固定显示（`position:fixed`，`pointer-events:none`），长页底部留白 96/112px；若某次奖励缺某项则按实际可用段数显示 `x/total`；统计网格使用 `:has(> :nth-child(4))` 区分 6 项/3 项（现代浏览器）。Boss 奖励无“确认按钮”，全选自动推进；更矮窗口（1366×700）、地图总览缩放与真人平衡/真机完整走查仍未完成。详见 [第三十开发块](docs/开发进度-第三十开发块.md)。
 
 ## 下一步
 
 1. **后续平衡**：用真人样本校准 S21 7 列地图下的 A19/A20 与职业强度（重点：A19 骑士 0/24、总体 18.1% 略高于目标）；引入更多真人试玩复核隐藏 Boss/第三枚灰烬。
-2. **原生与桌面发布**：在真机/模拟器安装并验证 Android debug APK；在 Android Studio 做 release 签名/AAB。在 macOS 上重建 iOS 工程并出 IPA；Windows 代码签名；可选自动更新与崩溃上报。
+2. **原生与桌面发布**：在允许 USB 安装的真机/模拟器上完成 Android debug APK 全流程走查（S25 已取得安装+冷启动证据，S26 被 MIUI 安装限制挡住；需在设备上允许 USB 安装或换设备/模拟器）；在 Android Studio 做 release 签名/AAB。在 macOS 上重建 iOS 工程并出 IPA；Windows 代码签名；可选自动更新与崩溃上报。
 3. **表现层验收**：真人试听 BGM 混音/循环边界、审视“烛屋墨牌”的烛光/扫描线强度、灰绿旧纸地图的可读性与卡框木/铁质感统一；可继续增加 Boss 专属音乐、立绘插画/动画粒子质量档位。
-4. **细节打磨**：地图遭遇细节/总览缩放、更多字号与英文长度的响应式回归、离线字体策略、触屏长按与拖拽真实设备测试；UI 审计剩余 P2（统计网格铺满、Boss 奖励 sticky 确认条等）见 S24 文档；已完成的键盘方向键/ Boss 首屏见 S23，全界面优化见 S24。
+4. **细节打磨**：地图**遭遇情报已做（S26）**，剩余地图总览缩放、更多字号与英文长度的响应式回归、离线字体策略、触屏长按与拖拽真实设备测试；审计 P2 中统计网格/Boss 奖励底部进度条已补（S26），其余见 S24 文档；已完成的键盘方向键/ Boss 首屏见 S23，全界面优化见 S24，工程整理见 S25。

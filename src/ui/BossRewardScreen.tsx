@@ -12,6 +12,17 @@ export function BossRewardScreen() {
   const reward = run.bossReward;
   if (!reward) return null;
   const actMeta = getActMetaL(run.act);
+  const progressSteps = [
+    { key: "card", label: t("bossReward.progressCard"), chosen: Boolean(reward.cardChosen), available: reward.cardOptions.length > 0 },
+    { key: "relic", label: t("bossReward.progressRelic"), chosen: Boolean(reward.relicChosen), available: reward.relicOptions.length > 0 },
+    {
+      key: "inscription",
+      label: t("bossReward.progressInscription"),
+      chosen: Boolean(reward.inscriptionChosen),
+      available: reward.inscriptionOptions.length > 0,
+    },
+  ].filter((step) => step.available);
+  const progressDone = progressSteps.filter((step) => step.chosen).length;
 
   return (
     <main className="boss-reward-screen" data-testid="boss-reward-screen">
@@ -104,6 +115,18 @@ export function BossRewardScreen() {
           </div>
         </section>
       )}
+      <div className="boss-reward-progress" data-testid="boss-reward-progress" role="status" aria-live="polite">
+        <span className="boss-reward-progress-label">
+          <Icon name="lantern-flame" /> {t("bossReward.progress", { done: progressDone, total: progressSteps.length })}
+        </span>
+        <span className="boss-reward-progress-steps">
+          {progressSteps.map((step) => (
+            <span key={step.key} className={`boss-reward-step ${step.chosen ? "is-done" : ""}`}>
+              {step.chosen ? "✓" : "○"} {step.label}
+            </span>
+          ))}
+        </span>
+      </div>
     </main>
   );
 }

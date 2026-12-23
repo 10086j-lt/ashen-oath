@@ -1,18 +1,18 @@
 # release/ 原生包说明
 
 > 本目录放 **Electron 桌面版**与 **Android APK** 的原生构建产物，全部可由源码重建（见 [维护与发布](../docs/维护与发布.md) 与 [平台打包说明](../docs/平台打包说明.md)）。本 README 已通过 `.gitignore` 的 `release/*` + `!release/README.md` 规则纳入版本管理；其余 exe/APK/win-unpacked 等产物属于生成/归档物，**不入版本管理**。
-> 当前版本 **S25**。三个当前交付物（便携 ZIP 在 `artifacts/`）的**体积与 SHA-256** 以 [README 顶部](../README.md) 与 [第二十九开发块](../docs/开发进度-第二十九开发块.md) 为准。
+> 当前版本 **S26**。三个当前交付物（便携 ZIP 在 `artifacts/`）的**体积与 SHA-256** 以 [README 顶部](../README.md) 与 [第三十开发块](../docs/开发进度-第三十开发块.md) 为准。
 
-## 当前版本（S25）
+## 当前版本（S26）
 
 | 产物 | 文件 | 说明 |
 |---|---|---|
-| Windows x64 便携版 | [Ashen-Oath-S25-0.1.0-win-x64-portable.exe](Ashen-Oath-S25-0.1.0-win-x64-portable.exe) | Electron 单文件 portable（约 123 MB 量级，实测以当轮为准）。直接双击运行；`requestExecutionLevel: user`。 |
-| Android 调试包 | [Ashen-Oath-S25-android-debug.apk](Ashen-Oath-S25-android-debug.apk) | Capacitor Android `assembleDebug` 产物（约 18 MB 量级）。`com.ashenoath.game`，v2 **调试**签名。 |
+| Windows x64 便携版 | [Ashen-Oath-S26-0.1.0-win-x64-portable.exe](Ashen-Oath-S26-0.1.0-win-x64-portable.exe) | Electron 单文件 portable（约 123 MB 量级，实测以当轮为准）。直接双击运行；`requestExecutionLevel: user`。 |
+| Android 调试包 | [Ashen-Oath-S26-android-debug.apk](Ashen-Oath-S26-android-debug.apk) | Capacitor Android `assembleDebug` 产物（约 18 MB 量级）。`com.ashenoath.game`，v2 **调试**签名。 |
 
-- 命名由 `package.json` → `build.artifactName` 决定：`Ashen-Oath-S25-${version}-win-${arch}-portable.${ext}`（`version` 当前 `0.1.0`）；APK 按轮次手工命名为 `Ashen-Oath-S25-android-debug.apk`。
-- 当前版本同时还有 Windows 便携**试玩 ZIP**：[artifacts/ashen-oath-s25-playtest-windows-portable.zip](../artifacts/ashen-oath-s25-playtest-windows-portable.zip)（见 [artifacts/README](../artifacts/README.md)）。
-- 安装/使用：exe 无需安装；APK 可用 `adb install -r release\Ashen-Oath-S25-android-debug.apk` 或直接拷贝到 Android 设备安装（未在真机/模拟器验证）。
+- 命名由 `package.json` → `build.artifactName` 决定：`Ashen-Oath-S26-${version}-win-${arch}-portable.${ext}`（`version` 当前 `0.1.0`）；APK 按轮次手工命名为 `Ashen-Oath-S26-android-debug.apk`。
+- 当前版本同时还有 Windows 便携**试玩 ZIP**：[artifacts/ashen-oath-s26-playtest-windows-portable.zip](../artifacts/ashen-oath-s26-playtest-windows-portable.zip)（见 [artifacts/README](../artifacts/README.md)）。
+- 安装/使用：exe 无需安装；APK 可用 `adb install -r release\Ashen-Oath-S26-android-debug.apk` 或直接拷贝到 Android 设备安装。真机边界：S25 在一台 Android 17 真机上安装成功并冷启动 728ms（随后断连，未完成页面走查）；S26 在另一台 Android 16 真机上被系统 USB 安装限制拒绝（`INSTALL_FAILED_USER_RESTRICTED`）；完整真机交互/模拟器仍未验证，见 [artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md)。
 
 ## `win-unpacked/` 与生成文件
 
@@ -28,6 +28,7 @@
 
 | 版本 | Electron 便携版 | Android debug APK |
 |---|---|---|
+| S25 | `Ashen-Oath-S25-0.1.0-win-x64-portable.exe` | `Ashen-Oath-S25-android-debug.apk` |
 | S24 | `Ashen-Oath-S24-0.1.0-win-x64-portable.exe` | `Ashen-Oath-S24-android-debug.apk` |
 | S23 | `Ashen-Oath-S23-0.1.0-win-x64-portable.exe` | `Ashen-Oath-S23-android-debug.apk` |
 | S22 | `Ashen-Oath-S22-0.1.0-win-x64-portable.exe` | `Ashen-Oath-S22-android-debug.apk` |
@@ -36,7 +37,7 @@
 | S19 | `Ashen-Oath-S19-0.1.0-win-x64-portable.exe` | —（未带 S 号的早期包见下） |
 | S18 | `Ashen-Oath-S18-0.1.0-win-x64-portable.exe` | — |
 
-- **S18–S24 的 Electron portable 与 S20–S24 的 Android APK 保留**在 `release/` 作历史对照；旧版冒烟记录在 `artifacts/electron-s18…s24/`、`artifacts/android-s19…s24/`。
+- **S18–S25 的 Electron portable 与 S20–S25 的 Android APK 保留**在 `release/` 作历史对照；旧版冒烟记录在 `artifacts/electron-s18…s25/`、`artifacts/android-s19…s25/`。
 - `Ashen-Oath-android-debug.apk`（未带 S 号，约 17.6 MB）是 **S19 时期的早期 debug 包**，与 `artifacts/android-s19/Ashen-Oath-android-debug.apk` 为同一份，**不是当前版本**；保留作历史，不要误发。历史 APK 均与当时 `dist/` 对应，不要与新版本混用。
 - 各历史版本的体积/SHA-256/冒烟结果见对应 `docs/开发进度-第X开发块.md` 与 [README](../README.md) 的历史测试记录；不要按旧文档改当前 `package.json`。
 
@@ -61,7 +62,7 @@ npx electron-builder --win portable --config.electronDist=node_modules/electron/
 # Android debug APK
 npm run build
 npm run cap:sync:android
-. .\artifacts\android-s25\env.ps1     # 或最新的 artifacts\android-sXX\env.ps1，设置 JAVA_HOME/ANDROID_HOME 等
+. .\artifacts\android-s26\env.ps1     # 或最新的 artifacts\android-sXX\env.ps1，设置 JAVA_HOME/ANDROID_HOME 等
 cd android; .\gradlew.bat assembleDebug --no-daemon --console=plain; cd ..
 Copy-Item android\app\build\outputs\apk\debug\app-debug.apk release\Ashen-Oath-S<当前>-android-debug.apk -Force
 ```

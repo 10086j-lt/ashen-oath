@@ -4,7 +4,7 @@
 // 用法（PowerShell）：
 //   node scripts/electron-smoke-test.mjs                      # 启动源码版（electron .）
 //   node scripts/electron-smoke-test.mjs --exe "release/win-unpacked/Ashen Oath.exe"   # 启动打包后的 exe
-//   node scripts/electron-smoke-test.mjs --label portable --exe "release/Ashen-Oath-S25-0.1.0-win-x64-portable.exe"
+//   node scripts/electron-smoke-test.mjs --label portable --exe "release/Ashen-Oath-S26-0.1.0-win-x64-portable.exe"
 //   node scripts/electron-smoke-test.mjs --label portable --exe "<单文件便携 exe>" --window-only
 //
 // --window-only：NSIS 便携引导器会把应用解压到临时目录再启动子进程，Playwright 的 Electron 调试握手
@@ -21,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "artifacts", "electron-s25");
+const outDir = path.join(root, "artifacts", "electron-s26");
 await mkdir(outDir, { recursive: true });
 
 const argv = process.argv.slice(2);
