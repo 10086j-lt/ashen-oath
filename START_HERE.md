@@ -59,7 +59,7 @@
 
 ## 4. 本次目录整理（2026-12-23）做了什么
 
-- **文档**：32 份进度文档从 `docs/` 根统一移入 **`docs/progress/`**（`docs/` 根只留指南/维护/规划/设计/审计/平衡复核等 15 个入口文件）；所有 README/docs 链接同步更新，`doctor` 改为递归检查 `START_HERE`、docs（含 progress）、`artifacts/README`、`release/README`（52 个文档 / 460 条本地链接全部有效）。
+- **文档**：32 份进度文档从 `docs/` 根统一移入 **`docs/progress/`**（`docs/` 根只留指南/维护/规划/设计/审计/平衡复核等 15 个入口文件）；所有 README/docs 链接同步更新，`doctor` 改为递归检查 `START_HERE`、docs（含 progress）、`artifacts/README`、`release/README`（52 个文档 / 461 条本地链接全部有效）。
 - **原生包**：S18–S27 的 exe/APK + 早期未带 S 号 APK 共 19 个（约 1.33 GB）移入 **`release/archive/`**；`release/` 根只保留当前 S28 exe/APK、README、`win-unpacked/`。
 - **试玩 ZIP**：S5–S27 共 24 个历史 ZIP（约 1.14 GB）移入 **`artifacts/archive/releases/`**；`artifacts/` 根只保留当前 S28 ZIP。
 - **产物分类**：原 `artifacts/` 根层 225 张 PNG → **`artifacts/screenshots/`**；185 个日志 → **`artifacts/logs/`**；`ui-polish/`、`audit-s24/` → **`artifacts/screenshots/`** 下；历史 `electron-s18…s27/`、`android-s19…s27/` 报告 19 个目录 → **`artifacts/archive/reports/`**；旧 `ashen-oath-s5-playtest*` 解压目录 → **`artifacts/archive/legacy-extracted/`**。
