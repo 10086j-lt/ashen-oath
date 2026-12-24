@@ -31,6 +31,7 @@ const required = [
   "vite.config.ts",
   "tsconfig.json",
   "START_HERE.md",
+  "CHANGELOG.md",
   "src/main.tsx",
   "src/App.tsx",
   "src/engine/engine.ts",
@@ -46,6 +47,11 @@ const required = [
   "scripts/doctor.mjs",
   "scripts/verify.mjs",
   "scripts/clean-artifacts.mjs",
+  "scripts/release-manifest.mjs",
+  ".github/workflows/ci.yml",
+  ".github/ISSUE_TEMPLATE/bug_report.yml",
+  ".github/ISSUE_TEMPLATE/playtest.yml",
+  ".github/pull_request_template.md",
   "README.md",
   "docs/README.md",
   "docs/项目未来规划.md",
@@ -150,7 +156,7 @@ for (const rel of ["boss-save.json", "floater-save.json", "keyboard-save.json", 
 }
 
 // 6. 文档本地链接有效性（README、CONTRIBUTING、docs/*.md；跳过 http/#/代码块）
-const markdownFiles = ["START_HERE.md", "README.md", "CONTRIBUTING.md", "artifacts/README.md", "release/README.md"].filter(exists);
+const markdownFiles = ["START_HERE.md", "README.md", "CONTRIBUTING.md", "CHANGELOG.md", "artifacts/README.md", "release/README.md"].filter(exists);
 /** 递归收集 docs/ 下全部 Markdown（含 docs/progress/ 历史进度）。 */
 function collectDocs(dirRel) {
   for (const entry of readdirSync(path.join(root, dirRel), { withFileTypes: true })) {
@@ -196,7 +202,7 @@ if (exists(".gitignore")) {
 
 // 8. package scripts 是否包含统一入口
 if (pkg.scripts) {
-  const wanted = ["doctor", "verify", "verify:full", "check:ui", "clean:artifacts"];
+  const wanted = ["doctor", "verify", "verify:full", "check:ui", "clean:artifacts", "release:manifest"];
   const missing = wanted.filter((name) => !pkg.scripts[name]);
   if (missing.length === 0) ok("npm 开发脚本入口齐全", wanted.join(", "));
   else fail("npm 脚本缺失", missing.join(", "));

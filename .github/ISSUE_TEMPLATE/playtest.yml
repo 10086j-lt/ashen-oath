@@ -1,0 +1,138 @@
+name: 🎮 试玩反馈 / 平衡样本
+description: 记录一局真实试玩（职业、进阶、结果、卡点与感受），帮助 S34 平衡与 S35 新手验收
+title: "[Playtest] "
+labels: ["playtest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢试玩！不需要写长文：**一局一表**即可。我们尤其需要 A19/A20 与首次接触的玩家样本。
+        规则/设计背景见 [README](../README.md)、[平衡复核](../docs/平衡复核-A19-A20-48种子.md)。
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 标签 / 日期
+      placeholder: 如 S29 · s29 · 2026-12-24
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 设备 / 平台 / 屏幕
+      placeholder: 如 Windows 11 Edge 1280×800；Android 14 手机
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: 你玩《灰烬誓约》多久了
+      options:
+        - 第一次玩
+        - 2–5 局
+        - 6–20 局
+        - 20 局以上
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: 本局职业
+      options:
+        - 骑士
+        - 女巫
+        - 游侠
+    validations:
+      required: true
+  - type: dropdown
+    id: ascension
+    attributes:
+      label: 本局进阶
+      options:
+        - 进阶 0–5
+        - 进阶 6–10
+        - 进阶 11–15
+        - 进阶 16–18
+        - 进阶 19
+        - 进阶 20
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: 种子 / 模式（每日请写日期）
+      placeholder: 如 seed 12345；或 每日 2026-12-24；或 不记得
+  - type: dropdown
+    id: result
+    attributes:
+      label: 本局结果
+      options:
+        - 通关（重燃）
+        - 通关（熄灭）
+        - 通关（新誓 / 隐藏线）
+        - 失败：第一幕
+        - 失败：第二幕
+        - 失败：第三幕 / 终局
+        - 中途退出 / 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: 失败/退出时到达
+      options:
+        - 未到第 1 层 / 教学
+        - 第一幕普通战斗/精英
+        - 第一幕 Boss（石像骑士 瑟温）
+        - 第二幕普通战斗/精英/Boss（修道院长 莫尔甘）
+        - 第三幕普通战斗/精英/Boss（伪王 埃德里克）
+        - 隐藏 Boss / 终局
+        - 已通关
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: 本局用时（可选）
+      placeholder: 如 38 分钟；或 不记得
+  - type: textarea
+    id: feelings
+    attributes:
+      label: 最有趣 / 最挫败的时刻；哪个 Boss/敌人/卡让你觉得难或弱？
+      placeholder: 例如：前期一直打不过第一幕精英骑士；或者：某张牌拿到就稳了…
+    validations:
+      required: true
+  - type: textarea
+    id: confusion
+    attributes:
+      label: 有没有看不懂的规则、卡牌、按钮或界面？
+      placeholder: 例如：第一次玩不知道“力量/敏捷/格挡”的区别，或不知道誓约资源怎么来…
+  - type: dropdown
+    id: first-fight
+    attributes:
+      label: 如果你是第一次玩：第一场战斗是否需要别人帮助才能完成？
+      options:
+        - 第一次玩：完全自己完成
+        - 第一次玩：需要少量提示
+        - 第一次玩：需要较多帮助 / 没完成
+        - 不是第一次玩 / 不适用
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: 还想再来一局吗？
+      options:
+        - 5 非常想
+        - 4 想
+        - 3 看情况
+        - 2 不太想
+        - 1 不想
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 引用许可
+      options:
+        - label: 我可以被匿名引用反馈内容（不公开账号/真名/联系方式）
+          required: false

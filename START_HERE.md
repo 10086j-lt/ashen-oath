@@ -1,6 +1,6 @@
 # 先看这里 · 项目文件夹导览
 
-> 当前版本：**S28**（0.1.0 / SW v26）· 最后整理：2026-12-23 · [完整文档入口](docs/README.md) · [未来规划](docs/项目未来规划.md)
+> 当前版本：**S29**（0.1.0 / SW v27）· 最后整理：2026-12-24 · [完整文档入口](docs/README.md) · [未来规划](docs/项目未来规划.md) · [更新日志](CHANGELOG.md)
 > 只需要记住一句话：**看东西去 `docs/` 与 `README.md`；当前可玩在 `release/`（桌面/安卓）与 `artifacts/`（试玩 ZIP）；更新时改 `src/` 与 `scripts/`，产物自动进 `artifacts/screenshots|logs|reports`，历史物进 `archive/`。**
 
 ## 1. 一眼看目录（顶层）
@@ -9,13 +9,13 @@
 |---|---|---|
 | `START_HERE.md` | 本页：一分钟导航 | 目录规则变了才改 |
 | `README.md` | 项目总览：功能、当前验收、已知缺口、下一步 | 发新版本时更新当前状态/基线数字 |
-| `docs/` | **看文档的地方**：入口 `docs/README.md`；指南、维护、路线图、设计、审计；`docs/progress/` 是 32 份历史进度（S1–S28） | 新增文档放 `docs/`；新进度写 `docs/progress/` |
+| `docs/` | **看文档的地方**：入口 `docs/README.md`；指南、维护、路线图、设计、审计；`docs/progress/` 是全部 33 份开发进度（S1–S29） | 新增文档放 `docs/`；新进度写 `docs/progress/` |
 | `src/` | **改游戏代码的地方**：engine（纯规则）、ui（React）、i18n、styles/theme、store/save/audio/music/pwa | 日常开发只改这里 |
 | `scripts/` | 自动化：测试 E2E、UI 回归、map-run、doctor、verify、平衡抽样、打包冒烟 | 改测试/工具时改；不要手改 `artifacts/fixtures` |
 | `public/`、`assets/`、`electron/`、`android/`、`ios/`、`vendor/`、`references/` | PWA 资源/素材源/桌面壳/ Capacitor 原生工程/第三方参考与样式 | 按需；`android/app/src/main/assets/public`、`ios/App/App/public` 是生成物不要手改 |
-| `release/` | **当前原生包**（根目录：S28 exe/APK）；`release/archive/` 是 S18–S27 历史 exe/APK | 发新版按维护文档更新；当前不要和历史混放 |
+| `release/` | **当前原生包**（根目录：S29 exe/APK）；`release/archive/` 是 S18–S28 历史 exe/APK | 发新版按维护文档更新；当前不要和历史混放 |
 | `artifacts/` | **当前试玩 ZIP + 平衡数据 + 截图/日志/报告 + 历史归档**；先读 [artifacts/README.md](artifacts/README.md) | 不要手删 `fixtures/` 与证据；新截图进 `screenshots/`、日志进 `logs/` |
-| `dist/`、`node_modules/`、`release/win-unpacked`、`release/.icon-ico`、`artifacts/ashen-oath-s28-playtest-portable/` | 生成物/构建 scratch，可重建 | **不改、不提交**（`.gitignore` 已忽略） |
+| `dist/`、`node_modules/`、`release/win-unpacked`、`release/.icon-ico`、`artifacts/ashen-oath-s29-playtest-portable/` | 生成物/构建 scratch，可重建 | **不改、不提交**（`.gitignore` 已忽略） |
 | `docs/progress/` | 32 个开发进度与自检记录（历史值以当时为准） | 新进度放这里；旧进度不改（除修死链） |
 | `artifacts/archive/`、`release/archive/` | 历史 ZIP / 旧原生包 / 旧报告 / 旧解压目录 | 只读归档；不随便动 |
 | `preview/`、`CREDITS.md`、`CONTRIBUTING.md`、`.gitignore`、`.editorconfig`、`.gitattributes` | 预览页/许可/贡献入口/编码与 git 规则 | 按需 |
@@ -30,12 +30,12 @@
 | 第一次接手、怎么改卡牌/敌人/事件/UI | [docs/开发指南.md](docs/开发指南.md) |
 | 发新版、版本号/hash/打包检查单 | [docs/维护与发布.md](docs/维护与发布.md) |
 | 目录结构与文件职责（更细版） | [docs/项目结构.md](docs/项目结构.md) |
-| 本轮/最近进度与自检 | [docs/progress/开发进度-第三十二开发块.md](docs/progress/开发进度-第三十二开发块.md)（S28）、S27、S26… |
+| 本轮/最近进度与自检 | [docs/progress/开发进度-第三十三开发块.md](docs/progress/开发进度-第三十三开发块.md)（S29）、S27、S26… |
 | 平衡数据/最新复核 | [docs/平衡复核-A19-A20-48种子.md](docs/平衡复核-A19-A20-48种子.md) |
-| 当前试玩包 | [artifacts/ashen-oath-s28-playtest-windows-portable.zip](artifacts/ashen-oath-s28-playtest-windows-portable.zip)（双击解压后 `start-windows.bat`；hash 见 README/docs） |
-| 桌面版/安卓包 | [release/README.md](release/README.md)（S28 exe / APK；历史在 `release/archive/`） |
-| 截图 | [artifacts/screenshots/](artifacts/screenshots/)（根层按名字；`ui-polish/` S24+S28 优化后；`audit-s24/` 审计原图）；[artifacts/README.md](artifacts/README.md) |
-| 日志/报告/历史包 | `artifacts/logs/`、`artifacts/electron-s28/`、`artifacts/android-s28/`、`artifacts/archive/`（见 [artifacts/README.md](artifacts/README.md)） |
+| 当前试玩包 | [artifacts/ashen-oath-s29-playtest-windows-portable.zip](artifacts/ashen-oath-s29-playtest-windows-portable.zip)（双击解压后 `start-windows.bat`；hash 见 README/docs） |
+| 桌面版/安卓包 | [release/README.md](release/README.md)（S29 exe / APK；历史在 `release/archive/`） |
+| 截图 | [artifacts/screenshots/](artifacts/screenshots/)（根层按名字；`ui-polish/` S24 优化后+S28 总览；`audit-s24/` 审计原图）；[artifacts/README.md](artifacts/README.md) |
+| 日志/报告/历史包 | `artifacts/logs/`、`artifacts/electron-s29/`、`artifacts/android-s29/`、`artifacts/archive/`（见 [artifacts/README.md](artifacts/README.md)） |
 
 ## 3. 我（或你）后续更新怎么走
 
@@ -55,15 +55,15 @@
 5. **截图/日志输出约定**：E2E、map-run、self-check、preview-shot 已写 `artifacts/screenshots/`；日志重定向请用 `artifacts/logs/`。**不要往 `artifacts/` 根目录扔 PNG/日志**（根目录只放当前 ZIP/balance JSON/README/索引）。
 6. **历史/归档**：`artifacts/archive/{releases,reports,legacy-extracted}/` 与 `release/archive/` 都是只读对照；清理解压目录只用 `npm run clean:artifacts`（dry-run；`-- --apply` 才删）。
 7. **不要碰**：`artifacts/fixtures/*.json`（E2E 契约，改它会让测试失效；用对应 `make-*-fixture.mjs` 重新生成并核对期望）、`node_modules`、`dist`、`release` 生成物、历史归档、`android/app/src/main/assets/public` 与 `ios/App/App/public`。
-8. **git**：当前本地 `main` 已初始化，标签 `s25`–`s28`；`.gitignore` 只跟踪源码/配置/文档/scripts/`artifacts/fixtures`/`artifacts/README.md`/`release/README.md` 等；产物不提交。提交前 `git status` 应干净、无大产物误入暂存。
+8. **git**：当前本地 `main` 已初始化，标签 `s25`–`s29`；`.gitignore` 只跟踪源码/配置/文档/scripts/`artifacts/fixtures`/`artifacts/README.md`/`release/README.md` 等；产物不提交。提交前 `git status` 应干净、无大产物误入暂存。
 
 ## 4. 本次目录整理（2026-12-23）做了什么
 
-- **文档**：32 份进度文档从 `docs/` 根统一移入 **`docs/progress/`**（`docs/` 根只留指南/维护/规划/设计/审计/平衡复核等 15 个入口文件）；所有 README/docs 链接同步更新，`doctor` 改为递归检查 `START_HERE`、docs（含 progress）、`artifacts/README`、`release/README`（52 个文档 / 461 条本地链接全部有效）。
-- **原生包**：S18–S27 的 exe/APK + 早期未带 S 号 APK 共 19 个（约 1.33 GB）移入 **`release/archive/`**；`release/` 根只保留当前 S28 exe/APK、README、`win-unpacked/`。
-- **试玩 ZIP**：S5–S27 共 24 个历史 ZIP（约 1.14 GB）移入 **`artifacts/archive/releases/`**；`artifacts/` 根只保留当前 S28 ZIP。
-- **产物分类**：原 `artifacts/` 根层 225 张 PNG → **`artifacts/screenshots/`**；185 个日志 → **`artifacts/logs/`**；`ui-polish/`、`audit-s24/` → **`artifacts/screenshots/`** 下；历史 `electron-s18…s27/`、`android-s19…s27/` 报告 19 个目录 → **`artifacts/archive/reports/`**；旧 `ashen-oath-s5-playtest*` 解压目录 → **`artifacts/archive/legacy-extracted/`**。
+- **文档**：32 份进度文档从 `docs/` 根统一移入 **`docs/progress/`**（`docs/` 根只留指南/维护/规划/设计/审计/平衡复核等 15 个入口文件；之后新增 S29 进度，现共 33 份）；所有 README/docs 链接同步更新，`doctor` 改为递归检查 `START_HERE`、`CHANGELOG`、docs（含 progress）、`artifacts/README`、`release/README`（本地链接全部有效，见最新 `doctor` 输出）。
+- **原生包**：S18–S28 的 exe/APK + 早期未带 S 号 APK 共 21 个移入 **`release/archive/`**（S18–S27 于 12-23 整理，S28 于 S29 发布时归入）；`release/` 根只保留当前 S29 exe/APK、README、`win-unpacked/`。
+- **试玩 ZIP**：S5–S28 共 25 个历史 ZIP 移入 **`artifacts/archive/releases/`**（24 个于 12-23 整理，S28 于 S29 发布时归入）；`artifacts/` 根只保留当前 S29 ZIP。
+- **产物分类**：原 `artifacts/` 根层 225 张 PNG → **`artifacts/screenshots/`**；185 个日志 → **`artifacts/logs/`**；`ui-polish/`、`audit-s24/` → **`artifacts/screenshots/`** 下；历史 `electron-s18…s28/`、`android-s19…s28/` 报告 21 个目录 → **`artifacts/archive/reports/`**；旧 `ashen-oath-s5-playtest*` 解压目录 → **`artifacts/archive/legacy-extracted/`**。
 - **脚本同步**：`e2e.mjs`、`e2e-map-run.mjs`、`self-check.mjs`、`preview-shot.mjs` 的截图输出改到 `artifacts/screenshots/`（下次跑回归不会又把 PNG 堆到根目录）；并同步全部文档链接。
-- **不变**：游戏源码/规则/数值/UI 行为、测试夹具、当前 S28 产物 hash、`package.json` 版本；`doctor` 通过。
+- **不变**：游戏源码/规则/数值/UI 行为、测试夹具、当前 S29 产物 hash、`package.json` 版本；`doctor` 通过。
 
 > 更细的“每个文件/脚本干嘛”见 [docs/项目结构.md](docs/项目结构.md)；新目录约定以 [artifacts/README.md](artifacts/README.md) 与 [release/README.md](release/README.md) 为准。

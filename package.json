@@ -2,7 +2,7 @@
   "name": "game-studio",
   "private": true,
   "version": "0.1.0",
-  "description": "灰烬誓约 · Ashen Oath — 暗黑奇幻 Roguelike 卡牌构筑游戏（S28：地图全图总览、战斗特效完整/精简档位、地图遭遇情报、Boss 奖励进度条、烛屋墨牌主题、中英双语）",
+  "description": "灰烬誓约 · Ashen Oath — 暗黑奇幻 Roguelike 卡牌构筑游戏（S29：发布工程化、CI 与试玩反馈模板、release manifest、地图全图总览、战斗特效档位、烛屋墨牌主题、中英双语）",
   "productName": "Ashen Oath",
   "author": "Ashen Oath Team",
   "type": "module",
@@ -20,6 +20,7 @@
     "verify:full": "node scripts/verify.mjs --ui",
     "check:ui": "node scripts/ui-polish-check.mjs",
     "clean:artifacts": "node scripts/clean-artifacts.mjs",
+    "release:manifest": "node scripts/release-manifest.mjs",
     "fixtures:boss": "node scripts/make-boss-fixture.mjs",
     "desktop:start": "electron .",
     "desktop:pack": "electron-builder --win dir",
@@ -77,7 +78,7 @@
         }
       ],
       "icon": "public/pwa-icons/icon-512.png",
-      "artifactName": "Ashen-Oath-S28-${version}-win-${arch}-portable.${ext}"
+      "artifactName": "Ashen-Oath-S29-${version}-win-${arch}-portable.${ext}"
     },
     "portable": {
       "requestExecutionLevel": "user"
@@ -89,7 +90,7 @@
       ],
       "icon": "public/pwa-icons/icon-512.png",
       "category": "public.app-category.games",
-      "artifactName": "Ashen-Oath-S28-${version}-mac-${arch}.${ext}"
+      "artifactName": "Ashen-Oath-S29-${version}-mac-${arch}.${ext}"
     },
     "linux": {
       "target": [
@@ -97,7 +98,7 @@
       ],
       "icon": "public/pwa-icons/icon-512.png",
       "category": "Game",
-      "artifactName": "Ashen-Oath-S28-${version}-linux-${arch}.${ext}"
+      "artifactName": "Ashen-Oath-S29-${version}-linux-${arch}.${ext}"
     }
   }
 }

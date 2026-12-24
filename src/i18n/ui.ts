@@ -469,7 +469,7 @@ const zh = {
   "title.startNew": "开始新试炼（覆盖存档）",
   "title.start": "开始试炼",
   "title.install": "安装到桌面",
-  "title.noteProto": "S28 原型 · 三幕 · 七列分支地图 · 烛光旧纸主题",
+  "title.noteProto": "S29 原型 · 三幕 · 七列分支地图 · 烛光旧纸主题",
   "title.noteRules": "骑士初始可用；女巫首次击败第一幕 Boss 解锁；游侠首次通关任意结局解锁。第3组牌完成 5 局解锁；通关当前最高进阶解锁下一级。",
   "title.footer": "图标 game-icons（CC BY 3.0） · 字体 Cinzel / Noto Serif SC / ZCOOL XiaoWei（OFL） · UI Kenney（CC0）",
 
@@ -1001,7 +1001,7 @@ const en: Record<MessageKey, string> = {
   "title.startNew": "Start New Trial (Overwrite Save)",
   "title.start": "Start Trial",
   "title.install": "Install App",
-  "title.noteProto": "S28 Prototype · Three Acts · Branching Map · Candlelit Theme",
+  "title.noteProto": "S29 Prototype · Three Acts · Branching Map · Candlelit Theme",
   "title.noteRules": "The Knight is available from the start. Defeat the Act I Boss to unlock the Witch, and clear any ending to unlock the Ranger. Complete 5 runs to unlock Card Group III for a class. Clear your highest Ascension to unlock the next level.",
   "title.footer": "Icons: game-icons (CC BY 3.0) · Fonts: Cinzel / Noto Serif SC / ZCOOL XiaoWei (OFL) · UI: Kenney (CC0)",
 

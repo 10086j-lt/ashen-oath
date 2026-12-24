@@ -1,42 +1,43 @@
 # artifacts/ 产物目录说明
 
 > 这里是**试玩包、测试夹具、截图、日志、历史归档与报告**的集散地，除 `fixtures/`、本 README 与少量 JSON/Markdown 摘要外，全部是可重新生成的产物，**不入版本管理**（见根 [.gitignore](../.gitignore)）。
-> 当前版本 **S28**。三个当前交付物的体积与 SHA-256 以 [README 顶部](../README.md) 与 [第三十二开发块](../docs/progress/开发进度-第三十二开发块.md) 为准；本文只说明位置与用途。原生 exe/APK 在 [release/README](../release/README.md)。
+> 当前版本 **S29**。三个当前交付物的体积与 SHA-256 以 [README 顶部](../README.md) 与 [第三十三开发块](../docs/progress/开发进度-第三十三开发块.md) 为准；本文只说明位置与用途。原生 exe/APK 在 [release/README](../release/README.md)。
 
 ## 0. 一眼看懂目录（2026-12-23 整理后）
 
 ```
 artifacts/
 ├─ README.md                         本文件
-├─ ashen-oath-s28-...zip             当前 S28 便携试玩包（唯一放在根目录的 ZIP）
+├─ ashen-oath-s29-...zip             当前 S29 便携试玩包（唯一放在根目录的 ZIP）
 ├─ balance-s18…s28.json              平衡抽样数据（JSON 是数据，不是日志；见 §6）
 ├─ ui-audit-s24.md                   S23 只读 UI 审计报告（S24 的输入）
 ├─ ui-polish-check.json              当前 UI 回归结果（19 项；脚本产物）
+├─ release-manifest.json             当前发布清单（npm run release:manifest；三产物 hash/大小 + 验证摘要 + git）
 ├─ preview-s22.log                   旧临时日志（被某进程占用，解锁后可移入 logs/；可忽略/重建）
 ├─ fixtures/                         E2E 契约，**9 个，不可删/不手改**
 ├─ screenshots/                      所有截图：根层为各轮自动化/人工 PNG；子目录 ui-polish/（S24 后+总览）、audit-s24/（审计原图）
 ├─ logs/                             所有散装 .log/.err（tests、build、maprun、verify、self-check、cleanup、android 安装日志等）
-├─ electron-s28/、android-s28/       当前 S28 的平台构建/冒烟报告
+├─ electron-s29/、android-s29/       当前 S29 的平台构建/冒烟报告
 ├─ android-s26-device/               真机验证记录（S25 安装+冷启动、S26 被系统限制；不是当前版本 APK）
-├─ ashen-oath-s28-playtest-portable/ 当前 S28 解压目录（构建 scratch，不是交付物；见 §3）
+├─ ashen-oath-s29-playtest-portable/ 当前 S29 解压目录（构建 scratch，不是交付物；见 §3）
 └─ archive/                          **历史只读归档**
-   ├─ releases/                      S5–S27 的 24 个历史 ZIP（全部保留作对照）
-   ├─ reports/                       历史 electron-s18…s27、android-s19…s27 构建/签名报告（19 个目录）
+   ├─ releases/                      S5–S28 的 25 个历史 ZIP（全部保留作对照）
+   ├─ reports/                       历史 electron-s18…s28、android-s19…s28 构建/签名报告（21 个目录）
    └─ legacy-extracted/              早期非标准命名解压目录 `ashen-oath-s5-playtest*`（不在 clean 脚本内）
 ```
 
 > 约定：**根目录只放当前版本的 ZIP、数据 JSON、README 与索引；生成物进 `screenshots/` / `logs/` / `reports 目录`；历史物进 `archive/`。** 新脚本默认写 `artifacts/screenshots/`（E2E、map-run、self-check、preview-shot）与 `artifacts/logs/`（手动留档）；`electron-smoke-test.mjs` 写 `artifacts/electron-sN/`。
 
-## 1. 当前 S28 交付物（三项）
+## 1. 当前 S29 交付物（三项）
 
 | 产物 | 位置 | 说明 |
 |---|---|---|
-| Windows 便携试玩包 | [ashen-oath-s28-playtest-windows-portable.zip](ashen-oath-s28-playtest-windows-portable.zip) | 归档产物，**保留**。解压到任意目录后双击 `start-windows.bat`（或 `node serve.mjs --open`）；内含 Web 构建、`serve.mjs`、`runtime/`（内置 Node 运行时）与 `试玩说明.txt`。从全新档案开始，含 S28 全部内容。 |
-| Electron 便携版 | [../release/Ashen-Oath-S28-0.1.0-win-x64-portable.exe](../release/Ashen-Oath-S28-0.1.0-win-x64-portable.exe) | Windows x64 单文件便携版，直接运行；未签名（SmartScreen 可能提示）。 |
-| Android 调试包 | [../release/Ashen-Oath-S28-android-debug.apk](../release/Ashen-Oath-S28-android-debug.apk) | debug 签名，仅用于测试，**不是**商店发布包；S25 有真机安装+冷启动证据，S26 在另一台真机被系统 USB 安装限制拒绝，完整走查未完成（见 `android-s26-device/README.md`）。 |
+| Windows 便携试玩包 | [ashen-oath-s29-playtest-windows-portable.zip](ashen-oath-s29-playtest-windows-portable.zip) | 归档产物，**保留**。解压到任意目录后双击 `start-windows.bat`（或 `node serve.mjs --open`）；内含 Web 构建、`serve.mjs`、`runtime/`（内置 Node 运行时）与 `试玩说明.txt`。从全新档案开始，含 S29 全部内容。 |
+| Electron 便携版 | [../release/Ashen-Oath-S29-0.1.0-win-x64-portable.exe](../release/Ashen-Oath-S29-0.1.0-win-x64-portable.exe) | Windows x64 单文件便携版，直接运行；未签名（SmartScreen 可能提示）。 |
+| Android 调试包 | [../release/Ashen-Oath-S29-android-debug.apk](../release/Ashen-Oath-S29-android-debug.apk) | debug 签名，仅用于测试，**不是**商店发布包；S25 有真机安装+冷启动证据，S26 在另一台真机被系统 USB 安装限制拒绝，完整走查未完成（见 `android-s26-device/README.md`）。 |
 
-- 当前构建报告在 `electron-s28/`、`android-s28/`；当前日志在 `logs/build-s28.log`、`logs/electron-s28-builder.log`、`logs/tests-s28.log`、`logs/maprun-*-s28.log` 等。
-- 历史版本 ZIP（`archive/releases/ashen-oath-s5…s27-*.zip`，24 个）**全部保留**作对照，不代表当前版本；不要删除或覆盖旧包。历史原生包在 `../release/archive/`。
+- 当前构建报告在 `electron-s29/`、`android-s29/`；当前日志在 `logs/build-s29.log`、`logs/electron-s29-builder.log`、`logs/tests-s29.log`、`logs/maprun-*-s29.log` 等。
+- 历史版本 ZIP（`archive/releases/ashen-oath-s5…s28-*.zip`，25 个）**全部保留**作对照，不代表当前版本；不要删除或覆盖旧包。历史原生包在 `../release/archive/`。
 
 ## 2. `fixtures/` —— E2E 契约，不可删
 
@@ -55,8 +56,8 @@ artifacts/
 
 ## 3. 解压目录是构建 scratch，不是归档
 
-- `ashen-oath-s28-playtest-portable/` 是当前 S28 的**已解压试玩目录**（约 108 MB：`assets/ audio/ icons/ pwa-icons/ ui/ runtime/ index.html manifest.webmanifest serve.mjs sw.js start-windows.bat start-mac-linux.sh 试玩说明.txt`）。它是 scratch，不是交付物——**交付的是根目录同名 `.zip`**。
-- **清理记录**：S25 首次实际清理删除了 `ashen-oath-s5…s24-playtest-portable/` 共 **20 个**旧版解压目录，释放约 **2161.2 MB**（`artifacts/` 约 3.5 GB → 1.52 GB；日志 [cleanup-s25.log](logs/cleanup-s25.log)）；S26 删除 s25（108.4 MB，[cleanup-s26.log](logs/cleanup-s26.log)）；S27 删除 s26（108.4 MB，[cleanup-s27.log](logs/cleanup-s27.log)）；S28 删除 s27（108.4 MB，[cleanup-s28.log](logs/cleanup-s28.log)）。历史 ZIP 已统一归档到 `archive/releases/`，当前 S28 解压目录、fixtures、screenshots 均保留。
+- `ashen-oath-s29-playtest-portable/` 是当前 S29 的**已解压试玩目录**（约 108 MB：`assets/ audio/ icons/ pwa-icons/ ui/ runtime/ index.html manifest.webmanifest serve.mjs sw.js start-windows.bat start-mac-linux.sh 试玩说明.txt`）。它是 scratch，不是交付物——**交付的是根目录同名 `.zip`**。
+- **清理记录**：S25 首次实际清理删除了 `ashen-oath-s5…s24-playtest-portable/` 共 **20 个**旧版解压目录，释放约 **2161.2 MB**（`artifacts/` 约 3.5 GB → 1.52 GB；日志 [cleanup-s25.log](logs/cleanup-s25.log)）；S26 删除 s25（108.4 MB，[cleanup-s26.log](logs/cleanup-s26.log)）；S27 删除 s26（108.4 MB，[cleanup-s27.log](logs/cleanup-s27.log)）；S28 删除 s27（108.4 MB，[cleanup-s28.log](logs/cleanup-s28.log)）；S29 删除 s28（108.4 MB，[cleanup-s29.log](logs/cleanup-s29.log)）。历史 ZIP 已统一归档到 `archive/releases/`，当前 S29 解压目录、fixtures、screenshots 均保留。
 - 清理命令（S25 新增）：
 
 ```powershell
@@ -64,10 +65,10 @@ npm run clean:artifacts                # 默认 dry-run：只列出将删除的�
 npm run clean:artifacts -- --apply     # 确认后真正删除
 ```
 
-  - 规则：从 `package.json` 的 `artifactName` 读取当前 S 号，只清理**低于当前版本**的 `ashen-oath-sN-playtest-portable/` 与解压冒烟临时目录 `.sN-zip-check/`；**当前 S28 的解压目录默认保留**（`--include-current` 可一并清理，一般不用）。
+  - 规则：从 `package.json` 的 `artifactName` 读取当前 S 号，只清理**低于当前版本**的 `ashen-oath-sN-playtest-portable/` 与解压冒烟临时目录 `.sN-zip-check/`；**当前 S29 的解压目录默认保留**（`--include-current` 可一并清理，一般不用）。
   - **绝不触碰**：`*.zip`（根目录当前包与 `archive/releases/`）、`fixtures/`、`release/`、`screenshots/`、`logs/`、`archive/`、`ui-audit-s24.md`、各类报告。
   - 早期非标准命名目录 `ashen-oath-s5-playtest*` 已移到 `archive/legacy-extracted/`，不在清理脚本匹配范围内；确认无用后可手动删除，但别删同名 ZIP（同名 ZIP 在 `archive/releases/`）。
-  - 解压 ZIP 冒烟用临时目录 `artifacts/.s28-zip-check/`，冒烟完**立即删除**；clean 脚本也会把 `.sN-zip-check/` 当作临时目录处理。
+  - 解压 ZIP 冒烟用临时目录 `artifacts/.s29-zip-check/`，冒烟完**立即删除**；clean 脚本也会把 `.sN-zip-check/` 当作临时目录处理。
 
 ## 4. 截图、日志与审计
 
@@ -78,7 +79,7 @@ npm run clean:artifacts -- --apply     # 确认后真正删除
 | `screenshots/ui-polish/` | S24 优化后 27 张 + S28 地图总览 2 张截图（`title-*`、`boss-*`、`battle-*`、`map-*`、`map-overview-*`、`shop-*`、`settings-*`、`stats-*`、`compendium-*` 等） | 历史证据；部分可由脚本重生成 |
 | `ui-polish-check.json` | UI 回归逐项结果（当前 19 项） | 可重建（`scripts/ui-polish-check.mjs`） |
 | `screenshots/*.png` | 各轮自动化/人工截图（`desktop-*`、`mobile-*`、`maprun-*`、`s18-*`、`sts-*`、`insc-*`、`map-ux*`、`i18n*` 等） | 可由对应脚本重新生成；保留作历史对照，体积大，不入库 |
-| `logs/*.log`、`logs/*.log.err` | 单测/构建/E2E/map-run/doctor/verify/self-check/清理/安装日志（含 `tests-s*.log`、`build-s*.log`、`maprun-*`、`self-check-s*` 等） | 可重建；`logs/cleanup-s25…s28.log` 是历次清理记录 |
+| `logs/*.log`、`logs/*.log.err` | 单测/构建/E2E/map-run/doctor/verify/self-check/清理/安装日志（含 `tests-s*.log`、`build-s*.log`、`maprun-*`、`self-check-s*` 等） | 可重建；`logs/cleanup-s25…s29.log` 是历次清理记录 |
 
 > 2026-12-23 目录整理把原散布在 `artifacts/` 根目录的 **225 张 PNG、185 个日志、`ui-polish/`、`audit-s24/`** 归入 `screenshots/` 与 `logs/`；E2E/map-run/self-check/preview-shot 脚本已改为写 `artifacts/screenshots/`，后续新截图不会再堆到根目录。文档中的旧路径已同步更新。
 
@@ -86,11 +87,11 @@ npm run clean:artifacts -- --apply     # 确认后真正删除
 
 | 目录 | 内容 |
 |---|---|
-| `electron-s28/` | 当前 S28 Electron 冒烟输出目录（`scripts/electron-smoke-test.mjs` 写入；`smoke-unpacked.json`、`smoke-portable.json`、截图） |
-| `android-s28/` | 当前 S28 Android 构建/签名/badging 日志（`build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`） |
+| `electron-s29/` | 当前 S29 Electron 冒烟输出目录（`scripts/electron-smoke-test.mjs` 写入；`smoke-unpacked.json`、`smoke-portable.json`、截图） |
+| `android-s29/` | 当前 S29 Android 构建/签名/badging 日志（`build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`） |
 | `android-s26-device/` | 真机验证记录 `README.md`（S25 安装+冷启动 728ms；S26 第二台被系统 USB 安装限制拒绝；无个人设备截图） |
-| `archive/reports/` | 历史 `electron-s18…s27/`、`android-s19…s27/` 报告目录（19 个，按版本保留作对照） |
-| `archive/releases/` | 历史试玩 ZIP（S5–S27，共 24 个；含早期 `ashen-oath-s5-playtest.zip` 与标准命名） |
+| `archive/reports/` | 历史 `electron-s18…s28/`、`android-s19…s28/` 报告目录（21 个，按版本保留作对照） |
+| `archive/releases/` | 历史试玩 ZIP（S5–S28，共 25 个；含早期 `ashen-oath-s5-playtest.zip` 与标准命名） |
 | `archive/legacy-extracted/` | 早期非标准命名解压目录（`ashen-oath-s5-playtest/`、`ashen-oath-s5-playtest-windows-portable/`） |
 
 构建报告是证据，保留当前版本及最近历史；更早的已打包进 `archive/reports/`，清理前确认文档未引用。
@@ -99,11 +100,11 @@ npm run clean:artifacts -- --apply     # 确认后真正删除
 
 | 文件 | 说明 |
 |---|---|
-| `balance-s21.json` | **当前规则基线（全量 24 种子）**：S21 七列地图下的强代理抽样（A20 13/72=18.1%、A19 12/72=16.7%、A5–20 481/1152=41.75%；每日 15/16；新档案 92/144）。S22–S28 未改规则/地图，沿用此基线。 |
-| `balance-s28.json` | **S28 追加 A19/A20 复核**（seeds 1..48 × 3 职业，138.3s）：A19 22/144=15.3%（K0/W6/R16）、A20 22/144=15.3%（K1/W5/R16）；两档合并 K1/96、W11/96、R32/96。仅高阶部分有效；详见 [复核文档](../docs/平衡复核-A19-A20-48种子.md)。 |
+| `balance-s21.json` | **当前规则基线（全量 24 种子）**：S21 七列地图下的强代理抽样（A20 13/72=18.1%、A19 12/72=16.7%、A5–20 481/1152=41.75%；每日 15/16；新档案 92/144）。S22–S29 未改规则/地图，沿用此基线。 |
+| `balance-s29.json` | **S29 追加 A19/A20 复核**（seeds 1..48 × 3 职业，138.3s）：A19 22/144=15.3%（K0/W6/R16）、A20 22/144=15.3%（K1/W5/R16）；两档合并 K1/96、W11/96、R32/96。仅高阶部分有效；详见 [复核文档](../docs/平衡复核-A19-A20-48种子.md)。 |
 | `balance-s20.json`、`balance-s19.json`、`balance-s19-classbot.json`、`balance-s18.json` | 更早的抽样数据（旧地图/旧代理，仅作历史对照；运行日志在 `logs/balance-*.log`） |
 
-- 没有 `balance-s24.json`：S22–S24 未做新的全量抽样，S21 24 种子仍是全量基线；`balance-s28.json` 仅复核 A19/A20（48 种子，仍略高于 15% 上限；骑士弱势稳定但 bot 仍单步）。`scripts/balance-sample.mjs` 默认输出名仍为 `artifacts/balance-s21.json`，可 `--out=` 指定新文件。
+- 没有 `balance-s24.json`：S22–S24 未做新的全量抽样，S21 24 种子仍是全量基线；`balance-s29.json` 仅复核 A19/A20（48 种子，仍略高于 15% 上限；骑士弱势稳定但 bot 仍单步）。`scripts/balance-sample.mjs` 默认输出名仍为 `artifacts/balance-s21.json`，可 `--out=` 指定新文件。
 - 由 `node scripts/balance-sample.mjs`（全量约 9–12 分钟，`--quick` 快速）生成，数据可重建但耗时。
 
 ## 7. 使用约定

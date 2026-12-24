@@ -1,20 +1,20 @@
 # release/ 原生包说明
 
 > 本目录放 **Electron 桌面版**与 **Android APK** 的原生构建产物，全部可由源码重建（见 [维护与发布](../docs/维护与发布.md) 与 [平台打包说明](../docs/平台打包说明.md)）。本 README 已通过 `.gitignore` 的 `release/*` + `!release/README.md` 规则纳入版本管理；其余 exe/APK/win-unpacked 等产物属于生成/归档物，**不入版本管理**。
-> 当前版本 **S28**。三个当前交付物（便携 ZIP 在 `artifacts/`）的**体积与 SHA-256** 以 [README 顶部](../README.md) 与 [第三十二开发块](../docs/progress/开发进度-第三十二开发块.md) 为准。
+> 当前版本 **S29**。三个当前交付物（便携 ZIP 在 `artifacts/`）的**体积与 SHA-256** 以 [README 顶部](../README.md) 与 [第三十三开发块](../docs/progress/开发进度-第三十三开发块.md) 为准。
 >
-> **目录约定**：根目录只放**当前 S28** 的 exe/APK 与 `win-unpacked/`；历史原生包统一在 [`archive/`](archive/)（S18–S27 exe/APK + 早期未带 S 号 APK，共 19 个文件，约 1.33GB），不与当前包混放。
+> **目录约定**：根目录只放**当前 S29** 的 exe/APK 与 `win-unpacked/`；历史原生包统一在 [`archive/`](archive/)（S18–S28 exe/APK + 早期未带 S 号 APK，共 21 个文件，约 1.45GB），不与当前包混放。
 
-## 当前版本（S28）
+## 当前版本（S29）
 
 | 产物 | 文件 | 说明 |
 |---|---|---|
-| Windows x64 便携版 | [Ashen-Oath-S28-0.1.0-win-x64-portable.exe](Ashen-Oath-S28-0.1.0-win-x64-portable.exe) | Electron 单文件 portable（约 123 MB 量级，实测以当轮为准）。直接双击运行；`requestExecutionLevel: user`。 |
-| Android 调试包 | [Ashen-Oath-S28-android-debug.apk](Ashen-Oath-S28-android-debug.apk) | Capacitor Android `assembleDebug` 产物（约 18 MB 量级）。`com.ashenoath.game`，v2 **调试**签名。 |
+| Windows x64 便携版 | [Ashen-Oath-S29-0.1.0-win-x64-portable.exe](Ashen-Oath-S29-0.1.0-win-x64-portable.exe) | Electron 单文件 portable（约 123 MB 量级，实测以当轮为准）。直接双击运行；`requestExecutionLevel: user`。 |
+| Android 调试包 | [Ashen-Oath-S29-android-debug.apk](Ashen-Oath-S29-android-debug.apk) | Capacitor Android `assembleDebug` 产物（约 18 MB 量级）。`com.ashenoath.game`，v2 **调试**签名。 |
 
-- 命名由 `package.json` → `build.artifactName` 决定：`Ashen-Oath-S28-${version}-win-${arch}-portable.${ext}`（`version` 当前 `0.1.0`）；APK 按轮次手工命名为 `Ashen-Oath-S28-android-debug.apk`。
-- 当前版本同时还有 Windows 便携**试玩 ZIP**：[artifacts/ashen-oath-s28-playtest-windows-portable.zip](../artifacts/ashen-oath-s28-playtest-windows-portable.zip)（见 [artifacts/README](../artifacts/README.md)）。
-- 安装/使用：exe 无需安装；APK 可用 `adb install -r release\Ashen-Oath-S28-android-debug.apk` 或直接拷贝到 Android 设备安装。真机边界：S25 在一台 Android 17 真机上安装成功并冷启动 728ms（随后断连，未完成页面走查）；S26 在另一台 Android 16 真机上被系统 USB 安装限制拒绝（`INSTALL_FAILED_USER_RESTRICTED`）；完整真机交互/模拟器仍未验证，见 [artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md)。
+- 命名由 `package.json` → `build.artifactName` 决定：`Ashen-Oath-S29-${version}-win-${arch}-portable.${ext}`（`version` 当前 `0.1.0`）；APK 按轮次手工命名为 `Ashen-Oath-S29-android-debug.apk`。
+- 当前版本同时还有 Windows 便携**试玩 ZIP**：[artifacts/ashen-oath-s29-playtest-windows-portable.zip](../artifacts/ashen-oath-s29-playtest-windows-portable.zip)（见 [artifacts/README](../artifacts/README.md)）。
+- 安装/使用：exe 无需安装；APK 可用 `adb install -r release\Ashen-Oath-S29-android-debug.apk` 或直接拷贝到 Android 设备安装。真机边界：S25 在一台 Android 17 真机上安装成功并冷启动 728ms（随后断连，未完成页面走查）；S26 在另一台 Android 16 真机上被系统 USB 安装限制拒绝（`INSTALL_FAILED_USER_RESTRICTED`）；完整真机交互/模拟器仍未验证，见 [artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md)。
 
 ## `win-unpacked/` 与生成文件
 
@@ -30,6 +30,7 @@
 
 | 版本 | Electron 便携版 | Android debug APK |
 |---|---|---|
+| S28 | `archive/Ashen-Oath-S28-0.1.0-win-x64-portable.exe` | `archive/Ashen-Oath-S28-android-debug.apk` |
 | S27 | `archive/Ashen-Oath-S27-0.1.0-win-x64-portable.exe` | `archive/Ashen-Oath-S27-android-debug.apk` |
 | S26 | `archive/Ashen-Oath-S26-0.1.0-win-x64-portable.exe` | `archive/Ashen-Oath-S26-android-debug.apk` |
 | S25 | `archive/Ashen-Oath-S25-0.1.0-win-x64-portable.exe` | `archive/Ashen-Oath-S25-android-debug.apk` |
@@ -41,7 +42,7 @@
 | S19 | `archive/Ashen-Oath-S19-0.1.0-win-x64-portable.exe` | —（未带 S 号的早期包见下） |
 | S18 | `archive/Ashen-Oath-S18-0.1.0-win-x64-portable.exe` | — |
 
-- **S18–S27 的 Electron portable 与 S20–S27 的 Android APK 保留**在 `release/archive/` 作历史对照；旧版冒烟记录在 `artifacts/archive/reports/electron-s18…s27/`、`artifacts/archive/reports/android-s19…s27/`。
+- **S18–S28 的 Electron portable 与 S20–S28 的 Android APK 保留**在 `release/archive/` 作历史对照；旧版冒烟记录在 `artifacts/archive/reports/electron-s18…s28/`、`artifacts/archive/reports/android-s19…s28/`。
 - `archive/Ashen-Oath-android-debug.apk`（未带 S 号，约 17.6 MB）是 **S19 时期的早期 debug 包**，与 `artifacts/archive/reports/android-s19/Ashen-Oath-android-debug.apk` 为同一份，**不是当前版本**；保留作历史，不要误发。历史 APK 均与当时 `dist/` 对应，不要与新版本混用。
 - 各历史版本的体积/SHA-256/冒烟结果见对应 `docs/progress/开发进度-第X开发块.md` 与 [README](../README.md) 的历史测试记录；不要按旧文档改当前 `package.json`。
 
@@ -66,11 +67,11 @@ npx electron-builder --win portable --config.electronDist=node_modules/electron/
 # Android debug APK
 npm run build
 npm run cap:sync:android
-. .\artifacts\android-s28\env.ps1     # 或最新的 artifacts\android-sXX\env.ps1，设置 JAVA_HOME/ANDROID_HOME 等
+. .\artifacts\android-s29\env.ps1     # 当前版本环境脚本；旧版在 artifacts\archive\reports\android-sXX\env.ps1，设置 JAVA_HOME/ANDROID_HOME 等
 cd android; .\gradlew.bat assembleDebug --no-daemon --console=plain; cd ..
 Copy-Item android\app\build\outputs\apk\debug\app-debug.apk release\Ashen-Oath-S<当前>-android-debug.apk -Force
 ```
 
 - 构建后务必做冒烟与校验（`scripts/electron-smoke-test.mjs`、`apksigner verify`、`aapt2 dump badging`、APK 内 `assets/public` 与 `dist` 的 hash 对比），步骤见维护文档“产物校验”。
 - 改名/升 S 号时同步 `package.json` 的 `artifactName` 与 `scripts/electron-smoke-test.mjs` 的输出目录 `artifacts/electron-s<当前>/`；`npm run doctor` 会检查版本一致性。
-- 换机重建 Android 工具链：见 `artifacts/archive/reports/android-s19/report.md`（首次安装）与 `artifacts/archive/reports/android-s24/env.ps1`（环境变量脚本）。`npm run desktop:portable` 在能正常下载 Electron 时等价于带配置的 `electron-builder --win portable`；本机优先用上面的 `--config.electronDist=node_modules/electron/dist` 避免 GitHub 下载卡顿。
+- 换机重建 Android 工具链：见 `artifacts/archive/reports/android-s19/report.md`（首次安装记录）与当前 `artifacts/android-s29/env.ps1`（环境变量脚本）。`npm run desktop:portable` 在能正常下载 Electron 时等价于带配置的 `electron-builder --win portable`；本机优先用上面的 `--config.electronDist=node_modules/electron/dist` 避免 GitHub 下载卡顿。
