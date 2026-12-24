@@ -11,7 +11,7 @@
 - **试玩套件**：`docs/试玩工具包.md`（主持人 15 分钟流程 + 话术 + 提示等级 + **8 题问卷** + 隐私/引用/样本量）、`docs/试玩记录表模板.csv`（UTF-8 BOM，29 列）、GitHub「🎮 试玩反馈 / 平衡样本」模板；与 S32 公平代理/ S34 调参衔接。
 - **回归**：新增 `src/run-history.test.ts`（6 个测试 → 26 文件/**247 测试**）；`scripts/e2e.mjs` 新增真实失败局入历史断言 `defeatHistoryOk` 与 `historyUiOk`（20 条上限/复制 seed 9021/导出 JSON/清空后元进度 totalRuns 仍 15）；UI 19/19；三条 map-run、Electron 30/30+5/5、Android 840/ v2 签名、PWA v31、zip 391 文件均通过。
 - **GitHub/CI**：新仓库 https://github.com/10086j-lt/ashen-oath ；`main` 与 `s25`–`s29` 标签已推送；`workflow` 权限设备授权后 CI 文件推送成功；**run 51512616209（`06da960`）verify:full 首次全绿**（doctor CI 模式跳过未入库生成物链接、旧绝对链接改相对）。
-- **版本/产物**：S33 artifacts；打包入口 `index-DY4IYJ8e.js`（635,091B）/ `index-DcprMzNu.css`（471,890B）；SW **v31**；S29 旧物归档（ZIP 26、原生包 23、报告 23 目录）；详表与 hash 见 [第三十四开发块](docs/progress/开发进度-第三十四开发块.md) 与 [README 顶部](README.md)。
+- **S34 前置（同日）**：公平口径 **A5–20 × 96 种子全曲线**完成（4608 局，总胜率 56.12%；K65.4%/W35.5%/R67.5%；A19 23.3%、A20 22.9%；A5 87.5%→A20 22.9%），女巫跨全曲线低约 30–32pp；仅抽样数据、不改规则/数值。见 [全曲线报告](docs/平衡复核-公平代理A5-A20-96种子.md)。\n- **版本/产物**：S33 artifacts；打包入口 `index-DY4IYJ8e.js`（635,091B）/ `index-DcprMzNu.css`（471,890B）；SW **v31**；S29 旧物归档（ZIP 26、原生包 23、报告 23 目录）；详表与 hash 见 [第三十四开发块](docs/progress/开发进度-第三十四开发块.md) 与 [README 顶部](README.md)。
 
 ## S29 · 发布工程化
 
