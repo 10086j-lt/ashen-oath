@@ -2,9 +2,18 @@
 
 > 记录已交付的版本/开发块与主要变化。每个版本的详细改动、验证数据、产物 hash 与残留问题见 `docs/progress/` 对应开发块文档。
 > 当前版本与试玩包 hash 以 [README 顶部](README.md) 和最新进度文档为准；后续计划见 [项目未来规划](docs/项目未来规划.md)。
-> 版本号约定：开发块 21 起对应 S17…；**S25 起每块对应一个 S 版本**；S29 为路线图“发布工程化”版本（游戏玩法不变，仅版本脚注/工程配套变更）。
+> 版本号约定：开发块 21 起对应 S17…；**S25 起每块对应一个 S 版本**；S29 为路线图“发布工程化”版本（游戏玩法不变，仅版本脚注/工程配套变更）；S33 为“本地对局历史 + 试玩工具包”（S30/S31 因设备/签名条件暂缓，S32 为仅抽样工具，版本号按路线图工作包命名）。
 
-## S29（当前）· 发布工程化
+## S33（当前）· 本地对局历史 + 试玩工具包
+
+- **对局历史**：新增 `src/run-history.ts`（独立 localStorage `ashen-oath-run-history-v1`，最近 **20 局**，按 `startedAt-seed` 去重、损坏/越界容错、导出 schemaVersion 1）；`store.ts` 在 victory/defeat 自动追加，**不改存档 v11、元进度或规则/数值**。
+- **入口与操作**：标题页 →「旅途统计」底部「最近对局」（`src/ui/RunHistoryPanel.tsx`）：显示职业/结果/进阶/结局/每日/到达幕/回合/种子/时间；每行**复制种子**（Clipboard + fallback，短暂显示“已复制”）；**导出 JSON**；**清空历史**两步确认；中英新增 15 个 `history.*` 键（界面键 519）；≤560px 纵向排布/40px 触控。
+- **试玩套件**：`docs/试玩工具包.md`（主持人 15 分钟流程 + 话术 + 提示等级 + **8 题问卷** + 隐私/引用/样本量）、`docs/试玩记录表模板.csv`（UTF-8 BOM，29 列）、GitHub「🎮 试玩反馈 / 平衡样本」模板；与 S32 公平代理/ S34 调参衔接。
+- **回归**：新增 `src/run-history.test.ts`（6 个测试 → 26 文件/**247 测试**）；`scripts/e2e.mjs` 新增真实失败局入历史断言 `defeatHistoryOk` 与 `historyUiOk`（20 条上限/复制 seed 9021/导出 JSON/清空后元进度 totalRuns 仍 15）；UI 19/19；三条 map-run、Electron 30/30+5/5、Android 840/ v2 签名、PWA v31、zip 391 文件均通过。
+- **GitHub/CI**：新仓库 https://github.com/10086j-lt/ashen-oath ；`main` 与 `s25`–`s29` 标签已推送；`workflow` 权限设备授权后 CI 文件推送成功；**run 51512616209（`06da960`）verify:full 首次全绿**（doctor CI 模式跳过未入库生成物链接、旧绝对链接改相对）。
+- **版本/产物**：S33 artifacts；打包入口 `index-DY4IYJ8e.js`（635,091B）/ `index-DcprMzNu.css`（471,890B）；SW **v31**；S29 旧物归档（ZIP 26、原生包 23、报告 23 目录）；详表与 hash 见 [第三十四开发块](docs/progress/开发进度-第三十四开发块.md) 与 [README 顶部](README.md)。
+
+## S29 · 发布工程化
 
 - **CI**：新增 `.github/workflows/ci.yml`——push/PR 跑 `verify:full`（doctor+tsc+单测+build+19 项 UI）；schedule/手动跑完整 E2E + 三条 map-run；上传日志/UI 结果为 artifact（14 天）；Windows runner + Node 22 + Edge。
 - **协作模板**：`.github/ISSUE_TEMPLATE/bug_report.yml`、`playtest.yml`、`config.yml`、`.github/pull_request_template.md`（一局一表的试玩反馈、必填复现信息/环境/结果）。
@@ -12,7 +21,7 @@
 - **变更日志**：新增本文件，补齐 S1–S28 历史索引与后续更新约定。
 - **S32 公平代理（同日追加，仅抽样工具）**：`auto-bot.ts` 新增 `plannerAllClasses`（默认 false）、`balance-sample.mjs` 新增 `--planner-knight` 与 `npm run balance:fair`；48 种子实验 A19 11/48、A20 12/48（单步 0/48、1/48），96 种子确认 A19/A20 各 **K 23/96（24.0%）**、W 12/96 或 11/96、R 32/96（33.3%），公平口径合计 A19 23.3% / A20 22.9%；A5–18 公平曲线（24 种子）整体 60.5%、K67.9%/W40.8%/R72.9%（A5 87.5%→A18 29.2%），女巫跨进阶偏低。结论：骑士 1% 是单步代理低估，**不应先加强骑士**；整体高进阶偏易、女巫相对偏弱，下一步补 A5–20 全 96 种子+真人样本再定调参。新增 1 个单测（25 文件/**241** 测试）。详见 [骑士整回合规划实验](docs/平衡复核-骑士整回合规划实验.md)。
 - 游戏规则/数值/UI 未改；`src/` 无功能改动（仅版本脚注 S29 / SW v27）。详细记录：[第三十三开发块](docs/progress/开发进度-第三十三开发块.md)。
-- 注意：本机尚未配置远端仓库/推送；workflow 首次在 GitHub 上运行前需先 `git remote add origin …` 并推送（见维护文档）。
+- 原“无远端仓库/未在 GitHub 实跑”的备注已由后续补齐：仓库 `10086j-lt/ashen-oath` 已建并推送，CI run `51512616209`（`06da960`）verify 全绿；详见第三十四开发块。
 
 ## S28 · 地图“全图总览”只读缩放
 

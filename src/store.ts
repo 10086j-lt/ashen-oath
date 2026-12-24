@@ -4,6 +4,7 @@ import type { PlayerClass } from "./engine/classes";
 import type { Ending, RunState } from "./engine/types";
 import { clearSave, loadSave, writeSave } from "./save";
 import { applyRunProgress, loadMeta, saveMeta, type MetaProfile } from "./meta";
+import { appendRunHistory, loadRunHistory, saveRunHistory } from "./run-history";
 import { canStartDaily, getDailyInfo } from "./daily";
 
 function urlSeed(): number | undefined {
@@ -463,6 +464,9 @@ useGame.subscribe((state, prev) => {
     return;
   }
   if (run.phase === "victory" || run.phase === "defeat") {
+    // S33：本地对局历史独立存储，不进入存档 v11 / 元进度；同局去重，失败/通关均记录。
+    const appended = appendRunHistory(loadRunHistory(), run, Date.now());
+    if (appended.changed) saveRunHistory(appended.history);
     clearSave();
     useGame.setState({ hasSave: false });
     return;

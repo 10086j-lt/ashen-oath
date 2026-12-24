@@ -1103,3 +1103,120 @@ html[data-text-size="large"] .card-inspect-panel {
     z-index: 2;
   }
 }
+
+/* S33 · 统计弹窗内的“最近对局”列表（独立本地历史；不修改存档/元进度） */
+.run-history {
+  margin-top: 18px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(200, 162, 74, 0.22);
+}
+.run-history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.run-history .meta-section-title {
+  margin-bottom: 4px;
+}
+.run-history-hint {
+  margin: 0 0 8px;
+  color: #c9b996;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.run-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.run-history-btn,
+.run-history-copy {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.run-history-empty {
+  margin: 8px 0 0;
+  color: #c9b996;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.run-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.run-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(200, 162, 74, 0.22);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: rgba(10, 7, 5, 0.35);
+}
+.run-history-row.is-win {
+  border-left-color: #c9a34a;
+}
+.run-history-row.is-loss {
+  border-left-color: #8c4a3a;
+}
+.run-history-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.run-history-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.run-history-class {
+  color: #f1d38b;
+  font-size: 15px;
+}
+.run-history-tag {
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.run-history-tag.is-win {
+  color: #e4c16b;
+}
+.run-history-tag.is-loss {
+  color: #d99b8b;
+}
+.run-history-chip {
+  color: #cbbd9f;
+  font-size: 12px;
+}
+.run-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  color: #b9a98c;
+  font-size: 12.5px;
+}
+.run-history-copy {
+  flex: 0 0 auto;
+}
+@media (max-width: 560px) {
+  .run-history-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .run-history-copy {
+    align-self: flex-end;
+    min-height: 40px;
+  }
+}

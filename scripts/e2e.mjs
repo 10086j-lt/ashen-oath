@@ -198,6 +198,7 @@ async function runCase(name, viewport, isMobile) {
 
   // 失败流程：新开页面 → 地图 → 第一场 → 只结束回合直到失败结算
   let defeatOk = false;
+  let defeatHistoryOk = false;
   if (name === "desktop") {
     const defeatPage = await context.newPage();
     defeatPage.on("console", (msg) => {
@@ -219,6 +220,17 @@ async function runCase(name, viewport, isMobile) {
       }
     }
     defeatOk = Boolean(await defeatPage.locator('[data-testid="result-screen"]').count());
+    const defeatHistory = await defeatPage.evaluate(() => {
+      try {
+        const raw = window.localStorage.getItem("ashen-oath-run-history-v1");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    });
+    defeatHistoryOk =
+      Array.isArray(defeatHistory) &&
+      defeatHistory.some((entry) => entry && entry.result === "loss" && entry.seed === 424242 && entry.classId === "knight");
     await defeatPage.screenshot({ path: "artifacts/screenshots/desktop-defeat.png" });
     await defeatPage.close();
 
@@ -276,7 +288,7 @@ async function runCase(name, viewport, isMobile) {
   }
 
   await context.close();
-  return { name, viewport, battleResult, backToMap, secondEncounter, defeatOk, errors, state };
+  return { name, viewport, battleResult, backToMap, secondEncounter, defeatOk, defeatHistoryOk, errors, state };
 }
 
 const results = [];
@@ -470,6 +482,128 @@ let metaPanelsOk = false;
     statsText.includes("最快通关") &&
     statsText.includes("1 分 05 秒") &&
     statsText.includes("20%");
+  await context.close();
+}
+
+// S33 对局历史：最近 20 局（独立 key）、复制种子、导出 JSON、清空后元进度不受影响
+let historyUiOk = false;
+let historyUiDetails = {};
+{
+  const seedHistory = Array.from({ length: 22 }, (_, i) => ({
+    id: `e2e-history-${i}`,
+    startedAt: 1_000_000 + i * 1_000,
+    recordedAt: 2_000_000 + i * 1_000,
+    classId: ["knight", "witch", "ranger"][i % 3],
+    ascension: i % 21,
+    dailyKey: i === 20 ? "2026-12-24" : null,
+    seed: 9000 + i,
+    result: i % 4 === 0 ? "win" : "loss",
+    ending: i % 4 === 0 ? "rekindle" : null,
+    actReached: (i % 3) + 1,
+    turns: 10 + i,
+    durationMs: 1_000 + i * 100,
+    deckSize: 12 + i,
+    fightsWon: i % 5,
+  }));
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  await context.addInitScript(
+    ({ meta, history }) => {
+      try {
+        window.localStorage.setItem("ashen-oath-meta-v1", JSON.stringify(meta));
+        window.localStorage.setItem("ashen-oath-run-history-v1", JSON.stringify(history));
+      } catch {
+        // 忽略
+      }
+    },
+    { meta: E2E_META, history: seedHistory },
+  );
+  const page = await context.newPage();
+  const historyErrors = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") historyErrors.push(msg.text());
+  });
+  page.on("pageerror", (err) => historyErrors.push(String(err)));
+  await page.goto(url, { waitUntil: "networkidle" });
+  await page.waitForSelector('[data-testid="title-screen"]');
+  await page.click('[data-testid="open-stats"]');
+  await page.waitForSelector('[data-testid="run-history"]');
+  const historyRows = page.locator('[data-testid="history-row"]');
+  const rowCount = await historyRows.count();
+  const listCount = await page.locator('[data-testid="history-list"]').getAttribute("data-count");
+  const firstSeed = await historyRows.first().getAttribute("data-seed");
+  const rowsText = (await page.locator('[data-testid="run-history"]').innerText()) ?? "";
+  await page.locator('[data-testid="history-copy-seed"]').first().click();
+  await page.waitForTimeout(200);
+  let clipboardSeed = "";
+  try {
+    clipboardSeed = await page.evaluate(() => navigator.clipboard.readText());
+  } catch (err) {
+    historyErrors.push(`clipboard: ${String(err)}`);
+  }
+  const copiedLabel = await page.locator('[data-testid="history-copy-seed"]').first().innerText();
+  let exportInfo = null;
+  try {
+    const [download] = await Promise.all([
+      page.waitForEvent("download", { timeout: 6000 }),
+      page.click('[data-testid="history-export"]'),
+    ]);
+    const exportPath = await download.path();
+    const exported = JSON.parse(readFileSync(exportPath, "utf8"));
+    exportInfo = {
+      entries: Array.isArray(exported.entries) ? exported.entries.length : -1,
+      schemaVersion: exported.schemaVersion,
+      source: exported.source,
+      seed: exported.entries?.[0]?.seed,
+    };
+  } catch (err) {
+    historyErrors.push(`download: ${String(err)}`);
+  }
+  await page.click('[data-testid="history-clear"]');
+  const clearConfirmLabel = await page.locator('[data-testid="history-clear"]').innerText();
+  await page.click('[data-testid="history-clear"]');
+  await page.waitForSelector('[data-testid="history-empty"]');
+  const emptyCount = await page.locator('[data-testid="history-empty"]').count();
+  const historyKeyAfterClear = await page.evaluate(() => window.localStorage.getItem("ashen-oath-run-history-v1"));
+  const metaAfterClear = await page.evaluate(() => {
+    try {
+      return JSON.parse(window.localStorage.getItem("ashen-oath-meta-v1") ?? "{}").totalRuns;
+    } catch {
+      return null;
+    }
+  });
+  await page.screenshot({ path: "artifacts/screenshots/desktop-run-history.png" });
+  historyUiDetails = {
+    rowCount,
+    listCount,
+    firstSeed,
+    clipboardSeed,
+    copiedLabel,
+    exportInfo,
+    clearConfirmLabel,
+    emptyCount,
+    historyKeyAfterClear,
+    metaAfterClear,
+    historyErrors,
+  };
+  historyUiOk =
+    rowCount === 20 &&
+    listCount === "20" &&
+    firstSeed === "9021" &&
+    clipboardSeed === "9021" &&
+    copiedLabel.includes("已复制") &&
+    rowsText.includes("种子 9021") &&
+    rowsText.includes("每日 2026-12-24") &&
+    exportInfo?.entries === 20 &&
+    exportInfo?.schemaVersion === 1 &&
+    exportInfo?.seed === 9021 &&
+    clearConfirmLabel.includes("再点") &&
+    emptyCount === 1 &&
+    historyKeyAfterClear === null &&
+    metaAfterClear === 15 &&
+    historyErrors.length === 0;
   await context.close();
 }
 
@@ -2138,6 +2272,8 @@ console.log(
       highAscensionOk,
       highAscensionDetails,
       metaPanelsOk,
+      historyUiOk,
+      historyUiDetails,
       settingsOk,
       dragPlayOk,
       dailyOk,
@@ -2174,10 +2310,12 @@ if (
       !r.backToMap,
   ) ||
   !results[0].defeatOk ||
+  !results[0].defeatHistoryOk ||
   !freshMetaLockOk ||
   !ascensionUiOk ||
   !highAscensionOk ||
   !metaPanelsOk ||
+  !historyUiOk ||
   !settingsOk ||
   !dailyOk ||
   !keyboardOk ||

@@ -2,7 +2,7 @@
   "name": "game-studio",
   "private": true,
   "version": "0.1.0",
-  "description": "灰烬誓约 · Ashen Oath — 暗黑奇幻 Roguelike 卡牌构筑游戏（S29：发布工程化、CI 与试玩反馈模板、release manifest、地图全图总览、战斗特效档位、烛屋墨牌主题、中英双语）",
+  "description": "灰烬誓约 · Ashen Oath — 暗黑奇幻 Roguelike 卡牌构筑游戏（S33：本地对局历史、种子复制/JSON 导出、试玩工具包；含 S29 发布工程化、地图全图总览、战斗特效档位、烛屋墨牌主题、中英双语）",
   "productName": "Ashen Oath",
   "author": "Ashen Oath Team",
   "type": "module",
@@ -79,7 +79,7 @@
         }
       ],
       "icon": "public/pwa-icons/icon-512.png",
-      "artifactName": "Ashen-Oath-S29-${version}-win-${arch}-portable.${ext}"
+      "artifactName": "Ashen-Oath-S33-${version}-win-${arch}-portable.${ext}"
     },
     "portable": {
       "requestExecutionLevel": "user"
@@ -91,7 +91,7 @@
       ],
       "icon": "public/pwa-icons/icon-512.png",
       "category": "public.app-category.games",
-      "artifactName": "Ashen-Oath-S29-${version}-mac-${arch}.${ext}"
+      "artifactName": "Ashen-Oath-S33-${version}-mac-${arch}.${ext}"
     },
     "linux": {
       "target": [
@@ -99,7 +99,7 @@
       ],
       "icon": "public/pwa-icons/icon-512.png",
       "category": "Game",
-      "artifactName": "Ashen-Oath-S29-${version}-linux-${arch}.${ext}"
+      "artifactName": "Ashen-Oath-S33-${version}-linux-${arch}.${ext}"
     }
   }
 }

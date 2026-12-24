@@ -8,6 +8,7 @@ import { CLASS_DEFS, type PlayerClass } from "../engine/classes";
 import type { Ending } from "../engine/types";
 import { CardView } from "./CardView";
 import { Icon } from "./Icon";
+import { RunHistoryPanel } from "./RunHistoryPanel";
 import {
   getCardDefL,
   getClassDefL,
@@ -328,6 +329,8 @@ export function StatsModal({ meta, onClose }: { meta: MetaProfile; onClose: () =
         <div className="result-stat"><span>{t("stats.enemiesDiscovered")}</span><b>{meta.discoveredEnemies.length} / {Object.keys(ENEMY_DEFS).length}</b></div>
         <div className="result-stat"><span>{t("stats.eventsDiscovered")}</span><b>{meta.discoveredEvents.length} / {Object.keys(EVENTS).length}</b></div>
       </div>
+
+      <RunHistoryPanel />
     </ModalFrame>
   );
 }
