@@ -8,6 +8,7 @@
 //   node scripts/balance-sample.mjs --quick        # 快速冒烟
 //   node scripts/balance-sample.mjs --seeds=16 --asc=5,8,10,15,20 --classes=knight,witch,ranger
 //   node scripts/balance-sample.mjs --fresh-seeds=24 --out=artifacts/balance-s21.json
+//   node scripts/balance-sample.mjs --planner-knight   # S32 诊断：骑士也使用整回合规划（只影响抽样代理）
 //
 // 说明：不启动预览服务器、不写 dist；用 Vite 的 middleware 模式 + ssrLoadModule 直接加载 TS。
 import { createServer } from "vite";
@@ -27,6 +28,8 @@ const getOpt = (name, fallback) => {
 };
 
 const QUICK = hasFlag("quick");
+const PLANNER_KNIGHT = hasFlag("planner-knight");
+const botOptions = PLANNER_KNIGHT ? { plannerAllClasses: true } : {};
 const seedCount = Math.max(1, Number(getOpt("seeds", QUICK ? "6" : "24")) || 1);
 const ascList = getOpt("asc", QUICK ? "5,8,10,15,20" : "5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20")
   .split(",")
@@ -127,7 +130,7 @@ try {
     const cell = {};
     for (const classId of classes) {
       const results = [];
-      for (const seed of seeds) results.push(autoRunTactical(seed, classId, asc));
+      for (const seed of seeds) results.push(autoRunTactical(seed, classId, asc, botOptions));
       const s = summarize(results);
       cell[classId] = s;
       classTotals[classId].wins += s.wins;
@@ -174,6 +177,7 @@ try {
       startingInscriptions: [info.inscriptionId],
       thirdCardGroupUnlocked: true,
       dailyKey: info.key,
+      ...botOptions,
     });
     return {
       date: key,
@@ -227,6 +231,7 @@ try {
       const r = autoRunTactical(seed, "knight", 0, {
         startingInscriptions: [inscription],
         thirdCardGroupUnlocked: false,
+        ...botOptions,
       });
       row[inscription] = r.won;
       row[`${inscription}Detail`] = { won: r.won, hp: r.hp, maxHp: r.maxHp, act: r.act, turns: r.turns, fights: r.fights, death: r.death };
@@ -275,6 +280,7 @@ try {
       quick: QUICK,
       node: process.version,
       bot: "src/engine/auto-bot.ts: autoRunTactical (S21; full-turn planner for witch/ranger, one-ply for knight; 15x7 branching maps)",
+      planner: PLANNER_KNIGHT ? "S32 experiment: plannerAllClasses=true (knight also uses full-turn planner)" : "default (knight one-ply; witch/ranger full-turn)",
       tuning:
         "S21: map generation is now 15 rows x 7 columns with 3-4 nodes/row, non-crossing branching edges and design constraints; A19/A20 combat rules and the S20 planner/bot are unchanged. Rates are not directly comparable to S20's 3-column maps.",
       seedCount,

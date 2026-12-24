@@ -101,10 +101,11 @@ npm run clean:artifacts -- --apply     # 确认后真正删除
 | 文件 | 说明 |
 |---|---|
 | `balance-s21.json` | **当前规则基线（全量 24 种子）**：S21 七列地图下的强代理抽样（A20 13/72=18.1%、A19 12/72=16.7%、A5–20 481/1152=41.75%；每日 15/16；新档案 92/144）。S22–S29 未改规则/地图，沿用此基线。 |
-| `balance-s29.json` | **S29 追加 A19/A20 复核**（seeds 1..48 × 3 职业，138.3s）：A19 22/144=15.3%（K0/W6/R16）、A20 22/144=15.3%（K1/W5/R16）；两档合并 K1/96、W11/96、R32/96。仅高阶部分有效；详见 [复核文档](../docs/平衡复核-A19-A20-48种子.md)。 |
+| `balance-s28.json` | **S27 追加 A19/A20 默认代理复核**（seeds 1..48 × 3 职业，138.3s）：A19 22/144=15.3%（K0/W6/R16）、A20 22/144=15.3%（K1/W5/R16）；两档合并 K1/96、W11/96、R32/96。仅高阶部分有效；详见 [复核文档](../docs/平衡复核-A19-A20-48种子.md)。 |
+| `balance-s32-knight-planner.json`、`balance-s32-smoke.json` | **S32 预备实验（2026-12-24）**：仅骑士 + `--planner-knight`（整回合规划）48 种子：A19 11/48=22.9%、A20 12/48=25.0%（默认单步 0/48、1/48）；公平口径三职业约 K24%/W11.5%/R33.3%、A19/A20 合计约 22.9%。证明“骑士 1%”主要为单步代理低估，不应据此加强骑士；详见 [骑士整回合规划实验](../docs/平衡复核-骑士整回合规划实验.md)。 |
 | `balance-s20.json`、`balance-s19.json`、`balance-s19-classbot.json`、`balance-s18.json` | 更早的抽样数据（旧地图/旧代理，仅作历史对照；运行日志在 `logs/balance-*.log`） |
 
-- 没有 `balance-s24.json`：S22–S24 未做新的全量抽样，S21 24 种子仍是全量基线；`balance-s29.json` 仅复核 A19/A20（48 种子，仍略高于 15% 上限；骑士弱势稳定但 bot 仍单步）。`scripts/balance-sample.mjs` 默认输出名仍为 `artifacts/balance-s21.json`，可 `--out=` 指定新文件。
+- 没有 `balance-s24.json`：S22–S24 未做新的全量抽样，S21 24 种子仍是全量基线；`balance-s28.json` 是默认代理 A19/A20 48 种子复核；`balance-s32-knight-planner.json` 是让骑士使用整回合规划后的实验（A19 11/48、A20 12/48），公平口径整体约 22.9%，结论已更正为“不是骑士弱，而是单步代理低估 + 整体偏易/女巫偏弱”。`scripts/balance-sample.mjs` 默认输出名仍为 `artifacts/balance-s21.json`，可 `--out=` 指定新文件；加 `--planner-knight` 可复现实验。详见 [骑士整回合规划实验](../docs/平衡复核-骑士整回合规划实验.md)。
 - 由 `node scripts/balance-sample.mjs`（全量约 9–12 分钟，`--quick` 快速）生成，数据可重建但耗时。
 
 ## 7. 使用约定

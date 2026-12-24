@@ -39,6 +39,11 @@ export interface AutoBotOptions {
   usePotions?: boolean;
   /** 是否领取宝箱夹层 / 商店的中立牌（默认 true） */
   takeNeutralCards?: boolean;
+  /**
+   * S32 诊断/抽样开关（默认 false）：让骑士也使用受限整回合规划。
+   * 只影响 autoRunTactical 这一测试/平衡代理；正式游戏与默认平衡样本行为不变。
+   */
+  plannerAllClasses?: boolean;
   /** 诊断用：主循环每次读取快照后回调（不影响决策） */
   onStep?: (run: RunState) => void;
 }
@@ -1209,6 +1214,7 @@ export function autoRunTactical(
 
   const usePotions = extra.usePotions !== false;
   const takeNeutral = extra.takeNeutralCards !== false;
+  const plannerAllClasses = extra.plannerAllClasses === true;
 
   let steps = 0;
   let ended = false;
@@ -1377,7 +1383,8 @@ break;
       }
 
       // 女巫 / 游侠：整回合规划，按规划序列连续执行；序列失效或需要重排时重新规划
-      if (run.classId !== "knight") {
+      // S32 诊断：plannerAllClasses=true 时骑士也走同一规划器（默认仍保持单步，不改正式游戏）。
+      if (run.classId !== "knight" || plannerAllClasses) {
         if (planTurnNo !== c.turn || planSeq.length === 0) {
           const budget = { left: PLAN_NODES };
           const res = planTurn(run, budget);
@@ -1474,4 +1481,3 @@ const plays = legalPlays(run);
     death,
   };
 }
-

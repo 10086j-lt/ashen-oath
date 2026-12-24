@@ -10,6 +10,7 @@
 - **协作模板**：`.github/ISSUE_TEMPLATE/bug_report.yml`、`playtest.yml`、`config.yml`、`.github/pull_request_template.md`（一局一表的试玩反馈、必填复现信息/环境/结果）。
 - **发布清单**：新增 `scripts/release-manifest.mjs` / `npm run release:manifest`，输出 `artifacts/release-manifest.json`（当前三产物大小/SHA-256、dist 入口、单测/UI/PWA/Electron/Android 摘要、git commit/tag）。
 - **变更日志**：新增本文件，补齐 S1–S28 历史索引与后续更新约定。
+- **S32 预备实验（同日追加，仅抽样工具）**：`auto-bot.ts` 新增 `plannerAllClasses`（默认 false）、`balance-sample.mjs` 新增 `--planner-knight`；骑士改用整回合规划后 A19 11/48、A20 12/48（单步 0/48、1/48），证明“骑士 1%”主要是单步代理低估；公平口径整体约 22.9%，需复核整体难度/女巫偏弱，不应先加强骑士。详见 [骑士整回合规划实验](docs/平衡复核-骑士整回合规划实验.md)。
 - 游戏规则/数值/UI 未改；`src/` 无功能改动（仅版本脚注 S29 / SW v27）。详细记录：[第三十三开发块](docs/progress/开发进度-第三十三开发块.md)。
 - 注意：本机尚未配置远端仓库/推送；workflow 首次在 GitHub 上运行前需先 `git remote add origin …` 并推送（见维护文档）。
 
