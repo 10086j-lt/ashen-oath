@@ -1,6 +1,6 @@
 # 《灰烬誓约》项目文档总入口
 
-> **当前版本：S29（0.1.0）** · PWA SW `v27` · 单元测试 25 文件 / 240 测试
+> **当前版本：S29（0.1.0）** · PWA SW `v27` · 单元测试 25 文件 / 241 测试
 > S29 主题是**发布工程化**（GitHub Actions CI、Bug/试玩反馈 Issue 模板、PR 检查单、`CHANGELOG.md`、`npm run release:manifest`）；游戏玩法/规则/数值/UI 与 S28 相同，仅版本脚注/SW/重新打包。
 > 交付物实际 SHA-256 与体积以 [README 顶部](../README.md) 与 [第三十三开发块](progress/开发进度-第三十三开发块.md) 为准（两者在同一轮发布中更新）；历史见 [CHANGELOG](../CHANGELOG.md)。
 
@@ -98,7 +98,7 @@
 | S29 收尾自检 / UI 回归日志 | [artifacts/logs/self-check-s29.log](../artifacts/logs/self-check-s29.log) · [artifacts/ui-polish-check.json](../artifacts/ui-polish-check.json) · [artifacts/logs/verify-s29.log](../artifacts/logs/verify-s29.log) | `selfCheckOk: true`（25 文件 / 240 测试）；UI **19/19**（含 `mapOverviewToggle`）；`verify:full` exit 0 |
 | Electron 冒烟报告 | `artifacts/electron-s29/smoke-unpacked.json`、`smoke-portable.json` | 目录版 30/30、便携版 5/5（S28 为 `archive/reports/electron-s28/`） |
 | Android 构建/签名/包信息；真机记录 | `artifacts/android-s29/`；[artifacts/android-s26-device/README.md](../artifacts/android-s26-device/README.md) | `build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`；S25 真机安装+冷启动成功、S26 第二台真机被系统 USB 安装限制挡住（见记录）；S27–S29 未新增真机 |
-| 平衡抽样数据 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) · [平衡复核：A19/A20 48 种子](平衡复核-A19-A20-48种子.md) · [平衡复核：骑士整回合规划实验](平衡复核-骑士整回合规划实验.md) · [artifacts/balance-s32-knight-planner.json](../artifacts/balance-s32-knight-planner.json) | 规则基线仍为 S21（S22–S29 未改规则）；S27 默认代理 48 种子 A19/A20 各 22/144=15.3%；S32 预备实验让骑士使用整回合规划后 A19 11/48、A20 12/48，公平口径合计约 22.9%（K24%/W11.5%/R33.3%）——“骑士 1%”是单步代理低估，不应据此加强骑士（详见两份复核）；没有 `balance-s24.json` |
+| 平衡抽样数据 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) · [平衡复核：A19/A20 48 种子](平衡复核-A19-A20-48种子.md) · [平衡复核：骑士整回合规划实验](平衡复核-骑士整回合规划实验.md) · [artifacts/balance-s32-fair-96.json](../artifacts/balance-s32-fair-96.json) · [artifacts/balance-s32-fair-5-18.json](../artifacts/balance-s32-fair-5-18.json) | 规则基线仍为 S21（S22–S29 未改规则）；S27 默认代理 48 种子 A19/A20 各 22/144=15.3%；S32 公平代理 96 种子：A19 K23/W12/R32（23.3%）、A20 K23/W11/R32（22.9%）；A5–18 公平曲线（24 种子）整体 60.5%、K67.9%/W40.8%/R72.9%，女巫跨进阶偏弱。“骑士 1%”是单步代理低估，不应据此加强骑士；整体高进阶偏易与女巫偏弱需真人样本复核（详见实验文档）；没有 `balance-s24.json` |
 
 > 以上为当前保留的代表性报告；完整清单（含 `*.log`、历史 `map-*`/`sts-*`/`insc-*` 截图）见 [artifacts/README](../artifacts/README.md)。日志与截图可重新生成，不入版本管理。
 

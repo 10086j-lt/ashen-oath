@@ -10,7 +10,7 @@
 - **协作模板**：`.github/ISSUE_TEMPLATE/bug_report.yml`、`playtest.yml`、`config.yml`、`.github/pull_request_template.md`（一局一表的试玩反馈、必填复现信息/环境/结果）。
 - **发布清单**：新增 `scripts/release-manifest.mjs` / `npm run release:manifest`，输出 `artifacts/release-manifest.json`（当前三产物大小/SHA-256、dist 入口、单测/UI/PWA/Electron/Android 摘要、git commit/tag）。
 - **变更日志**：新增本文件，补齐 S1–S28 历史索引与后续更新约定。
-- **S32 预备实验（同日追加，仅抽样工具）**：`auto-bot.ts` 新增 `plannerAllClasses`（默认 false）、`balance-sample.mjs` 新增 `--planner-knight`；骑士改用整回合规划后 A19 11/48、A20 12/48（单步 0/48、1/48），证明“骑士 1%”主要是单步代理低估；公平口径整体约 22.9%，需复核整体难度/女巫偏弱，不应先加强骑士。详见 [骑士整回合规划实验](docs/平衡复核-骑士整回合规划实验.md)。
+- **S32 公平代理（同日追加，仅抽样工具）**：`auto-bot.ts` 新增 `plannerAllClasses`（默认 false）、`balance-sample.mjs` 新增 `--planner-knight` 与 `npm run balance:fair`；48 种子实验 A19 11/48、A20 12/48（单步 0/48、1/48），96 种子确认 A19/A20 各 **K 23/96（24.0%）**、W 12/96 或 11/96、R 32/96（33.3%），公平口径合计 A19 23.3% / A20 22.9%；A5–18 公平曲线（24 种子）整体 60.5%、K67.9%/W40.8%/R72.9%（A5 87.5%→A18 29.2%），女巫跨进阶偏低。结论：骑士 1% 是单步代理低估，**不应先加强骑士**；整体高进阶偏易、女巫相对偏弱，下一步补 A5–20 全 96 种子+真人样本再定调参。新增 1 个单测（25 文件/**241** 测试）。详见 [骑士整回合规划实验](docs/平衡复核-骑士整回合规划实验.md)。
 - 游戏规则/数值/UI 未改；`src/` 无功能改动（仅版本脚注 S29 / SW v27）。详细记录：[第三十三开发块](docs/progress/开发进度-第三十三开发块.md)。
 - 注意：本机尚未配置远端仓库/推送；workflow 首次在 GitHub 上运行前需先 `git remote add origin …` 并推送（见维护文档）。
 

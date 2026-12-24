@@ -96,4 +96,18 @@ describe("S18 战术自动代理（autoRunTactical）", () => {
       expect(r.won).toBe(true);
     }
   }, 30_000);
+
+  it("S32 诊断开关：骑士可选整回合规划，A19/A20 种子 2 可复现通关且默认路径不变", () => {
+    for (const ascension of [19, 20] as const) {
+      const a = autoRunTactical(2, "knight", ascension, { plannerAllClasses: true });
+      const b = autoRunTactical(2, "knight", ascension, { plannerAllClasses: true });
+      expect(a).toEqual(b);
+      expect(a.ended).toBe(true);
+      expect(a.steps).toBeLessThan(6000);
+      expect(a.won).toBe(true);
+    }
+    // 不传 flag 时默认路径不变：骑士 A20 种子 3 仍按单步代理通关（S21 已知种子）
+    const defaultKnight = autoRunTactical(3, "knight", 20);
+    expect(defaultKnight.won).toBe(true);
+  }, 45_000);
 });

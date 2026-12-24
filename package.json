@@ -21,6 +21,7 @@
     "check:ui": "node scripts/ui-polish-check.mjs",
     "clean:artifacts": "node scripts/clean-artifacts.mjs",
     "release:manifest": "node scripts/release-manifest.mjs",
+    "balance:fair": "node scripts/balance-sample.mjs --planner-knight",
     "fixtures:boss": "node scripts/make-boss-fixture.mjs",
     "desktop:start": "electron .",
     "desktop:pack": "electron-builder --win dir",
