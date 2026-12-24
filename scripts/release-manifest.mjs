@@ -9,6 +9,17 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(path.join(root, rel), "utf8");
+/** 日志可能由 Windows PowerShell 5 重定向为 UTF-16LE（带 BOM）；按 BOM/空字节自动解码。 */
+const readText = (rel) => {
+  const buf = readFileSync(path.join(root, rel));
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) return buf.subarray(2).toString("utf16le");
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    const swapped = Buffer.from(buf.subarray(2));
+    swapped.swap16();
+    return swapped.toString("utf16le");
+  }
+  return buf.toString("utf8").replace(/^\ufeff/, "");
+};
 const exists = (rel) => existsSync(path.join(root, rel));
 const sha256 = (rel) => createHash("sha256").update(readFileSync(path.join(root, rel))).digest("hex");
 const size = (rel) => statSync(path.join(root, rel)).size;
@@ -61,20 +72,20 @@ const ui = optional(() => {
 }, null);
 
 const unitTests = optional(() => {
-  const text = stripAnsi(read(`artifacts/logs/tests-s${sNumber}.log`));
+  const text = stripAnsi(readText(`artifacts/logs/tests-s${sNumber}.log`));
   const files = /Test Files\s+(\d+) passed \((\d+)\)/.exec(text);
   const tests = /Tests\s+(\d+) passed \((\d+)\)/.exec(text);
   return files && tests ? { filesPassed: Number(files[1]), filesTotal: Number(files[2]), testsPassed: Number(tests[1]), testsTotal: Number(tests[2]) } : null;
 }, null);
 
 const doctor = optional(() => {
-  const text = stripAnsi(read(`artifacts/logs/doctor-s${sNumber}.log`));
+  const text = stripAnsi(readText(`artifacts/logs/doctor-s${sNumber}.log`));
   const m = /doctor 汇总:\s*(\d+) failed · (\d+) warnings · (\d+) info/.exec(text);
   return m ? { failed: Number(m[1]), warnings: Number(m[2]), info: Number(m[3]) } : null;
 }, null);
 
 const pwa = optional(() => {
-  const raw = read(`artifacts/logs/pwa-s${sNumber}.log`);
+  const raw = readText(`artifacts/logs/pwa-s${sNumber}.log`);
   const start = raw.indexOf("{");
   if (start < 0) return null;
   const data = JSON.parse(raw.slice(start));
@@ -102,7 +113,7 @@ const android = optional(() => {
     versionName: element?.versionName ?? null,
   };
 }, null);
-const androidSigningV2 = optional(() => /Verified using v2 scheme[\s\S]*?:\s*true/.test(read(`artifacts/android-s${sNumber}/apksigner-verify.log`)), null);
+const androidSigningV2 = optional(() => /Verified using v2 scheme[\s\S]*?:\s*true/.test(readText(`artifacts/android-s${sNumber}/apksigner-verify.log`)), null);
 
 const dirty = git(["status", "--porcelain"]);
 const manifest = {
