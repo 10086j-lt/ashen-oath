@@ -1,7 +1,7 @@
 # 《灰烬誓约》项目文档总入口
 
 > **当前版本：S33（0.1.0）** · PWA SW `v31` · 单元测试 26 文件 / 247 测试
-> S33 主题是**本地对局历史 + 试玩工具包**（旅途统计底部查看最近 20 局、复制种子、导出 JSON、两步清空；独立 localStorage，不改存档 v11/元进度）；同轮补齐试玩流程/8 题问卷/记录表，并完成 GitHub 仓库/CI 首次实跑全绿。S30/S31 因设备/签名条件暂缓。
+> S33 主题是**本地对局历史 + 试玩工具包**（旅途统计底部查看最近 20 局、复制种子、导出 JSON、两步清空；独立 localStorage，不改存档 v11/元进度）；同轮补齐试玩流程/8 题问卷/记录表，并完成 GitHub 仓库/CI 首次实跑全绿（含 workflow_dispatch 的 E2E+三条 map-run）。S30 已在 Android 16（API 36）模拟器完成完整一局（[Android模拟器走查-S30](Android模拟器走查-S30.md)）；S31 签名仍待证书。
 > 交付物实际 SHA-256 与体积以 [README 顶部](../README.md) 与 [第三十四开发块](progress/开发进度-第三十四开发块.md) 为准（两者在同一轮发布中更新）；历史见 [CHANGELOG](../CHANGELOG.md)。
 
 ## 从这里开始
@@ -29,7 +29,7 @@
 | [项目结构](项目结构.md) | 目录树（`src/`、`scripts/`、`docs/`、`artifacts/`、`release/`、原生工程）与 `.gitignore` 策略 |
 | [平台打包说明](平台打包说明.md) | Electron / Capacitor Android / iOS 的构建环境、命令、安全边界与已知限制 |
 | [CONTRIBUTING](../CONTRIBUTING.md) | 根级贡献入口：改前 `doctor`、改后 `verify`、不得提交生成物、命名/i18n/testid 约束 |
-| [试玩工具包](试玩工具包.md) | 主持人 15 分钟流程 + 8 题问卷 + 提示等级 + 记录表模板 CSV + 隐私/引用说明（S33） |\n| [开源资产清单](开源资产清单.md) | 字体、图标、音效等第三方素材来源与许可 |
+| [Android模拟器走查-S30](Android模拟器走查-S30.md) | S30 模拟器证据：安装/冷启动/标题→地图→战斗→奖励→第一幕 Boss 奖励→第二幕→失败→最近对局；0 FATAL；明确真机边界 |\n| [试玩工具包](试玩工具包.md) | 主持人 15 分钟流程 + 8 题问卷 + 提示等级 + 记录表模板 CSV + 隐私/引用说明（S33） |\n| [开源资产清单](开源资产清单.md) | 字体、图标、音效等第三方素材来源与许可 |
 | [开发方案](开发方案.md) | 第一开发块的技术架构与起点（历史文档） |
 
 ## 当前与最近进度
@@ -110,7 +110,7 @@
 | 原生包说明 | [release/README.md](../release/README.md) | S33 exe/APK、历史 S18–S29（`release/archive/`，23 个文件）、`win-unpacked/`、签名声明 |
 | 当前试玩包（Windows 便携 ZIP） | [ashen-oath-s33-playtest-windows-portable.zip](../artifacts/ashen-oath-s33-playtest-windows-portable.zip) | 解压后双击 `start-windows.bat`，内置 Node 运行时；hash 见 [README 顶部](../README.md) / [第三十四开发块](progress/开发进度-第三十四开发块.md) |
 | 当前 Electron 便携版 | [Ashen-Oath-S33-0.1.0-win-x64-portable.exe](../release/Ashen-Oath-S33-0.1.0-win-x64-portable.exe) | 未签名单文件便携版，可直接运行 |
-| 当前 Android 调试包 | [Ashen-Oath-S33-android-debug.apk](../release/Ashen-Oath-S33-android-debug.apk) | debug 签名，不是商店发布包；S25 有真机安装+冷启动证据，S26 真机被系统限制，S27–S33 完整走查未完成 |
+| 当前 Android 调试包 | [Ashen-Oath-S33-android-debug.apk](../release/Ashen-Oath-S33-android-debug.apk) | debug 签名，不是商店发布包；S25 有真机安装+冷启动证据，S26 真机被系统限制，S30 已在 Android 16 模拟器完成完整一局（0 FATAL；真机仍未全流程） |
 | 历史试玩包 | `artifacts/archive/releases/ashen-oath-s5…s29-playtest-windows-portable.zip` | 26 个历史 ZIP 保留作对照，不代表当前版本 |
 | 测试夹具（E2E 契约） | [artifacts/fixtures/](../artifacts/fixtures/) | `boss-save.json`、`floater-save.json`、`keyboard-save.json`、`shop-save.json`、`treasure-save.json` 等 9 个；**不可删** |
 | 平衡抽样 | [artifacts/balance-s21.json](../artifacts/balance-s21.json) · [artifacts/balance-s28.json](../artifacts/balance-s28.json) 等 | 由 `node scripts/balance-sample.mjs` 生成；S21 全量约 12 分钟；S27 追加 A19/A20×48 种子约 138s，见 [复核文档](平衡复核-A19-A20-48种子.md) |

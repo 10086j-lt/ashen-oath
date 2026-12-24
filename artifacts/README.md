@@ -18,7 +18,7 @@ artifacts/
 ├─ screenshots/                      所有截图：根层为各轮自动化/人工 PNG；子目录 ui-polish/（S24 后+总览）、audit-s24/（审计原图）
 ├─ logs/                             所有散装 .log/.err（tests、build、maprun、verify、self-check、cleanup、android 安装日志等）
 ├─ electron-s33/、android-s33/       当前 S33 的平台构建/冒烟报告
-├─ android-s26-device/               真机验证记录（S25 安装+冷启动、S26 被系统限制；不是当前版本 APK）
+├─ android-s26-device/               真机验证记录（S25 安装+冷启动、S26 被系统限制；不是当前版本 APK）\n├─ android-s30-emulator/             S30 Android 16 模拟器走查（APK 安装/完整一局/0 FATAL/截图/report）
 ├─ ashen-oath-s33-playtest-portable/ 当前 S33 解压目录（构建 scratch，不是交付物；见 §3）
 └─ archive/                          **历史只读归档**
    ├─ releases/                      S5–S29 的 26 个历史 ZIP（全部保留作对照）
@@ -34,7 +34,7 @@ artifacts/
 |---|---|---|
 | Windows 便携试玩包 | [ashen-oath-s33-playtest-windows-portable.zip](ashen-oath-s33-playtest-windows-portable.zip) | 归档产物，**保留**。解压到任意目录后双击 `start-windows.bat`（或 `node serve.mjs --open`）；内含 Web 构建、`serve.mjs`、`runtime/`（内置 Node 运行时）与 `试玩说明.txt`。从全新档案开始，含 S33 全部内容。 |
 | Electron 便携版 | [../release/Ashen-Oath-S33-0.1.0-win-x64-portable.exe](../release/Ashen-Oath-S33-0.1.0-win-x64-portable.exe) | Windows x64 单文件便携版，直接运行；未签名（SmartScreen 可能提示）。 |
-| Android 调试包 | [../release/Ashen-Oath-S33-android-debug.apk](../release/Ashen-Oath-S33-android-debug.apk) | debug 签名，仅用于测试，**不是**商店发布包；S25 有真机安装+冷启动证据，S26 在另一台真机被系统 USB 安装限制拒绝，完整走查未完成（见 `android-s26-device/README.md`）。 |
+| Android 调试包 | [../release/Ashen-Oath-S33-android-debug.apk](../release/Ashen-Oath-S33-android-debug.apk) | debug 签名，仅用于测试，**不是**商店发布包；S25 有真机安装+冷启动证据，S26 被系统 USB 安装限制拒绝；S30 已在 Android 16 模拟器完成完整一局（0 FATAL，见 `android-s30-emulator/` 与 docs/Android模拟器走查-S30.md），真机全流程仍待测。 |
 
 - 当前构建报告在 `electron-s33/`、`android-s33/`；当前日志在 `logs/build-s33.log`、`logs/electron-s33-builder.log`、`logs/tests-s33.log`、`logs/maprun-*-s33.log` 等。
 - 历史版本 ZIP（`archive/releases/ashen-oath-s5…s29-*.zip`，26 个）**全部保留**作对照，不代表当前版本；不要删除或覆盖旧包。历史原生包在 `../release/archive/`。
@@ -89,7 +89,7 @@ npm run clean:artifacts -- --apply     # 确认后真正删除
 |---|---|
 | `electron-s33/` | 当前 S33 Electron 冒烟输出目录（`scripts/electron-smoke-test.mjs` 写入；`smoke-unpacked.json`、`smoke-portable.json`、截图） |
 | `android-s33/` | 当前 S33 Android 构建/签名/badging 日志（`build-debug.log`、`apksigner-verify.log`、`aapt2-badging.txt`、`env.ps1`） |
-| `android-s26-device/` | 真机验证记录 `README.md`（S25 安装+冷启动 728ms；S26 第二台被系统 USB 安装限制拒绝；无个人设备截图） |
+| `android-s26-device/` | 真机验证记录 `README.md`（S25 安装+冷启动 728ms；S26 第二台被系统 USB 安装限制拒绝；无个人设备截图） |\n| `android-s30-emulator/` | S30 模拟器走查证据：安装/启动日志、9+ 张截图、walkthrough/journey report、full logcat（0 FATAL）；说明见 [docs/Android模拟器走查-S30.md](../docs/Android模拟器走查-S30.md) |
 | `archive/reports/` | 历史 `electron-s18…s29/`、`android-s19…s29/` 报告目录（23 个，按版本保留作对照） |
 | `archive/releases/` | 历史试玩 ZIP（S5–S29，共 26 个；含早期 `ashen-oath-s5-playtest.zip` 与标准命名） |
 | `archive/legacy-extracted/` | 早期非标准命名解压目录（`ashen-oath-s5-playtest/`、`ashen-oath-s5-playtest-windows-portable/`） |
