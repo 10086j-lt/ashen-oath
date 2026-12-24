@@ -168,6 +168,13 @@ function collectDocs(dirRel) {
 if (existsSync(path.join(root, "docs"))) collectDocs("docs");
 const broken = [];
 let linkCount = 0;
+let skippedGeneratedLinks = 0;
+// 干净 checkout（CI）里没有入库的试玩包/安装包/截图/日志：这些链接指向本地产物，CI 记为跳过；
+// 本地（非 CI）仍严格校验全部链接；文档/代码等非生成物在 CI 里缺失仍算失败。
+const ciMode = process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true";
+const generatedRel = (rel) => rel === "dist" || rel.startsWith("dist/") || rel === "artifacts" ||
+  (rel.startsWith("artifacts/") && !rel.startsWith("artifacts/fixtures/")) ||
+  (rel.startsWith("release/") && rel !== "release/README.md");
 for (const file of markdownFiles) {
   let text = read(file);
   text = text.replace(/```[\s\S]*?```/g, "");
@@ -185,10 +192,23 @@ for (const file of markdownFiles) {
     }
     const resolved = path.resolve(path.dirname(path.join(root, file)), target);
     linkCount++;
-    if (!existsSync(resolved)) broken.push(`${file} → ${target}`);
+    if (!existsSync(resolved)) {
+      const rel = path.relative(root, resolved).replace(/\\/g, "/");
+      if (ciMode && generatedRel(rel)) {
+        skippedGeneratedLinks++;
+        continue;
+      }
+      broken.push(`${file} → ${target}`);
+    }
   }
 }
-if (broken.length === 0) ok("Markdown 本地链接", `${markdownFiles.length} 个文档 / ${linkCount} 条本地链接`);
+if (broken.length === 0) {
+  ok(
+    "Markdown 本地链接",
+    `${markdownFiles.length} 个文档 / ${linkCount} 条本地链接` +
+      (skippedGeneratedLinks > 0 ? `（CI 跳过 ${skippedGeneratedLinks} 条未入库的生成物/本地产物链接）` : ""),
+  );
+}
 else fail("Markdown 链接失效", broken.slice(0, 12).join(" | ") + (broken.length > 12 ? ` …共 ${broken.length}` : ""));
 
 // 7. .gitignore 是否覆盖生成物并保留 fixtures
